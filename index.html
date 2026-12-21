@@ -113,15 +113,43 @@ h2::before{content:"";width:17px;height:17px;flex:none;background:url("data:imag
 .rank-row .no{width:26px;height:22px;border-radius:6px;background:rgba(255,111,165,.14);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
 .rank-row .nm{flex:1;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rank-row .vl{color:var(--txt2);font-weight:600;flex:none}
-.slotbar{display:flex;align-items:flex-end;gap:6px;height:150px;padding:0 4px}
-.slotbar .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;cursor:pointer}
-.slotbar .bars{display:flex;flex-direction:column;justify-content:flex-end;width:100%;height:118px;gap:2px}
-.slotbar .b{width:100%;border-radius:3px;min-height:2px;transition:.2s}
-.slotbar .b.chu{background:linear-gradient(180deg,#63cf92,#3aa76b)}
-.slotbar .b.que{background:linear-gradient(180deg,#f2607d,#cf4a65)}
-.slotbar .b.qt{background:linear-gradient(180deg,#ffc46b,#e2a23f)}
-.slotbar .col:hover .bars{filter:brightness(1.25)}
-.slotbar .dl{font-size:10px;color:var(--txt3);white-space:nowrap;overflow:hidden;max-width:100%}
+/* 每场出勤总览 - SVG 堆叠柱状图 */
+.slotchart{width:100%;overflow-x:auto;padding:4px 0}
+.slotchart svg{display:block;width:100%;min-width:660px;height:auto}
+.slotchart .grid-line{stroke:rgba(214,80,120,.14);stroke-width:1;stroke-dasharray:3 4}
+.slotchart .axis-txt{fill:var(--txt3);font-size:10px}
+.slotchart .pct-txt{fill:var(--txt);font-size:12px;font-weight:800}
+.slotchart .date-txt{fill:var(--txt2);font-size:11px;font-weight:600}
+.slotchart .act-txt{fill:var(--txt3);font-size:10px}
+.slotchart .bar-col{cursor:pointer;transition:opacity .18s}
+.slotchart .bar-col:hover{opacity:.8}
+.slot-legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--txt2);flex-wrap:wrap}
+.slot-legend span{display:inline-flex;align-items:center;gap:5px}
+.slot-legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+/* 积分榜 */
+.score-hero{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:10px;
+  background:linear-gradient(135deg,#fff0c9,#ffe0a8);border:1px solid #f3d68f;border-radius:12px;
+}
+.score-hero .medal{font-size:26px;line-height:1}
+.score-hero .info{flex:1;min-width:0}
+.score-hero .nm{font-weight:800;font-size:15px;color:#a9762a;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.score-hero .sc{font-size:22px;font-weight:900;color:#e2941f;white-space:nowrap}
+.cls-score-row{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px dashed rgba(214,80,120,.1);font-size:13px}
+.cls-score-row:last-child{border-bottom:none}
+.cls-score-row .rk{width:22px;height:22px;border-radius:6px;background:rgba(255,111,165,.14);color:var(--accent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.cls-score-row .rk.top{background:linear-gradient(135deg,#ffd76b,#e2a23f);color:#fff}
+.cls-score-row .bar{flex:1;height:9px;background:rgba(214,80,120,.10);border-radius:5px;overflow:hidden;min-width:40px}
+.cls-score-row .bar i{display:block;height:100%;border-radius:5px}
+.cls-score-row .av{width:74px;text-align:right;font-weight:700;color:var(--txt);flex:none;white-space:nowrap}
+.score-note{font-size:11px;color:var(--txt3);margin-top:8px;line-height:1.6}
+/* 个人状态饼图 */
+.pie-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:4px 0 18px}
+.pie-svg{width:160px;height:160px;flex:none;filter:drop-shadow(0 4px 12px rgba(232,110,150,.22))}
+.pie-legend{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--txt2);min-width:130px;flex:1}
+.pie-legend .li{display:flex;align-items:center;gap:8px}
+.pie-legend .dot{width:11px;height:11px;border-radius:3px;flex:none}
+.pie-legend .pv{margin-left:auto;color:var(--txt);font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:13px}
 .th-wrap{overflow-x:auto;border-radius:12px}
 .grid-table th{
@@ -205,7 +233,7 @@ footer a:hover{text-decoration:underline}
       <div data-page-node-id="OrUEWL7EZ5qXZU5eYOxCWm" class="emblem"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23ffffff'%3E%3Cellipse cx='32' cy='43' rx='15' ry='11.5'/%3E%3Cellipse cx='13' cy='25' rx='6.5' ry='8.5'/%3E%3Cellipse cx='25' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='39' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='51' cy='25' rx='6.5' ry='8.5'/%3E%3C/g%3E%3C/svg%3E" style="width:26px;height:26px" alt="猫爪"></div>
       <div data-page-node-id="YuSDXtf45WPFZiN4IU45Yo">
         <h1 data-page-node-id="f1P9Zd7KkgXPwrSnAkJe3t">二喵后援会 · 出勤统计面板</h1>
-        <div data-page-node-id="GZMbCnZGyuIfKYosmrzq6V" class="sub">公会出勤记录 · 数据截至 12.26 周六 · 新赛季第一周</div>
+        <div data-page-node-id="GZMbCnZGyuIfKYosmrzq6V" class="sub">公会出勤记录 · 数据截至 12.27 周日 · 新赛季第一周</div>
       </div>
     </div>
     <div data-page-node-id="ZerGvNnL9YcCZ7eOSBDVjB" class="search-wrap">
@@ -253,14 +281,16 @@ footer a:hover{text-decoration:underline}
   <div data-page-node-id="esUjKwe9uJKuCo0zN0f6hV" class="cards" id="overviewCards"></div>
 
   <section data-page-node-id="OoUpcSfL8WY3iKb5RQ74Dn">
-    <h2 data-page-node-id="hELUAyydM5XivpXUMF5N1u">每日出勤概况</h2>
+    <h2 data-page-node-id="hELUAyydM5XivpXUMF5N1u">每场出勤总览</h2>
     <div data-page-node-id="NcbZv1pxbRQaSiDErcJhR4" class="panel">
-      <div data-page-node-id="2FhCIevFvNc2Fdjoz9d0XI" class="slotbar" id="slotBar"></div>
-      <div data-page-node-id="6GGWANUSwA06bAkxOWWU6g" style="display:flex;gap:18px;margin-top:12px;font-size:12px;color:var(--txt2);flex-wrap:wrap">
-        <span data-page-node-id="di8NneELESEHb56amGj4IA"><i data-page-node-id="fwBKKek6GgkZUcD5aPXeNX" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#3fb27a;margin-right:5px"></i>出勤</span>
-        <span data-page-node-id="rXcOKyp4IYc28dxlgSa4JI"><i data-page-node-id="9ggJYBAaEUslnRzKeAZ0Md" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e8546a;margin-right:5px"></i>缺勤</span>
-        <span data-page-node-id="3D2iKwGBq0V4Tqrwt2KpM6"><i data-page-node-id="CCkXs2LZ1ILxRQwZFJ5uiW" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e2a23f;margin-right:5px"></i>候补</span>
-        <span data-page-node-id="SkwBKwKQjG8mTUncHw0nOG" style="color:var(--txt3)">（点击柱子可查看该场次详情）</span>
+      <div data-page-node-id="2FhCIevFvNc2Fdjoz9d0XI" class="slotchart" id="slotBar"></div>
+      <div data-page-node-id="6GGWANUSwA06bAkxOWWU6g" class="slot-legend">
+        <span><i style="background:linear-gradient(180deg,#63cf92,#3aa76b)"></i>出勤</span>
+        <span><i style="background:linear-gradient(180deg,#8a7fd6,#6f61c0)"></i>请假</span>
+        <span><i style="background:linear-gradient(180deg,#ffc46b,#e2a23f)"></i>候补</span>
+        <span><i style="background:linear-gradient(180deg,#d98fd8,#c76bd4)"></i>数据异常</span>
+        <span><i style="background:linear-gradient(180deg,#f2607d,#cf4a65)"></i>缺勤</span>
+        <span style="color:var(--txt3)">（点击柱子可查看该场次详情）</span>
       </div>
       <div data-page-node-id="lhuGmdCzvFUHdYbld7QIed" id="slotDetail" style="margin-top:14px;display:none"></div>
     </div>
@@ -272,7 +302,7 @@ footer a:hover{text-decoration:underline}
       <div data-page-node-id="ByZu1EpPMsvtkPzAHajutJ" class="panel" id="clsPanel"></div>
     </section>
     <section data-page-node-id="FzKiYv4OAY4E4hfFsTUijr">
-      <h2 data-page-node-id="a2E0bCrMk6vQ7ng2bLpDx4">排行榜</h2>
+      <h2 data-page-node-id="a2E0bCrMk6vQ7ng2bLpDx4">各职业积分排行</h2>
       <div data-page-node-id="mNtKiVNoTLu1Nu88TVsdp3" class="panel" id="rankPanel"></div>
     </section>
   </div>
@@ -295,13 +325,14 @@ footer a:hover{text-decoration:underline}
 
 <footer data-page-node-id="5jrjwobvHTAw4npe4fCAeB">
   数据来源：<a data-page-node-id="9AdWoGJO8f4sjOYLyJU4Yq" href="https://www.kdocs.cn/l/crb8I2uWaewJ" target="_blank">金山文档《公会出勤记录表》</a>（只读快照）·
-  统计范围：12.23 周三 ～ 12.27 周日 共 28 个场次（新赛季第 1～4 周）·
+  统计范围：12.23 周三 ～ 12.27 周日 共 7 个场次（新赛季第一周）·
   页面为静态生成，数据内嵌，每 30 分钟自动刷新。<br data-page-node-id="wSme0mEARaTbaitzAyJ5UP">
-  出勤率 = 出勤次数 ÷ 7（与原表口径一致，按每周 7 个场次计算，候补不计入分母）。
+  出勤率 = 出勤次数 ÷ 7（与原表口径一致，候补不计入分母）·
+  积分规则：出勤 +1、请假 0、候补 0、数据异常 -1、缺勤 -1；各职业积分排行按职业内成员平均积分排序。
 </footer>
 
 <script data-page-node-id="RgF6OcE9NirsmIIKb2iA8p" data-pnid-children="3vaOQNBygEUGFZwf6C32Ax">
-const DATA = {"slots":[{"date":"12.23 周三","act":"高原竞逐","week":1},{"date":"12.23 周三","act":"例行讨伐","week":1},{"date":"12.25 周五","act":"本服巨龙","week":1},{"date":"12.26 周六","act":"四方联赛","week":1},{"date":"12.26 周六","act":"高原竞逐","week":1},{"date":"12.27 周日","act":"本服巨龙","week":1},{"date":"12.27 周日","act":"联合讨伐","week":1}],"members":[{"seq":1,"name":"秋予安","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":2,"name":"愚舟","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":3,"name":"小小倒霉熊","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":4,"name":"蝴蝶夫人","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":5,"name":"信鵜","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":6,"name":"神马东东","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":7,"name":"神代类","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":8,"name":"洋娃娃","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":9,"name":"时岁昭昭","cls":"歌颂","rate":0.8571428571428571,"att":["出勤","候补","出勤","出勤","出勤","出勤","出勤"],"chu":6,"que":0,"hou":1,"qing":0,"yc":0},{"seq":11,"name":"雨幕","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":12,"name":"云水潺","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":13,"name":"月照","cls":"观众","rate":0.8571428571428571,"att":["出勤","候补","出勤","出勤","出勤","出勤","出勤"],"chu":6,"que":0,"hou":1,"qing":0,"yc":0},{"seq":14,"name":"春知意","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":15,"name":"小茗谣","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":16,"name":"欧皇爱梨","cls":"观众","rate":0.8571428571428571,"att":["出勤","出勤","缺勤","出勤","出勤","出勤","出勤"],"chu":6,"que":1,"hou":0,"qing":0,"yc":0},{"seq":17,"name":"小逍遥哦","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":18,"name":"疯狂铁拳","cls":"观众","rate":0.7142857142857143,"att":["出勤","数据异常","出勤","缺勤","出勤","出勤","出勤"],"chu":5,"que":1,"hou":0,"qing":0,"yc":1},{"seq":19,"name":"灰谕","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":20,"name":"苏扶","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":21,"name":"一剑霜寒十九州","cls":"观众","rate":0.8571428571428571,"att":["出勤","出勤","出勤","数据异常","出勤","出勤","出勤"],"chu":6,"que":0,"hou":0,"qing":0,"yc":1},{"seq":22,"name":"莉薇·凯瑟琳","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":23,"name":"可丽饼","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":24,"name":"糖醋岁岁","cls":"观众","rate":0.8571428571428571,"att":["出勤","出勤","数据异常","出勤","出勤","出勤","出勤"],"chu":6,"que":0,"hou":0,"qing":0,"yc":1},{"seq":25,"name":"历练","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":26,"name":"白鹤衣","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":27,"name":"克拉拉·温格勒","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":28,"name":"奥奈拉","cls":"占卜","rate":0.8571428571428571,"att":["出勤","出勤","出勤","缺勤","出勤","出勤","出勤"],"chu":6,"que":1,"hou":0,"qing":0,"yc":0},{"seq":29,"name":"小魔仙美琪","cls":"占卜","rate":0.8571428571428571,"att":["出勤","出勤","出勤","出勤","出勤","候补","出勤"],"chu":6,"que":0,"hou":1,"qing":0,"yc":0},{"seq":30,"name":"北北","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":31,"name":"从之","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":32,"name":"瑞天帝","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":33,"name":"愚昭","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":34,"name":"洛雨祁","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":35,"name":"内俸","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":36,"name":"少男心事","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":37,"name":"逐山月","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":38,"name":"浮梦须臾","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":39,"name":"拾卿卿","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":40,"name":"和屿","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":41,"name":"别天神","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":42,"name":"蝴蝶夫人","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":43,"name":"曦兮","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":44,"name":"氿卿","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":45,"name":"盥洗室圣主","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":46,"name":"艾泽尹","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":47,"name":"贰月","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":48,"name":"绫初雪","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":49,"name":"三千灵变","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":50,"name":"骏少帅气","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":51,"name":"白渡鸦","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":52,"name":"莱顿·弗莱","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":53,"name":"无距","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":54,"name":"今闪闪闪","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":55,"name":"天星","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":56,"name":"欲望之主","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":57,"name":"三迹","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":58,"name":"妻奴","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":59,"name":"二喵","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":60,"name":"破碎","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":61,"name":"运气好能输出","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":62,"name":"耗尽","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0}],"slotStats":[{"出勤":61,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":58,"缺勤":0,"候补":2,"请假":0,"数据异常":1,"空":0},{"出勤":59,"缺勤":1,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":58,"缺勤":2,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":61,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":60,"缺勤":0,"候补":1,"请假":0,"数据异常":0,"空":0},{"出勤":61,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0}]};
+const DATA = {"slots":[{"date":"12.23 周三","act":"高原竞逐","week":1},{"date":"12.23 周三","act":"例行讨伐","week":1},{"date":"12.25 周五","act":"本服巨龙","week":1},{"date":"12.26 周六","act":"四方联赛","week":1},{"date":"12.26 周六","act":"高原竞逐","week":1},{"date":"12.27 周日","act":"本服巨龙","week":1},{"date":"12.27 周日","act":"联合讨伐","week":1}],"members":[{"seq":1,"name":"秋予安","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":2,"name":"愚舟","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":3,"name":"小小倒霉熊","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":4,"name":"蝴蝶夫人","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":5,"name":"信鵜","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":6,"name":"神马东东","cls":"魔女","rate":0.8571428571428571,"att":["出勤","请假","出勤","出勤","出勤","出勤","出勤"],"chu":6,"que":0,"hou":0,"qing":1,"yc":0},{"seq":7,"name":"神代类","cls":"歌颂","rate":0.8571428571428571,"att":["出勤","出勤","出勤","出勤","缺勤","出勤","出勤"],"chu":6,"que":1,"hou":0,"qing":0,"yc":0},{"seq":8,"name":"洋娃娃","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":9,"name":"时岁昭昭","cls":"歌颂","rate":0.5714285714285714,"att":["出勤","候补","出勤","请假","出勤","候补","出勤"],"chu":4,"que":0,"hou":2,"qing":1,"yc":0},{"seq":10,"name":"雨幕","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":11,"name":"云水潺","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":12,"name":"月照","cls":"观众","rate":0.8571428571428571,"att":["出勤","候补","出勤","出勤","出勤","出勤","出勤"],"chu":6,"que":0,"hou":1,"qing":0,"yc":0},{"seq":13,"name":"春知意","cls":"观众","rate":0.8571428571428571,"att":["出勤","出勤","出勤","出勤","出勤","请假","出勤"],"chu":6,"que":0,"hou":0,"qing":1,"yc":0},{"seq":14,"name":"小茗谣","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":15,"name":"欧皇爱梨","cls":"观众","rate":0.7142857142857143,"att":["请假","出勤","缺勤","出勤","出勤","出勤","出勤"],"chu":5,"que":1,"hou":0,"qing":1,"yc":0},{"seq":16,"name":"小逍遥哦","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":17,"name":"疯狂铁拳","cls":"观众","rate":0.7142857142857143,"att":["出勤","数据异常","出勤","缺勤","出勤","出勤","出勤"],"chu":5,"que":1,"hou":0,"qing":0,"yc":1},{"seq":18,"name":"灰谕","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":19,"name":"苏扶","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":20,"name":"一剑霜寒十九州","cls":"观众","rate":0.7142857142857143,"att":["出勤","出勤","出勤","数据异常","出勤","请假","出勤"],"chu":5,"que":0,"hou":0,"qing":1,"yc":1},{"seq":21,"name":"莉薇·凯瑟琳","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":22,"name":"可丽饼","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":23,"name":"糖醋岁岁","cls":"观众","rate":0.8571428571428571,"att":["出勤","出勤","数据异常","出勤","出勤","出勤","出勤"],"chu":6,"que":0,"hou":0,"qing":0,"yc":1},{"seq":24,"name":"历练","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":25,"name":"白鹤衣","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":26,"name":"克拉拉·温格勒","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":27,"name":"洛雨祈","cls":"占卜","rate":0.8571428571428571,"att":["出勤","出勤","出勤","缺勤","出勤","出勤","出勤"],"chu":6,"que":1,"hou":0,"qing":0,"yc":0},{"seq":28,"name":"冷曦晨","cls":"占卜","rate":0.8571428571428571,"att":["出勤","出勤","出勤","出勤","出勤","候补","出勤"],"chu":6,"que":0,"hou":1,"qing":0,"yc":0},{"seq":29,"name":"逆回","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":30,"name":"小夜喵","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":31,"name":"阿天哥","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":32,"name":"清漪","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":33,"name":"小苡","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":34,"name":"北北","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":35,"name":"云蒸霞蔚","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":36,"name":"小魔仙美琪","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":37,"name":"拾卿卿","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":38,"name":"海枫","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":39,"name":"楚绫","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":40,"name":"别天神","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":41,"name":"曦兮","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":42,"name":"雾宝","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":43,"name":"罗宾先生","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":44,"name":"小听","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":45,"name":"艾朵拉·泰勒","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":46,"name":"三千灵变","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":47,"name":"梅雨","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":48,"name":"艾泽尹","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":49,"name":"汉尼拔","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":50,"name":"欧皇盛世","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":51,"name":"白白白落","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":52,"name":"谪云","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":53,"name":"和光光光","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":54,"name":"洛璃","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":55,"name":"雾栖猫猫闲","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":56,"name":"二喵","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":57,"name":"一稚","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":58,"name":"占心","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":59,"name":"耗尽","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":60,"name":"妮卡","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":61,"name":"宛吟","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0}],"slotStats":[{"出勤":60,"缺勤":0,"候补":0,"请假":1,"数据异常":0,"空":0},{"出勤":57,"缺勤":0,"候补":2,"请假":1,"数据异常":1,"空":0},{"出勤":59,"缺勤":1,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":57,"缺勤":2,"候补":0,"请假":1,"数据异常":1,"空":0},{"出勤":60,"缺勤":1,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":57,"缺勤":0,"候补":2,"请假":2,"数据异常":0,"空":0},{"出勤":61,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0}]};
 
 const STATUS_CLS = {'出勤':'b-chu','缺勤':'b-que','候补':'b-hou','请假':'b-qing','数据异常':'b-yc'};
 const CLS_LIST = ['歌颂','观众','窥秘','学徒','占卜','战士','魔女'];
@@ -331,27 +362,59 @@ const $ = s => document.querySelector(s);
     '<div class="card '+c.c+'"><div class="num">'+c.n+'</div><div class="lab">'+c.l+'</div></div>').join('');
 })();
 
-/* ===== 每日出勤柱状图 ===== */
+/* ===== 每场出勤总览（SVG 堆叠柱状图） ===== */
 let curSlot = -1;
 (function(){
   const wrap = $('#slotBar');
-  const max = Math.max(5, ...DATA.slotStats.map(s=>s['出勤']+s['缺勤']+s['候补']+s['请假']+s['数据异常']));
-  wrap.innerHTML = DATA.slots.map((s,i)=>{
+  const N = DATA.slots.length;
+  const W = Math.max(660, N*90), H = 250;
+  const padL = 34, padR = 12, padT = 30, padB = 52;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const total = DATA.members.length || 1;
+  const maxV = Math.max(total, ...DATA.slotStats.map(s=>s['出勤']+s['缺勤']+s['候补']+s['请假']+s['数据异常']));
+  const slotW = plotW / N;
+  const barW = Math.min(46, slotW*0.58);
+  const colors = {'出勤':'#3fb27a','请假':'#8a7fd6','候补':'#e2a23f','数据异常':'#c76bd4','缺勤':'#e8546a'};
+  const order = ['出勤','请假','候补','数据异常','缺勤'];
+  const y = v => padT + plotH - (v/maxV*plotH);
+  let svg = '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="每场出勤总览">';
+  // 网格线 + Y 轴刻度
+  for(let g=0; g<=4; g++){
+    const gy = padT + plotH*(g/4);
+    const val = Math.round(maxV*(1-g/4));
+    svg += '<line class="grid-line" x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'"/>';
+    svg += '<text class="axis-txt" x="'+(padL-6)+'" y="'+(gy+3)+'" text-anchor="end">'+val+'</text>';
+  }
+  DATA.slots.forEach((s,i)=>{
     const st = DATA.slotStats[i];
-    const scale = v => Math.round(v/max*100);
-    return '<div class="col" data-i="'+i+'" title="'+s.date+' '+s.act+'">'
-      +'<div class="bars">'
-      +'<div class="b qt" style="height:'+scale(st['候补'])+'%"></div>'
-      +'<div class="b que" style="height:'+scale(st['缺勤'])+'%"></div>'
-      +'<div class="b chu" style="height:'+scale(st['出勤'])+'%"></div>'
-      +'</div>'
-      +'<div class="dl">'+s.date.replace(' 周','<br>周')+'</div>'
-      +'</div>';
-  }).join('');
-  wrap.addEventListener('click', e=>{
-    const col = e.target.closest('.col');
-    if(!col) return;
-    showSlot(+col.dataset.i);
+    const cx = padL + slotW*i + slotW/2;
+    const bx = cx - barW/2;
+    let acc = 0;
+    svg += '<g class="bar-col" data-i="'+i+'">';
+    // 堆叠色块（从下往上：出勤 -> 请假 -> 候补 -> 数据异常 -> 缺勤）
+    order.forEach(k=>{
+      const v = st[k]||0;
+      if(v<=0) return;
+      const h = v/maxV*plotH;
+      const yy = y(acc+v);
+      svg += '<rect x="'+bx.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+Math.max(h,1).toFixed(1)+'" fill="'+colors[k]+'">'
+        +'<title>'+k+' '+v+' 人</title></rect>';
+      acc += v;
+    });
+    // 出勤率标签（柱顶）
+    const rate = st['出勤']/total*100;
+    svg += '<text class="pct-txt" x="'+cx.toFixed(1)+'" y="'+(padT-8)+'" text-anchor="middle">'+rate.toFixed(0)+'%</text>';
+    // 日期（两行）+ 场次名
+    const dp = s.date.split(' ');
+    svg += '<text class="date-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+16)+'" text-anchor="middle">'+(dp[0]||'')+'</text>';
+    svg += '<text class="act-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+30)+'" text-anchor="middle">'+(dp[1]||'')+'</text>';
+    svg += '<text class="act-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+43)+'" text-anchor="middle">'+s.act+'</text>';
+    svg += '</g>';
+  });
+  svg += '</svg>';
+  wrap.innerHTML = svg;
+  wrap.querySelectorAll('.bar-col').forEach(g=>{
+    g.addEventListener('click', ()=>showSlot(+g.dataset.i));
   });
 })();
 function showSlot(i){
@@ -386,37 +449,72 @@ function showSlot(i){
   }).join('');
 })();
 
-/* ===== 排行榜 ===== */
+/* ===== 各职业积分排行 ===== */
+function memberScore(m){
+  let s = 0;
+  m.att.forEach(v=>{
+    if(v==='出勤') s+=1;
+    else if(v==='缺勤') s-=1;
+    else if(v==='数据异常') s-=1;
+    // 请假、候补 0 分
+  });
+  return s;
+}
 (function(){
-  const top = (key, n, fmt) => [...DATA.members].sort((a,b)=>b[key]-a[key]).slice(0,n)
-    .map((m,i)=>'<div class="rank-row"><span class="no">'+(i+1)+'</span><span class="nm"><span class="cls '+m.cls+'">'+m.cls+'</span> '+m.name+'</span><span class="vl">'+(fmt?fmt(m):m[key])+'</span></div>').join('');
-  const rateTop = DATA.members.filter(m=>m.rate!=null && m.chu>0).sort((a,b)=>b.rate-a.rate).slice(0,8)
-    .map((m,i)=>'<div class="rank-row"><span class="no">'+(i+1)+'</span><span class="nm"><span class="cls '+m.cls+'">'+m.cls+'</span> '+m.name+'</span><span class="vl">'+(m.rate*100).toFixed(1)+'%</span></div>').join('');
-  $('#rankPanel').innerHTML =
-    '<div class="grid2" style="gap:4px 24px">'
-    +'<div><div style="color:var(--green);font-weight:700;font-size:13px;margin:4px 0">出勤次数 TOP 8</div>'+top('chu',8)+'</div>'
-    +'<div><div style="color:var(--red);font-weight:700;font-size:13px;margin:4px 0">缺勤次数 TOP 8</div>'+top('que',8)+'</div>'
-    +'<div><div style="color:var(--gold);font-weight:700;font-size:13px;margin:8px 0 4px">候补次数 TOP 8</div>'+top('hou',8)+'</div>'
-    +'<div><div style="color:var(--accent);font-weight:700;font-size:13px;margin:8px 0 4px">出勤率 TOP 8</div>'+rateTop+'</div>'
-    +'</div>';
+  const colors = {'歌颂':'#e58a3c','观众':'#2fa6a6','窥秘':'#9a5cd0','学徒':'#3fae62','占卜':'#ef6a5e','战士':'#5a7fd6','魔女':'#c76bd4'};
+  // 给每个成员算积分
+  DATA.members.forEach(m=>{ m.score = memberScore(m); });
+  // 个人积分冠军
+  const champion = [...DATA.members].sort((a,b)=>b.score-a.score)[0];
+  // 各职业平均积分
+  const groups = {};
+  DATA.members.forEach(m=>{
+    if(!groups[m.cls]) groups[m.cls] = [];
+    groups[m.cls].push(m.score);
+  });
+  const clsAvg = CLS_LIST.filter(c=>groups[c]).map(c=>{
+    const arr = groups[c];
+    return {cls:c, avg:arr.reduce((a,b)=>a+b,0)/arr.length, cnt:arr.length, best:Math.max(...arr)};
+  }).sort((a,b)=>b.avg-a.avg);
+  const maxAvg = Math.max(1, ...clsAvg.map(g=>g.avg));
+  let html = '';
+  if(champion){
+    html += '<div class="score-hero"><div class="medal">🏆</div><div class="info">'
+      +'<div class="nm">积分之星 <span class="cls '+champion.cls+'">'+champion.cls+'</span> '+champion.name+'</div>'
+      +'<div style="font-size:11px;color:#b98a3e;margin-top:2px">出勤 '+champion.chu+' · 缺勤 '+champion.que+' · 数据异常 '+champion.yc+'</div>'
+      +'</div><div class="sc">'+champion.score+' 分</div></div>';
+  }
+  html += clsAvg.map((g,i)=>{
+    const w = Math.max(2, g.avg/maxAvg*100);
+    return '<div class="cls-score-row"><span class="rk'+(i===0?' top':'')+'">'+(i+1)+'</span>'
+      +'<span class="cls '+g.cls+'" style="flex:none"><span style="width:8px;height:8px;border-radius:3px;background:'+(colors[g.cls]||'#999')+';display:inline-block;margin-right:5px"></span>'+g.cls+'</span>'
+      +'<span class="bar"><i style="width:'+w.toFixed(1)+'%;background:linear-gradient(90deg,'+(colors[g.cls]||'#999')+'88,'+(colors[g.cls]||'#999')+')"></i></span>'
+      +'<span class="av">'+g.avg.toFixed(2)+' 分</span></div>';
+  }).join('');
+  html += '<div class="score-note">积分规则：出勤 +1 · 请假 0 · 候补 0 · 数据异常 -1 · 缺勤 -1。<br>按职业内全部成员场均积分排序，反映各职业整体出勤质量。</div>';
+  $('#rankPanel').innerHTML = html;
 })();
 
 /* ===== 考勤总表 ===== */
 function renderGrid(filter){
   const f = (filter||'').trim().toLowerCase();
   const ms = DATA.members.filter(m=>!f || m.name.toLowerCase().includes(f) || m.cls.includes(f));
-  const head = '<tr><th style="text-align:left;position:sticky;left:0;z-index:6;background:var(--panel2)">成员</th><th>职业</th><th>出勤率</th><th>出勤</th><th>缺勤</th><th>候补</th>'
-    + DATA.slots.map(s=>'<th><div class="mini"><span class="d">'+s.date.split(' ')[0]+'</span><span class="d">'+s.date.split(' ')[1]+'</span></div></th>').join('')+'</tr>';
+  const head = '<tr><th style="text-align:left;position:sticky;left:0;z-index:6;background:var(--panel2)">成员</th><th>职业</th><th>积分</th><th>出勤率</th><th>出勤</th><th>缺勤</th><th>候补</th><th>请假</th><th>异常</th>'
+    + DATA.slots.map(s=>'<th><div class="mini"><span class="d">'+s.date.split(' ')[0]+'</span><span class="d">'+s.date.split(' ')[1]+'</span><span class="d" title="'+s.act+'">'+s.act+'</span></div></th>').join('')+'</tr>';
   const body = ms.map(m=>{
     const cells = m.att.map((v,i)=>{
       if(!v) return '<td><span class="badge b-none">·</span></td>';
       return '<td><span class="badge '+STATUS_CLS[v]+'" title="'+DATA.slots[i].date+' '+DATA.slots[i].act+'">'+v+'</span></td>';
     }).join('');
     const rateTxt = m.rate!=null ? (m.rate*100).toFixed(1)+'%' : '—';
+    const score = m.score!=null ? m.score : memberScore(m);
+    const scoreColor = score>0?'var(--green)':(score<0?'var(--red)':'var(--txt2)');
     return '<tr><td class="nm-cell" onclick="openMember('+DATA.members.indexOf(m)+')"><span class="seq">'+m.seq+'</span> '+m.name+'</td>'
       +'<td><span class="cls '+m.cls+'">'+m.cls+'</span></td>'
+      +'<td style="font-weight:800;color:'+scoreColor+'">'+score+'</td>'
       +'<td class="rate">'+rateTxt+'</td>'
       +'<td style="color:var(--green)">'+m.chu+'</td><td style="color:var(--red)">'+m.que+'</td><td style="color:var(--gold)">'+m.hou+'</td>'
+      +'<td style="color:#8a7fd6">'+m.qing+'</td><td style="color:var(--cyan)">'+m.yc+'</td>'
       +cells+'</tr>';
   }).join('');
   $('#gridTable').innerHTML = head + body;
@@ -444,7 +542,35 @@ document.addEventListener('click', e=>{
   if(!e.target.closest('.search-wrap')) sugg.classList.remove('show');
 });
 
-/* ===== 成员详情弹窗 ===== */
+/* ===== 成员详情弹窗（含出勤状态饼图） ===== */
+function pieSVG(parts){
+  // parts: [{label,value,color}] -> SVG 环形饼图
+  const total = parts.reduce((a,p)=>a+p.value,0);
+  const R = 62, r = 34, cx = 80, cy = 80;
+  if(total<=0) return '<svg class="pie-svg" viewBox="0 0 160 160"><circle cx="80" cy="80" r="62" fill="none" stroke="#f0d8e2" stroke-width="28"/></svg>';
+  let html = '<svg class="pie-svg" viewBox="0 0 160 160">';
+  let ang = -Math.PI/2; // 从 12 点方向开始
+  parts.forEach(p=>{
+    if(p.value<=0) return;
+    const frac = p.value/total;
+    const a2 = ang + frac*Math.PI*2;
+    const large = frac>0.5?1:0;
+    const x1 = cx+R*Math.cos(ang), y1 = cy+R*Math.sin(ang);
+    const x2 = cx+R*Math.cos(a2), y2 = cy+R*Math.sin(a2);
+    const x3 = cx+r*Math.cos(a2), y3 = cy+r*Math.sin(a2);
+    const x4 = cx+r*Math.cos(ang), y4 = cy+r*Math.sin(ang);
+    const d = 'M '+x1.toFixed(2)+' '+y1.toFixed(2)
+      +' A '+R+' '+R+' 0 '+large+' 1 '+x2.toFixed(2)+' '+y2.toFixed(2)
+      +' L '+x3.toFixed(2)+' '+y3.toFixed(2)
+      +' A '+r+' '+r+' 0 '+large+' 0 '+x4.toFixed(2)+' '+y4.toFixed(2)+' Z';
+    html += '<path d="'+d+'" fill="'+p.color+'"><title>'+p.label+' '+p.value+' 场 ('+(frac*100).toFixed(1)+'%)</title></path>';
+    ang = a2;
+  });
+  html += '<text x="80" y="76" text-anchor="middle" font-size="21" font-weight="800" fill="#5c3648">'+total+'</text>';
+  html += '<text x="80" y="94" text-anchor="middle" font-size="11" fill="#c49aae">总场次</text>';
+  html += '</svg>';
+  return html;
+}
 function openMember(idx){
   const m = DATA.members[idx];
   const stats = [
@@ -455,6 +581,16 @@ function openMember(idx){
     {n:m.yc, l:'数据异常', c:'var(--cyan)'},
     {n:m.rate!=null?(m.rate*100).toFixed(1)+'%':'—', l:'出勤率', c:'var(--accent)'}
   ];
+  const pieParts = [
+    {label:'出勤', value:m.chu, color:'#3fb27a'},
+    {label:'请假', value:m.qing, color:'#8a7fd6'},
+    {label:'候补', value:m.hou, color:'#e2a23f'},
+    {label:'数据异常', value:m.yc, color:'#c76bd4'},
+    {label:'缺勤', value:m.que, color:'#e8546a'}
+  ];
+  const pieTotal = pieParts.reduce((a,p)=>a+p.value,0) || 1;
+  const legend = pieParts.map(p=>'<div class="li"><span class="dot" style="background:'+p.color+'"></span>'+p.label+'<span class="pv">'+p.value+' 场 · '+(p.value/pieTotal*100).toFixed(0)+'%</span></div>').join('');
+  const pieBlock = '<div class="pie-wrap">'+pieSVG(pieParts)+'<div style="flex:1;min-width:160px"><div style="font-weight:700;font-size:13px;margin-bottom:8px;color:var(--txt2)">出勤状态分布</div><div class="pie-legend">'+legend+'</div></div></div>';
   const cells = DATA.slots.map((s,i)=>{
     const v = m.att[i];
     return '<div class="m-cell"><div class="d">'+s.date.split(' ')[0]+' '+s.date.split(' ')[1]+'</div><div class="a" title="'+s.act+'">'+s.act+'</div>'
@@ -462,8 +598,9 @@ function openMember(idx){
   }).join('');
   $('#modalBody').innerHTML =
     '<h3><span class="seq" style="color:var(--txt3);font-size:14px">#'+m.seq+'</span>'+m.name+'<span class="cls '+m.cls+'">'+m.cls+'</span></h3>'
-    +'<div class="m-sub">全部 '+DATA.slots.length+' 个场次记录</div>'
+    +'<div class="m-sub">全部 '+DATA.slots.length+' 个场次记录 · 积分 '+(m.score!=null?m.score:memberScore(m))+' 分</div>'
     +'<div class="m-stats">'+stats.map(s=>'<div class="m-stat"><div class="n" style="color:'+s.c+'">'+s.n+'</div><div class="l">'+s.l+'</div></div>').join('')+'</div>'
+    +pieBlock
     +'<div class="m-grid">'+cells+'</div>';
   $('#modalMask').classList.add('show');
 }
