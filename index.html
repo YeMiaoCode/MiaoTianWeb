@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html data-page-node-id="yGVa87GZuCwtYCPwmEHPsd" lang="zh-CN"><head data-page-node-id="HWqFlhqzwZ8kbzpF76GdW6">
+<meta data-page-node-id="1yZ6bs2yGTE4Aq0HmOv1Y0" charset="UTF-8">
+<meta data-page-node-id="MuoUlCNhv1mmBwZZGQLCK3" name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-page-node-id="GMvupzVeADclRr3rUIz1Ka" data-pnid-children="p6mLKUt1K3Nvq7DOsAU3K8">二喵后援会 · 公会出勤统计面板</title>
+<style data-page-node-id="O7ItxEnzht3IIKBneSjNgj" data-pnid-children="D2WQq4EGwhnjEnP4GRehE6">
+:root{
+  --bg:#fff3f7; --bg2:#ffe9f1; --panel:#ffffff; --panel2:#fff0f6;
+  --line:#f6c3d8; --line2:#efa8c6;
+  --txt:#5c3648; --txt2:#9c6f83; --txt3:#c49aae;
+  --accent:#ff6fa5; --accent2:#ff9ebc; --purple:#ff5c8a; --cyan:#c76bd4;
+  --red:#e8546a; --green:#3fb27a; --blue:#8a7fd6;
+  --gold:#e2a23f;
+  --shadow:0 10px 32px rgba(232,110,150,.18);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23ffb7cf' opacity='.42'%3E%3Cellipse cx='52' cy='86' rx='17' ry='14'/%3E%3Cellipse cx='28' cy='62' rx='7.5' ry='10'/%3E%3Cellipse cx='44' cy='50' rx='7.5' ry='10'/%3E%3Cellipse cx='62' cy='50' rx='7.5' ry='10'/%3E%3Cellipse cx='78' cy='62' rx='7.5' ry='10'/%3E%3C/g%3E%3Cg fill='%23ffc9db' opacity='.36' transform='rotate(18 115 30) scale(.62)'%3E%3Cellipse cx='115' cy='40' rx='17' ry='14'/%3E%3Cellipse cx='91' cy='16' rx='7.5' ry='10'/%3E%3Cellipse cx='107' cy='4' rx='7.5' ry='10'/%3E%3Cellipse cx='125' cy='4' rx='7.5' ry='10'/%3E%3Cellipse cx='141' cy='16' rx='7.5' ry='10'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(1200px 800px at 15% -10%,#ffd9e6 0%,transparent 55%),
+    radial-gradient(1000px 700px at 100% 0%,#ffe3ee 0%,transparent 50%),
+    linear-gradient(160deg,#fff3f7 0%,#ffeef5 55%,#ffebf2 100%);
+  background-attachment:fixed;
+  color:var(--txt);
+  min-height:100vh;
+}
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,241,248,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1280px;margin:0 auto;padding:16px 24px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo .emblem{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+  box-shadow:0 4px 16px rgba(255,111,165,.45);
+}
+.logo h1{font-size:19px;font-weight:700;letter-spacing:1px}
+.logo .sub{font-size:12px;color:var(--txt3);margin-top:2px}
+.search-wrap{flex:1;min-width:240px;position:relative}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box input{
+  width:100%;padding:12px 16px;padding-right:44px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  color:var(--txt);font-size:15px;outline:none;transition:.2s;
+}
+.search-box input::placeholder{color:var(--txt3)}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,111,165,.2)}
+.search-box .icon{position:absolute;right:14px;color:var(--txt3);pointer-events:none}
+.suggest{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;
+  background:var(--panel2);border:1px solid var(--line2);border-radius:12px;
+  max-height:320px;overflow-y:auto;box-shadow:var(--shadow);display:none;
+}
+.suggest.show{display:block}
+.suggest .item{
+  padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid rgba(214,80,120,.08);font-size:14px;
+}
+.suggest .item:last-child{border-bottom:none}
+.suggest .item:hover{background:rgba(255,111,165,.12)}
+.cls{display:inline-flex;align-items:center;gap:4px;font-weight:600;padding:3px 10px;border-radius:8px;font-size:12px;flex:none}
+.cls.歌颂{background:rgba(229,138,60,.14);color:#c76e26}
+.cls.观众{background:rgba(47,166,166,.14);color:#1f8787}
+.cls.窥秘{background:rgba(154,92,208,.15);color:#8447b8}
+.cls.学徒{background:rgba(63,174,98,.14);color:#2e8f4f}
+.cls.占卜{background:rgba(239,106,94,.14);color:#d04a3f}
+.cls.战士{background:rgba(90,127,214,.14);color:#4064c0}
+.cls.魔女{background:rgba(199,107,212,.16);color:#a347b2}
+main{max-width:1280px;margin:0 auto;padding:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{
+  padding:8px 15px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600;
+  background:var(--panel);border:1px solid var(--line);color:var(--txt2);transition:.2s;
+}
+.tab:hover{border-color:var(--line2);color:var(--txt)}
+.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-bottom:26px}
+.card{
+  background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);
+  border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.6}
+.card .num{font-size:26px;font-weight:800;color:var(--accent);letter-spacing:.5px}
+.card .lab{font-size:12px;color:var(--txt3);margin-top:6px}
+.card.c-g .num{color:var(--green)} .card.c-r .num{color:var(--red)}
+.card.c-b .num{color:var(--cyan)} .card.c-p .num{color:var(--purple)} .card.c-y .num{color:var(--gold)}
+section{margin-bottom:30px}
+h2{font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:17px;height:17px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23ff6fa5'%3E%3Cellipse cx='32' cy='43' rx='15' ry='11.5'/%3E%3Cellipse cx='13' cy='25' rx='6.5' ry='8.5'/%3E%3Cellipse cx='25' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='39' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='51' cy='25' rx='6.5' ry='8.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.panel{
+  background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow);
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.cls-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cls-row .bar{flex:1;height:10px;background:rgba(214,80,120,.10);border-radius:5px;overflow:hidden}
+.cls-row .bar i{display:block;height:100%;border-radius:5px}
+.cls-row .cnt{font-size:13px;color:var(--txt2);width:60px;text-align:right;flex:none}
+.rank-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(214,80,120,.12);font-size:14px}
+.rank-row:last-child{border-bottom:none}
+.rank-row .no{width:26px;height:22px;border-radius:6px;background:rgba(255,111,165,.14);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.rank-row .nm{flex:1;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-row .vl{color:var(--txt2);font-weight:600;flex:none}
+.slotbar{display:flex;align-items:flex-end;gap:6px;height:150px;padding:0 4px}
+.slotbar .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;cursor:pointer}
+.slotbar .bars{display:flex;flex-direction:column;justify-content:flex-end;width:100%;height:118px;gap:2px}
+.slotbar .b{width:100%;border-radius:3px;min-height:2px;transition:.2s}
+.slotbar .b.chu{background:linear-gradient(180deg,#63cf92,#3aa76b)}
+.slotbar .b.que{background:linear-gradient(180deg,#f2607d,#cf4a65)}
+.slotbar .b.qt{background:linear-gradient(180deg,#ffc46b,#e2a23f)}
+.slotbar .col:hover .bars{filter:brightness(1.25)}
+.slotbar .dl{font-size:10px;color:var(--txt3);white-space:nowrap;overflow:hidden;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13px}
+.th-wrap{overflow-x:auto;border-radius:12px}
+.grid-table th{
+  position:sticky;top:0;z-index:5;
+  background:var(--panel2);color:var(--txt2);font-weight:600;font-size:11px;
+  padding:8px 6px;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+.grid-table td{padding:6px 6px;border-bottom:1px solid rgba(214,80,120,.10);text-align:center;white-space:nowrap}
+.grid-table tr:hover td{background:rgba(255,111,165,.09)}
+.grid-table .nm-cell{text-align:left;font-weight:600;color:var(--txt);cursor:pointer;position:sticky;left:0;background:var(--panel);z-index:4}
+.grid-table tr:hover .nm-cell{background:#ffe4ee}
+.grid-table .seq{color:var(--txt3);font-size:12px}
+.grid-table .rate{color:var(--accent);font-weight:700}
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:9px;font-size:11px;font-weight:600;line-height:1.4;
+}
+.badge.b-chu{background:rgba(63,178,122,.15);color:#2e8f5b}
+.badge.b-que{background:rgba(232,84,106,.15);color:#d13d59}
+.badge.b-hou{background:rgba(226,162,63,.16);color:#b97f22}
+.badge.b-qing{background:rgba(138,127,214,.16);color:#6f61c0}
+.badge.b-yc{background:rgba(199,107,212,.15);color:#a347b2}
+.badge.b-none{color:var(--txt3);opacity:.4}
+.mini{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.mini .d{font-size:9px;color:var(--txt3);line-height:1}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(122,42,74,.45);backdrop-filter:blur(4px);
+  z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:linear-gradient(160deg,var(--panel) 0%,var(--bg2) 100%);
+  border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);
+  max-width:860px;width:100%;max-height:86vh;overflow-y:auto;padding:24px;
+}
+.modal h3{font-size:18px;margin-bottom:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.modal .m-sub{color:var(--txt3);font-size:13px;margin-bottom:16px}
+.m-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-bottom:16px}
+.m-stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.m-stat .n{font-size:18px;font-weight:800}
+.m-stat .l{font-size:11px;color:var(--txt3);margin-top:2px}
+.m-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.m-cell{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
+.m-cell .d{font-size:10px;color:var(--txt3)}
+.m-cell .a{font-size:10px;color:var(--txt2);margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.close-x{
+  position:sticky;top:0;float:right;width:30px;height:30px;border-radius:9px;
+  background:rgba(255,111,165,.10);border:1px solid var(--line);color:var(--txt2);
+  font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.close-x:hover{background:rgba(255,93,93,.18);color:var(--red)}
+.empty-tip{color:var(--txt3);font-size:13px;padding:10px 0}
+/* ===== 公会规则 ===== */
+.rules-section{margin-bottom:30px}
+.rules-intro{
+  text-align:center;font-size:13px;color:var(--txt2);margin-bottom:12px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.rules-intro::before,.rules-intro::after{
+  content:"";width:15px;height:15px;flex:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23f191b8'%3E%3Cellipse cx='32' cy='43' rx='15' ry='11.5'/%3E%3Cellipse cx='13' cy='25' rx='6.5' ry='8.5'/%3E%3Cellipse cx='25' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='39' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='51' cy='25' rx='6.5' ry='8.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+}
+.rule-panel{height:100%}
+.rule-panel h3{
+  font-size:16px;font-weight:800;margin-bottom:12px;color:var(--accent);
+  display:flex;align-items:center;gap:8px;
+  padding-bottom:10px;border-bottom:2px dashed var(--line2);
+}
+.rule-panel ol{padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.8;color:var(--txt)}
+.rule-panel ol li::marker{color:var(--accent);font-weight:700}
+.rule-panel b{color:var(--accent)}
+.rule-panel .r-desc{color:var(--txt2);font-size:13px;margin-top:2px;line-height:1.75}
+footer{max-width:1280px;margin:0 auto;padding:10px 24px 34px;color:var(--txt3);font-size:12px;line-height:1.8}
+footer a{color:var(--cyan);text-decoration:none}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body data-page-node-id="PenfAT7r8apCY0NkH0x4d5">
+<header data-page-node-id="oAlHV9gfRUMrxrvRdvNorJ">
+  <div data-page-node-id="QDnvKJfRkFeXvVFXfHqlTR" class="header-inner">
+    <div data-page-node-id="iezGK5x7GrTQUJGY8PrFF5" class="logo">
+      <div data-page-node-id="OrUEWL7EZ5qXZU5eYOxCWm" class="emblem"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23ffffff'%3E%3Cellipse cx='32' cy='43' rx='15' ry='11.5'/%3E%3Cellipse cx='13' cy='25' rx='6.5' ry='8.5'/%3E%3Cellipse cx='25' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='39' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='51' cy='25' rx='6.5' ry='8.5'/%3E%3C/g%3E%3C/svg%3E" style="width:26px;height:26px" alt="猫爪"></div>
+      <div data-page-node-id="YuSDXtf45WPFZiN4IU45Yo">
+        <h1 data-page-node-id="f1P9Zd7KkgXPwrSnAkJe3t">二喵后援会 · 出勤统计面板</h1>
+        <div data-page-node-id="GZMbCnZGyuIfKYosmrzq6V" class="sub">公会出勤记录 · 数据截至 12.26 周六 · 新赛季第一周</div>
+      </div>
+    </div>
+    <div data-page-node-id="ZerGvNnL9YcCZ7eOSBDVjB" class="search-wrap">
+      <div data-page-node-id="IotlD82MitNcAmoxNWkTld" class="search-box">
+        <input data-page-node-id="IbFeAEYuKD4GoCkjGqGb7x" id="searchInput" type="text" placeholder="搜索成员名或职业…（如：无距 / 战士）">
+        <span data-page-node-id="bpEbHgeM6o40ayiCvZNXFg" class="icon">🔍</span>
+      </div>
+      <div data-page-node-id="HEUevRDa66mYO1MaQs7jpA" class="suggest" id="suggest"></div>
+    </div>
+  </div>
+</header>
+
+<main data-page-node-id="yq4DUECubqRAd7TBaHfGqA">
+  <section class="rules-section">
+    <div class="rules-intro">公会规则 · 出勤先行，撸猫优先</div>
+    <div class="grid2">
+      <div class="panel rule-panel">
+        <h3><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6fa5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3Cpath d='M9 12h6M9 16h6'/%3E%3C/svg%3E" style="width:17px;height:17px;flex:none" alt=""> 出勤规则</h3>
+        <ol>
+          <li>每次活动开始前 30 分钟开团，所有人上号进团 oopz 集合，房间号<b>【976941047】</b>位置先到先得，进团就是正式成员，每次活动开始前 5 分钟截止出勤名单，记录进团人员及进 oopz 人员。</li>
+          <li>所有人必须进入 oopz 并打开听筒听指挥，进了 oopz 的把游戏听筒关了，无法使用需提前私信会长说明原因。</li>
+          <li>关系到公会名次的比赛，所有人必须到场，会在群里提前说明，未到场成员不能参与征服和神选的奖励分配环节。</li>
+          <li>重大事件或紧急情况，可提前私信会长说明原因请假，每周有一次请假次数。</li>
+          <li>活动开始，若 60 人团未满，所有不在团里的正式成员和候补成员均记为缺勤，若 60 人团已满，后续到场人员记为出勤，直接等活动结束吃分红即可。</li>
+          <li>缺勤/请假/数据异常，会记录为未出勤，出勤率在 90% 以下，根据实际情况进行成员优化。</li>
+        </ol>
+      </div>
+      <div class="panel rule-panel">
+        <h3><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6fa5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E" style="width:17px;height:17px;flex:none" alt=""> 奖励规则</h3>
+        <ol>
+          <li><b>征服之证（每周发放）</b>
+            <div class="r-desc">分配方式为，每周发放名额，从拥有赌神的成员中摇骰子发放，每周一统计拥有赌神名单，若发完有赌神的征服之证还有剩余，从全勤的成员中随机抽取发放。</div>
+          </li>
+          <li><b>神选席位（战略服结束发放）</b>
+            <div class="r-desc">分配方式为，优先本月出勤率 90% 以上六个职业战功第一的成员，然后是管理，然后是依次各职业顺位分配，可以转让给公会其他成员，只要大家一起努力，都能拿到神选席位。</div>
+          </li>
+          <li><b>神降红装</b>
+            <div class="r-desc">如果我们能拿到衣服的话，一套给带咱们拿到衣服车头作为谢礼，其他所有衣服全卖，公会成员想要的话优先选择，价格待定，按市场价八折，卖衣服的钱用来当公会福利资金，发零食饮料月卡之类的。</div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div data-page-node-id="esUjKwe9uJKuCo0zN0f6hV" class="cards" id="overviewCards"></div>
+
+  <section data-page-node-id="OoUpcSfL8WY3iKb5RQ74Dn">
+    <h2 data-page-node-id="hELUAyydM5XivpXUMF5N1u">每日出勤概况</h2>
+    <div data-page-node-id="NcbZv1pxbRQaSiDErcJhR4" class="panel">
+      <div data-page-node-id="2FhCIevFvNc2Fdjoz9d0XI" class="slotbar" id="slotBar"></div>
+      <div data-page-node-id="6GGWANUSwA06bAkxOWWU6g" style="display:flex;gap:18px;margin-top:12px;font-size:12px;color:var(--txt2);flex-wrap:wrap">
+        <span data-page-node-id="di8NneELESEHb56amGj4IA"><i data-page-node-id="fwBKKek6GgkZUcD5aPXeNX" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#3fb27a;margin-right:5px"></i>出勤</span>
+        <span data-page-node-id="rXcOKyp4IYc28dxlgSa4JI"><i data-page-node-id="9ggJYBAaEUslnRzKeAZ0Md" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e8546a;margin-right:5px"></i>缺勤</span>
+        <span data-page-node-id="3D2iKwGBq0V4Tqrwt2KpM6"><i data-page-node-id="CCkXs2LZ1ILxRQwZFJ5uiW" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e2a23f;margin-right:5px"></i>候补</span>
+        <span data-page-node-id="SkwBKwKQjG8mTUncHw0nOG" style="color:var(--txt3)">（点击柱子可查看该场次详情）</span>
+      </div>
+      <div data-page-node-id="lhuGmdCzvFUHdYbld7QIed" id="slotDetail" style="margin-top:14px;display:none"></div>
+    </div>
+  </section>
+
+  <div data-page-node-id="o03Ej1clgwEmWAPdCC1MTS" class="grid2">
+    <section data-page-node-id="XkJI1YIv8cvDuqjvQoqs3o">
+      <h2 data-page-node-id="2pxQ3hD7pFYKSe1zE2Jxmo">职业分布</h2>
+      <div data-page-node-id="ByZu1EpPMsvtkPzAHajutJ" class="panel" id="clsPanel"></div>
+    </section>
+    <section data-page-node-id="FzKiYv4OAY4E4hfFsTUijr">
+      <h2 data-page-node-id="a2E0bCrMk6vQ7ng2bLpDx4">排行榜</h2>
+      <div data-page-node-id="mNtKiVNoTLu1Nu88TVsdp3" class="panel" id="rankPanel"></div>
+    </section>
+  </div>
+
+  <section data-page-node-id="Ia56V5XOitzvYyzlAE9Dqj">
+    <h2 data-page-node-id="h83FDeCPA1CeGDHZOP12J3">所有成员 · 考勤总表</h2>
+    <div data-page-node-id="Jr6HenVpl34BXC4jS0FgYi" class="panel th-wrap">
+      <table data-page-node-id="dn6LZrX7iprF2FaOphyoza" class="grid-table" id="gridTable"></table>
+      <div data-page-node-id="bImz34rSEAXMOjC5xhZS3W" class="empty-tip" id="gridEmpty" style="display:none">没有匹配的成员</div>
+    </div>
+  </section>
+</main>
+
+<div data-page-node-id="QGWiX1ABYUiZ2rM1Aphlw6" class="modal-mask" id="modalMask">
+  <div data-page-node-id="0AorvDRYK8oZCrDEkUAxHC" class="modal">
+    <button data-page-node-id="Ff1QfG6PniZTU0xBAHADVS" class="close-x" onclick="closeModal()">✕</button>
+    <div data-page-node-id="1p4WaGnMCRoWdgYpiX0uBU" id="modalBody"></div>
+  </div>
+</div>
+
+<footer data-page-node-id="5jrjwobvHTAw4npe4fCAeB">
+  数据来源：<a data-page-node-id="9AdWoGJO8f4sjOYLyJU4Yq" href="https://www.kdocs.cn/l/crb8I2uWaewJ" target="_blank">金山文档《公会出勤记录表》</a>（只读快照）·
+  统计范围：12.23 周三 ～ 12.27 周日 共 28 个场次（新赛季第 1～4 周）·
+  页面为静态生成，数据内嵌，每 30 分钟自动刷新。<br data-page-node-id="wSme0mEARaTbaitzAyJ5UP">
+  出勤率 = 出勤次数 ÷ 7（与原表口径一致，按每周 7 个场次计算，候补不计入分母）。
+</footer>
+
+<script data-page-node-id="RgF6OcE9NirsmIIKb2iA8p" data-pnid-children="3vaOQNBygEUGFZwf6C32Ax">
+const DATA = {"slots":[{"date":"12.23 周三","act":"高原竞逐","week":1},{"date":"12.23 周三","act":"例行讨伐","week":1},{"date":"12.25 周五","act":"本服巨龙","week":1},{"date":"12.26 周六","act":"四方联赛","week":1},{"date":"12.26 周六","act":"高原竞逐","week":1},{"date":"12.27 周日","act":"本服巨龙","week":1},{"date":"12.27 周日","act":"联合讨伐","week":1},{"date":"12.23 周三","act":"高原竞逐","week":2},{"date":"12.23 周三","act":"例行讨伐","week":2},{"date":"12.25 周五","act":"本服巨龙","week":2},{"date":"12.26 周六","act":"四方联赛","week":2},{"date":"12.26 周六","act":"高原竞逐","week":2},{"date":"12.27 周日","act":"本服巨龙","week":2},{"date":"12.27 周日","act":"联合讨伐","week":2},{"date":"12.23 周三","act":"高原竞逐","week":3},{"date":"12.23 周三","act":"例行讨伐","week":3},{"date":"12.25 周五","act":"本服巨龙","week":3},{"date":"12.26 周六","act":"四方联赛","week":3},{"date":"12.26 周六","act":"高原竞逐","week":3},{"date":"12.27 周日","act":"本服巨龙","week":3},{"date":"12.27 周日","act":"联合讨伐","week":3},{"date":"12.23 周三","act":"高原竞逐","week":4},{"date":"12.23 周三","act":"例行讨伐","week":4},{"date":"12.25 周五","act":"本服巨龙","week":4},{"date":"12.26 周六","act":"四方联赛","week":4},{"date":"12.26 周六","act":"高原竞逐","week":4},{"date":"12.27 周日","act":"本服巨龙","week":4},{"date":"12.27 周日","act":"联合讨伐","week":4}],"members":[{"seq":1,"name":"信浓","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":2,"name":"秋虫","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":3,"name":"在雨后醒来","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":4,"name":"时雾之海","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":5,"name":"忧郁关中王","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":6,"name":"锦临泽","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":7,"name":"桃花几枝","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":8,"name":"痛往","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":9,"name":"绛辞","cls":"歌颂","rate":0.857,"att":["出勤","候补","出勤","出勤","出勤","出勤","出勤","出勤","候补","出勤","出勤","出勤","出勤","出勤","出勤","候补","出勤","出勤","出勤","出勤","出勤","出勤","候补","出勤","出勤","出勤","出勤","出勤"],"chu":24,"que":0,"hou":4,"qing":0,"yc":0},{"seq":10,"name":"你盐煎虾吗","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":11,"name":"可丽饼","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":12,"name":"梦想想喵喵","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":13,"name":"历练","cls":"观众","rate":0.857,"att":["出勤","候补","出勤","出勤","出勤","出勤","出勤","出勤","候补","出勤","出勤","出勤","出勤","出勤","出勤","候补","出勤","出勤","出勤","出勤","出勤","出勤","候补","出勤","出勤","出勤","出勤","出勤"],"chu":24,"que":0,"hou":4,"qing":0,"yc":0},{"seq":14,"name":"克拉拉·温格勒","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":15,"name":"雨幕","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":16,"name":"暴躁的雪冰","cls":"观众","rate":0.857,"att":["出勤","出勤","缺勤","出勤","出勤","出勤","出勤","出勤","出勤","缺勤","出勤","出勤","出勤","出勤","出勤","出勤","缺勤","出勤","出勤","出勤","出勤","出勤","出勤","缺勤","出勤","出勤","出勤","出勤"],"chu":24,"que":4,"hou":0,"qing":0,"yc":0},{"seq":17,"name":"璇昕","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":18,"name":"糖醋岁岁","cls":"观众","rate":0.7140000000000001,"att":["出勤","数据异常","出勤","缺勤","出勤","出勤","出勤","出勤","数据异常","出勤","缺勤","出勤","出勤","出勤","出勤","数据异常","出勤","缺勤","出勤","出勤","出勤","出勤","数据异常","出勤","缺勤","出勤","出勤","出勤"],"chu":20,"que":4,"hou":0,"qing":0,"yc":4},{"seq":19,"name":"白鹤衣","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":20,"name":"满栀","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":21,"name":"藕也","cls":"观众","rate":0.857,"att":["出勤","出勤","出勤","数据异常","出勤","出勤","出勤","出勤","出勤","出勤","数据异常","出勤","出勤","出勤","出勤","出勤","出勤","数据异常","出勤","出勤","出勤","出勤","出勤","出勤","数据异常","出勤","出勤","出勤"],"chu":24,"que":0,"hou":0,"qing":0,"yc":4},{"seq":22,"name":"筱絔","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":23,"name":"徐小九","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":24,"name":"冬末","cls":"观众","rate":0.857,"att":["出勤","出勤","数据异常","出勤","出勤","出勤","出勤","出勤","出勤","数据异常","出勤","出勤","出勤","出勤","出勤","出勤","数据异常","出勤","出勤","出勤","出勤","出勤","出勤","数据异常","出勤","出勤","出勤","出勤"],"chu":24,"que":0,"hou":0,"qing":0,"yc":4},{"seq":25,"name":"逆回","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":26,"name":"小夜喵","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":27,"name":"主打陪伴","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":28,"name":"奥奈拉","cls":"占卜","rate":0.857,"att":["出勤","出勤","出勤","缺勤","出勤","出勤","出勤","出勤","出勤","出勤","缺勤","出勤","出勤","出勤","出勤","出勤","出勤","缺勤","出勤","出勤","出勤","出勤","出勤","出勤","缺勤","出勤","出勤","出勤"],"chu":24,"que":4,"hou":0,"qing":0,"yc":0},{"seq":29,"name":"小魔仙美琪","cls":"占卜","rate":0.857,"att":["出勤","出勤","出勤","出勤","出勤","候补","出勤","出勤","出勤","出勤","出勤","出勤","候补","出勤","出勤","出勤","出勤","出勤","出勤","候补","出勤","出勤","出勤","出勤","出勤","出勤","候补","出勤"],"chu":24,"que":0,"hou":4,"qing":0,"yc":0},{"seq":30,"name":"北北","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":31,"name":"从之","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":32,"name":"瑞天帝","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":33,"name":"愚昭","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":34,"name":"洛雨祁","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":35,"name":"内俸","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":36,"name":"少男心事","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":37,"name":"逐山月","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":38,"name":"浮梦须臾","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":39,"name":"拾卿卿","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":40,"name":"和屿","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":41,"name":"别天神","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":42,"name":"蝴蝶夫人","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":43,"name":"曦兮","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":44,"name":"氿卿","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":45,"name":"盥洗室圣主","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":46,"name":"艾泽尹","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":47,"name":"贰月","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":48,"name":"绫初雪","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":49,"name":"三千灵变","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":50,"name":"骏少帅气","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":51,"name":"白渡鸦","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":52,"name":"莱顿·弗莱","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":53,"name":"无距","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":54,"name":"今闪闪闪","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":55,"name":"天星","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":56,"name":"欲望之主","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":57,"name":"三迹","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":58,"name":"妻奴","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":59,"name":"二喵","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":60,"name":"破碎","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":61,"name":"运气好能输出","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":62,"name":"耗尽","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":63,"name":"残魂","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":64,"name":"打球像詹姆斯","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":65,"name":"阿树","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":66,"name":"临道渊","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":67,"name":"你尔多隆吗","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0},{"seq":68,"name":"月卿","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":28,"que":0,"hou":0,"qing":0,"yc":0}],"slotStats":[{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":65,"缺勤":0,"候补":2,"请假":0,"数据异常":1,"空":0},{"出勤":66,"缺勤":1,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":65,"缺勤":2,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":67,"缺勤":0,"候补":1,"请假":0,"数据异常":0,"空":0},{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":65,"缺勤":0,"候补":2,"请假":0,"数据异常":1,"空":0},{"出勤":66,"缺勤":1,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":65,"缺勤":2,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":67,"缺勤":0,"候补":1,"请假":0,"数据异常":0,"空":0},{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":65,"缺勤":0,"候补":2,"请假":0,"数据异常":1,"空":0},{"出勤":66,"缺勤":1,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":65,"缺勤":2,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":67,"缺勤":0,"候补":1,"请假":0,"数据异常":0,"空":0},{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":65,"缺勤":0,"候补":2,"请假":0,"数据异常":1,"空":0},{"出勤":66,"缺勤":1,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":65,"缺勤":2,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":67,"缺勤":0,"候补":1,"请假":0,"数据异常":0,"空":0},{"出勤":68,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0}]};
+
+const STATUS_CLS = {'出勤':'b-chu','缺勤':'b-que','候补':'b-hou','请假':'b-qing','数据异常':'b-yc'};
+const CLS_LIST = ['歌颂','观众','窥秘','学徒','占卜','战士','魔女'];
+const $ = s => document.querySelector(s);
+
+/* ===== 概览卡片 ===== */
+(function(){
+  const ms = DATA.members;
+  const chu = ms.reduce((a,m)=>a+m.chu,0);
+  const hou = ms.reduce((a,m)=>a+m.hou,0);
+  const que = ms.reduce((a,m)=>a+m.que,0);
+  const qing = ms.reduce((a,m)=>a+m.qing,0);
+  const yc = ms.reduce((a,m)=>a+m.yc,0);
+  const rated = ms.filter(m=>m.rate!=null && m.hou===0);
+  const avgRate = rated.length ? (rated.reduce((a,m)=>a+m.rate,0)/rated.length*100).toFixed(1)+'%' : '-';
+  const cards = [
+    {n:ms.length, l:'成员总数', c:''},
+    {n:DATA.slots.length, l:'场次总数', c:'c-b'},
+    {n:chu, l:'总出勤人次', c:'c-g'},
+    {n:que, l:'总缺勤人次', c:'c-r'},
+    {n:hou, l:'总候补人次', c:'c-y'},
+    {n:qing, l:'请假人次', c:'c-p'},
+    {n:yc, l:'数据异常', c:'c-b'},
+    {n:avgRate, l:'平均出勤率', c:''}
+  ];
+  $('#overviewCards').innerHTML = cards.map(c=>
+    '<div class="card '+c.c+'"><div class="num">'+c.n+'</div><div class="lab">'+c.l+'</div></div>').join('');
+})();
+
+/* ===== 每日出勤柱状图 ===== */
+let curSlot = -1;
+(function(){
+  const wrap = $('#slotBar');
+  const max = Math.max(5, ...DATA.slotStats.map(s=>s['出勤']+s['缺勤']+s['候补']+s['请假']+s['数据异常']));
+  wrap.innerHTML = DATA.slots.map((s,i)=>{
+    const st = DATA.slotStats[i];
+    const scale = v => Math.round(v/max*100);
+    return '<div class="col" data-i="'+i+'" title="'+s.date+' '+s.act+'">'
+      +'<div class="bars">'
+      +'<div class="b qt" style="height:'+scale(st['候补'])+'%"></div>'
+      +'<div class="b que" style="height:'+scale(st['缺勤'])+'%"></div>'
+      +'<div class="b chu" style="height:'+scale(st['出勤'])+'%"></div>'
+      +'</div>'
+      +'<div class="dl">'+s.date.replace(' 周','<br>周')+'</div>'
+      +'</div>';
+  }).join('');
+  wrap.addEventListener('click', e=>{
+    const col = e.target.closest('.col');
+    if(!col) return;
+    showSlot(+col.dataset.i);
+  });
+})();
+function showSlot(i){
+  curSlot = i;
+  const s = DATA.slots[i], st = DATA.slotStats[i];
+  const box = $('#slotDetail');
+  box.style.display = 'block';
+  const rows = DATA.members.filter(m=>m.att[i] && m.att[i]!=='候补')
+    .map(m=>'<span style="margin:3px 6px 3px 0;display:inline-block"><span class="cls '+m.cls+'">'+m.cls+'</span> '+m.name
+      +' <span class="badge '+STATUS_CLS[m.att[i]]+'">'+m.att[i]+'</span></span>').join('');
+  box.innerHTML = '<div style="font-weight:700;margin-bottom:8px">'+s.date+' · '+s.act
+    +'　<span style="font-weight:400;color:var(--txt2);font-size:13px">出勤 '+st['出勤']+' · 缺勤 '+st['缺勤']+' · 请假 '+st['请假']+' · 数据异常 '+st['数据异常']+' · 候补 '+st['候补']+'</span></div>'
+    +'<div>'+(rows||'<span class="empty-tip">无记录</span>')+'</div>';
+}
+
+/* ===== 职业分布 ===== */
+(function(){
+  const cnt = {};
+  const sumRate = {};
+  DATA.members.forEach(m=>{
+    cnt[m.cls] = (cnt[m.cls]||0)+1;
+    if(m.rate!=null){ sumRate[m.cls] = (sumRate[m.cls]||0)+m.rate; }
+  });
+  const max = Math.max(...Object.values(cnt));
+  const colors = {'歌颂':'#e58a3c','观众':'#2fa6a6','窥秘':'#9a5cd0','学徒':'#3fae62','占卜':'#ef6a5e','战士':'#5a7fd6','魔女':'#c76bd4'};
+  $('#clsPanel').innerHTML = CLS_LIST.map(c=>{
+    const n = cnt[c]||0;
+    const r = sumRate[c] ? (sumRate[c]/(cnt[c] - DATA.members.filter(m=>m.cls===c&&m.rate==null).length||1)*100) : 0;
+    return '<div class="cls-row"><span class="cls '+c+'" style="width:64px;justify-content:center;background:'+c+'00;background:rgba(255,255,255,.05)"><span style="width:8px;height:8px;border-radius:3px;background:'+(colors[c]||'#999')+';display:inline-block;margin-right:5px"></span>'+c+'</span>'
+      +'<div class="bar"><i style="width:'+(n/max*100)+'%;background:linear-gradient(90deg,'+(colors[c]||'#999')+'88,'+(colors[c]||'#999')+')"></i></div>'
+      +'<span class="cnt">'+n+' 人</span></div>';
+  }).join('');
+})();
+
+/* ===== 排行榜 ===== */
+(function(){
+  const top = (key, n, fmt) => [...DATA.members].sort((a,b)=>b[key]-a[key]).slice(0,n)
+    .map((m,i)=>'<div class="rank-row"><span class="no">'+(i+1)+'</span><span class="nm"><span class="cls '+m.cls+'">'+m.cls+'</span> '+m.name+'</span><span class="vl">'+(fmt?fmt(m):m[key])+'</span></div>').join('');
+  const rateTop = DATA.members.filter(m=>m.rate!=null && m.chu>0).sort((a,b)=>b.rate-a.rate).slice(0,8)
+    .map((m,i)=>'<div class="rank-row"><span class="no">'+(i+1)+'</span><span class="nm"><span class="cls '+m.cls+'">'+m.cls+'</span> '+m.name+'</span><span class="vl">'+(m.rate*100).toFixed(1)+'%</span></div>').join('');
+  $('#rankPanel').innerHTML =
+    '<div class="grid2" style="gap:4px 24px">'
+    +'<div><div style="color:var(--green);font-weight:700;font-size:13px;margin:4px 0">出勤次数 TOP 8</div>'+top('chu',8)+'</div>'
+    +'<div><div style="color:var(--red);font-weight:700;font-size:13px;margin:4px 0">缺勤次数 TOP 8</div>'+top('que',8)+'</div>'
+    +'<div><div style="color:var(--gold);font-weight:700;font-size:13px;margin:8px 0 4px">候补次数 TOP 8</div>'+top('hou',8)+'</div>'
+    +'<div><div style="color:var(--accent);font-weight:700;font-size:13px;margin:8px 0 4px">出勤率 TOP 8</div>'+rateTop+'</div>'
+    +'</div>';
+})();
+
+/* ===== 考勤总表 ===== */
+function renderGrid(filter){
+  const f = (filter||'').trim().toLowerCase();
+  const ms = DATA.members.filter(m=>!f || m.name.toLowerCase().includes(f) || m.cls.includes(f));
+  const head = '<tr><th style="text-align:left;position:sticky;left:0;z-index:6;background:var(--panel2)">成员</th><th>职业</th><th>出勤率</th><th>出勤</th><th>缺勤</th><th>候补</th>'
+    + DATA.slots.map(s=>'<th><div class="mini"><span class="d">'+s.date.split(' ')[0]+'</span><span class="d">'+s.date.split(' ')[1]+'</span></div></th>').join('')+'</tr>';
+  const body = ms.map(m=>{
+    const cells = m.att.map((v,i)=>{
+      if(!v) return '<td><span class="badge b-none">·</span></td>';
+      return '<td><span class="badge '+STATUS_CLS[v]+'" title="'+DATA.slots[i].date+' '+DATA.slots[i].act+'">'+v+'</span></td>';
+    }).join('');
+    const rateTxt = m.rate!=null ? (m.rate*100).toFixed(1)+'%' : '—';
+    return '<tr><td class="nm-cell" onclick="openMember('+DATA.members.indexOf(m)+')"><span class="seq">'+m.seq+'</span> '+m.name+'</td>'
+      +'<td><span class="cls '+m.cls+'">'+m.cls+'</span></td>'
+      +'<td class="rate">'+rateTxt+'</td>'
+      +'<td style="color:var(--green)">'+m.chu+'</td><td style="color:var(--red)">'+m.que+'</td><td style="color:var(--gold)">'+m.hou+'</td>'
+      +cells+'</tr>';
+  }).join('');
+  $('#gridTable').innerHTML = head + body;
+  $('#gridEmpty').style.display = ms.length ? 'none' : 'block';
+}
+renderGrid('');
+
+/* ===== 搜索 ===== */
+const input = $('#searchInput');
+const sugg = $('#suggest');
+input.addEventListener('input', ()=>{
+  const v = input.value.trim().toLowerCase();
+  renderGrid(v);
+  if(!v){ sugg.classList.remove('show'); return; }
+  const hits = DATA.members.filter(m=>m.name.toLowerCase().includes(v) || m.cls.includes(v)).slice(0,8);
+  if(hits.length){
+    sugg.innerHTML = hits.map(m=>{
+      const idx = DATA.members.indexOf(m);
+      return '<div class="item" onclick="openMember('+idx+')"><span class="cls '+m.cls+'">'+m.cls+'</span><span>'+m.name+'</span><span style="margin-left:auto;color:var(--txt3);font-size:12px">出勤 '+m.chu+'</span></div>';
+    }).join('');
+    sugg.classList.add('show');
+  } else sugg.classList.remove('show');
+});
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.search-wrap')) sugg.classList.remove('show');
+});
+
+/* ===== 成员详情弹窗 ===== */
+function openMember(idx){
+  const m = DATA.members[idx];
+  const stats = [
+    {n:m.chu, l:'出勤', c:'var(--green)'},
+    {n:m.que, l:'缺勤', c:'var(--red)'},
+    {n:m.hou, l:'候补', c:'var(--gold)'},
+    {n:m.qing, l:'请假', c:'#8a7fd6'},
+    {n:m.yc, l:'数据异常', c:'var(--cyan)'},
+    {n:m.rate!=null?(m.rate*100).toFixed(1)+'%':'—', l:'出勤率', c:'var(--accent)'}
+  ];
+  const cells = DATA.slots.map((s,i)=>{
+    const v = m.att[i];
+    return '<div class="m-cell"><div class="d">'+s.date.split(' ')[0]+' '+s.date.split(' ')[1]+'</div><div class="a" title="'+s.act+'">'+s.act+'</div>'
+      +'<div>'+(v?'<span class="badge '+STATUS_CLS[v]+'">'+v+'</span>':'<span class="badge b-none">·</span>')+'</div></div>';
+  }).join('');
+  $('#modalBody').innerHTML =
+    '<h3><span class="seq" style="color:var(--txt3);font-size:14px">#'+m.seq+'</span>'+m.name+'<span class="cls '+m.cls+'">'+m.cls+'</span></h3>'
+    +'<div class="m-sub">全部 '+DATA.slots.length+' 个场次记录</div>'
+    +'<div class="m-stats">'+stats.map(s=>'<div class="m-stat"><div class="n" style="color:'+s.c+'">'+s.n+'</div><div class="l">'+s.l+'</div></div>').join('')+'</div>'
+    +'<div class="m-grid">'+cells+'</div>';
+  $('#modalMask').classList.add('show');
+}
+function closeModal(){ $('#modalMask').classList.remove('show'); }
+$('#modalMask').addEventListener('click', e=>{ if(e.target===e.currentTarget) closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+</script>
+
+</body></html>
