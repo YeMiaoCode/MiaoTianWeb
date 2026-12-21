@@ -135,13 +135,20 @@ h2::before{content:"";width:17px;height:17px;flex:none;background:url("data:imag
 .score-hero .info{flex:1;min-width:0}
 .score-hero .nm{font-weight:800;font-size:15px;color:#a9762a;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .score-hero .sc{font-size:22px;font-weight:900;color:#e2941f;white-space:nowrap}
-.cls-score-row{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px dashed rgba(214,80,120,.1);font-size:13px}
-.cls-score-row:last-child{border-bottom:none}
-.cls-score-row .rk{width:22px;height:22px;border-radius:6px;background:rgba(255,111,165,.14);color:var(--accent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
-.cls-score-row .rk.top{background:linear-gradient(135deg,#ffd76b,#e2a23f);color:#fff}
-.cls-score-row .bar{flex:1;height:9px;background:rgba(214,80,120,.10);border-radius:5px;overflow:hidden;min-width:40px}
-.cls-score-row .bar i{display:block;height:100%;border-radius:5px}
-.cls-score-row .av{width:74px;text-align:right;font-weight:700;color:var(--txt);flex:none;white-space:nowrap}
+.cls-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:4px}
+.cls-rank-card{background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 2px 10px rgba(214,80,120,.05)}
+.cls-rank-card .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
+.cls-rank-card .hd .ttl{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px;color:var(--txt)}
+.cls-rank-card .hd .dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.cls-rank-card .hd .cnt{font-size:11px;color:var(--txt3);background:rgba(255,111,165,.10);padding:2px 8px;border-radius:10px;white-space:nowrap}
+.cls-rank-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px}
+.cls-rank-row .rk{width:20px;height:20px;border-radius:6px;background:rgba(255,111,165,.12);color:var(--accent);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.cls-rank-row .rk.top{background:linear-gradient(135deg,#ffd76b,#e2a23f);color:#fff}
+.cls-rank-row .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt);cursor:pointer}
+.cls-rank-row .nm:hover{color:var(--accent)}
+.cls-rank-row .bar{width:52px;height:7px;background:rgba(214,80,120,.10);border-radius:4px;overflow:hidden;flex:none}
+.cls-rank-row .bar i{display:block;height:100%;border-radius:4px}
+.cls-rank-row .sc{width:36px;text-align:right;font-weight:800;color:var(--txt);flex:none}
 .score-note{font-size:11px;color:var(--txt3);margin-top:8px;line-height:1.6}
 /* 个人状态饼图 */
 .pie-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:4px 0 18px}
@@ -290,16 +297,14 @@ footer a:hover{text-decoration:underline}
     </div>
   </section>
 
-  <div data-page-node-id="o03Ej1clgwEmWAPdCC1MTS" class="grid2">
-    <section data-page-node-id="XkJI1YIv8cvDuqjvQoqs3o">
-      <h2 data-page-node-id="2pxQ3hD7pFYKSe1zE2Jxmo">职业分布</h2>
-      <div data-page-node-id="ByZu1EpPMsvtkPzAHajutJ" class="panel" id="clsPanel"></div>
-    </section>
-    <section data-page-node-id="FzKiYv4OAY4E4hfFsTUijr">
-      <h2 data-page-node-id="a2E0bCrMk6vQ7ng2bLpDx4">各职业积分排行</h2>
-      <div data-page-node-id="mNtKiVNoTLu1Nu88TVsdp3" class="panel" id="rankPanel"></div>
-    </section>
-  </div>
+  <section data-page-node-id="XkJI1YIv8cvDuqjvQoqs3o">
+    <h2 data-page-node-id="2pxQ3hD7pFYKSe1zE2Jxmo">职业分布</h2>
+    <div data-page-node-id="ByZu1EpPMsvtkPzAHajutJ" class="panel" id="clsPanel"></div>
+  </section>
+  <section data-page-node-id="FzKiYv4OAY4E4hfFsTUijr">
+    <h2 data-page-node-id="a2E0bCrMk6vQ7ng2bLpDx4">各职业积分排行</h2>
+    <div data-page-node-id="mNtKiVNoTLu1Nu88TVsdp3" class="panel" id="rankPanel"></div>
+  </section>
 
   <section data-page-node-id="Ia56V5XOitzvYyzlAE9Dqj">
     <h2 data-page-node-id="h83FDeCPA1CeGDHZOP12J3">所有成员 · 考勤总表</h2>
@@ -460,17 +465,18 @@ function memberScore(m){
   DATA.members.forEach(m=>{ m.score = memberScore(m); });
   // 个人积分冠军
   const champion = [...DATA.members].sort((a,b)=>b.score-a.score)[0];
-  // 各职业实际积分（成员积分总和，不计场均）
+  // 按职业分组，每个职业取个人积分前 5 名
   const groups = {};
   DATA.members.forEach(m=>{
     if(!groups[m.cls]) groups[m.cls] = [];
-    groups[m.cls].push(m.score);
+    groups[m.cls].push(m);
   });
-  const clsAvg = CLS_LIST.filter(c=>groups[c]).map(c=>{
-    const arr = groups[c];
-    return {cls:c, total:arr.reduce((a,b)=>a+b,0), cnt:arr.length, best:Math.max(...arr)};
-  }).sort((a,b)=>b.total-a.total);
-  const maxAvg = Math.max(1, ...clsAvg.map(g=>g.total));
+  const clsRank = CLS_LIST.filter(c=>groups[c]).map(c=>{
+    const arr = [...groups[c]].sort((a,b)=>b.score-a.score);
+    const top = arr.slice(0,5);
+    return {cls:c, list:top, cnt:arr.length, topTotal:top.reduce((s,m)=>s+m.score,0)};
+  }).sort((a,b)=>b.topTotal-a.topTotal);
+  const maxScore = Math.max(1, ...clsRank.flatMap(g=>g.list.map(m=>m.score)));
   let html = '';
   if(champion){
     html += '<div class="score-hero"><div class="medal">🏆</div><div class="info">'
@@ -478,14 +484,23 @@ function memberScore(m){
       +'<div style="font-size:11px;color:#b98a3e;margin-top:2px">出勤 '+champion.chu+' · 缺勤 '+champion.que+' · 数据异常 '+champion.yc+'</div>'
       +'</div><div class="sc">'+champion.score+' 分</div></div>';
   }
-  html += clsAvg.map((g,i)=>{
-    const w = Math.max(2, g.total/maxAvg*100);
-    return '<div class="cls-score-row"><span class="rk'+(i===0?' top':'')+'">'+(i+1)+'</span>'
-      +'<span class="cls '+g.cls+'" style="flex:none"><span style="width:8px;height:8px;border-radius:3px;background:'+(colors[g.cls]||'#999')+';display:inline-block;margin-right:5px"></span>'+g.cls+'</span>'
-      +'<span class="bar"><i style="width:'+w.toFixed(1)+'%;background:linear-gradient(90deg,'+(colors[g.cls]||'#999')+'88,'+(colors[g.cls]||'#999')+')"></i></span>'
-      +'<span class="av">'+g.total+' 分</span></div>';
+  html += '<div class="cls-rank-grid">';
+  html += clsRank.map(g=>{
+    const col = colors[g.cls]||'#999';
+    return '<div class="cls-rank-card">'
+      +'<div class="hd"><div class="ttl"><span class="dot" style="background:'+col+'"></span>'+g.cls+'</div>'
+      +'<span class="cnt">'+g.cnt+' 人 · 前5合计 '+g.topTotal+' 分</span></div>'
+      +g.list.map((m,i)=>{
+        const w = Math.max(3, m.score/maxScore*100);
+        return '<div class="cls-rank-row"><span class="rk'+(i===0?' top':'')+'">'+(i+1)+'</span>'
+          +'<span class="nm" onclick="openMember('+DATA.members.indexOf(m)+')" title="'+m.name+' · 点击查看">'+m.name+'</span>'
+          +'<span class="bar"><i style="width:'+w.toFixed(1)+'%;background:'+col+'"></i></span>'
+          +'<span class="sc">'+(m.score>0?'+':'')+m.score+'</span></div>';
+      }).join('')
+      +'</div>';
   }).join('');
-  html += '<div class="score-note">积分规则：出勤 +1 · 请假 0 · 候补 0 · 数据异常 -1 · 缺勤 -1。<br>各职业积分为该职业全部成员积分总和（按实际积分排序，不计场均）。</div>';
+  html += '</div>';
+  html += '<div class="score-note">积分规则：出勤 +1 · 请假 0 · 候补 0 · 数据异常 -1 · 缺勤 -1。<br>每个职业板块按个人实际积分展示该职业前 5 名（点击姓名可查看详情）。</div>';
   $('#rankPanel').innerHTML = html;
 })();
 
