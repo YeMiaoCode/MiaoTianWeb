@@ -104,10 +104,14 @@ h2::before{content:"";width:17px;height:17px;flex:none;background:url("data:imag
 }
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
-.cls-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.cls-row .bar{flex:1;height:10px;background:rgba(214,80,120,.10);border-radius:5px;overflow:hidden}
-.cls-row .bar i{display:block;height:100%;border-radius:5px}
-.cls-row .cnt{font-size:13px;color:var(--txt2);width:60px;text-align:right;flex:none}
+.dist-wrap{display:flex;align-items:center;justify-content:center;gap:44px;flex-wrap:wrap;padding:16px 8px}
+.dist-wrap .pie-svg{width:196px;height:196px}
+.dist-legend{flex:none;min-width:0}
+.dist-legend .hd{font-weight:800;font-size:14px;margin-bottom:10px;color:var(--txt2)}
+.dist-legend .li{display:flex;align-items:center;gap:10px;white-space:nowrap;margin-bottom:8px;font-size:13px;color:var(--txt2)}
+.dist-legend .dot{width:12px;height:12px;border-radius:4px;flex:none}
+.dist-legend .lb{width:44px;flex:none;font-weight:600}
+.dist-legend .pv{color:var(--txt);font-weight:700;margin-left:6px}
 .rank-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(214,80,120,.12);font-size:14px}
 .rank-row:last-child{border-bottom:none}
 .rank-row .no{width:26px;height:22px;border-radius:6px;background:rgba(255,111,165,.14);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
@@ -431,23 +435,19 @@ function showSlot(i){
     +'<div>'+(rows||'<span class="empty-tip">无记录</span>')+'</div>';
 }
 
-/* ===== 职业分布 ===== */
+/* ===== 职业分布（环形饼图） ===== */
 (function(){
   const cnt = {};
-  const sumRate = {};
-  DATA.members.forEach(m=>{
-    cnt[m.cls] = (cnt[m.cls]||0)+1;
-    if(m.rate!=null){ sumRate[m.cls] = (sumRate[m.cls]||0)+m.rate; }
-  });
-  const max = Math.max(...Object.values(cnt));
+  DATA.members.forEach(m=>{ cnt[m.cls] = (cnt[m.cls]||0)+1; });
+  const total = DATA.members.length;
   const colors = {'歌颂':'#e58a3c','观众':'#2fa6a6','窥秘':'#9a5cd0','学徒':'#3fae62','占卜':'#ef6a5e','战士':'#5a7fd6','魔女':'#c76bd4'};
-  $('#clsPanel').innerHTML = CLS_LIST.map(c=>{
-    const n = cnt[c]||0;
-    const r = sumRate[c] ? (sumRate[c]/(cnt[c] - DATA.members.filter(m=>m.cls===c&&m.rate==null).length||1)*100) : 0;
-    return '<div class="cls-row"><span class="cls '+c+'" style="width:64px;justify-content:center;background:'+c+'00;background:rgba(255,255,255,.05)"><span style="width:8px;height:8px;border-radius:3px;background:'+(colors[c]||'#999')+';display:inline-block;margin-right:5px"></span>'+c+'</span>'
-      +'<div class="bar"><i style="width:'+(n/max*100)+'%;background:linear-gradient(90deg,'+(colors[c]||'#999')+'88,'+(colors[c]||'#999')+')"></i></div>'
-      +'<span class="cnt">'+n+' 人</span></div>';
-  }).join('');
+  // 饼图分区与图例数据（按人数从多到少排列）
+  const parts = CLS_LIST.filter(c=>cnt[c]).map(c=>({label:c, value:cnt[c], color:colors[c]||'#999'}))
+    .sort((a,b)=>b.value-a.value);
+  const pie = pieSVG(parts, '总人数');
+  const legend = parts.map(p=>'<div class="li"><span class="dot" style="background:'+p.color+'"></span><span class="lb">'+p.label+'</span><span class="pv">'+p.value+' 人 · '+(p.value/total*100).toFixed(1)+'%</span></div>').join('');
+  $('#clsPanel').innerHTML = '<div class="dist-wrap">'+pie
+    +'<div class="dist-legend"><div class="hd">职业分布 · 共 '+total+' 人</div>'+legend+'</div></div>';
 })();
 
 /* ===== 各职业积分排行 ===== */
@@ -554,8 +554,9 @@ document.addEventListener('click', e=>{
 });
 
 /* ===== 成员详情弹窗（含出勤状态饼图） ===== */
-function pieSVG(parts){
+function pieSVG(parts, centerLabel){
   // parts: [{label,value,color}] -> SVG 环形饼图
+  const unit = centerLabel==='总人数' ? '人' : '场';
   const total = parts.reduce((a,p)=>a+p.value,0);
   const R = 62, r = 34, cx = 80, cy = 80;
   if(total<=0) return '<svg class="pie-svg" viewBox="0 0 160 160"><circle cx="80" cy="80" r="62" fill="none" stroke="#f0d8e2" stroke-width="28"/></svg>';
@@ -570,7 +571,7 @@ function pieSVG(parts){
     // 占满整圆（100% 单一状态）时，用两个半圆弧绘制完整圆环，避免起终点重合导致弧线消失
     if(frac >= 0.9999){
       const mr = (R+r)/2, sw = (R-r);
-      html += '<circle cx="'+cx+'" cy="'+cy+'" r="'+mr+'" fill="none" stroke="'+p.color+'" stroke-width="'+sw+'"><title>'+p.label+' '+p.value+' 场 (100%)</title></circle>';
+      html += '<circle cx="'+cx+'" cy="'+cy+'" r="'+mr+'" fill="none" stroke="'+p.color+'" stroke-width="'+sw+'"><title>'+p.label+' '+p.value+' '+unit+' (100%)</title></circle>';
       ang = a2;
       return;
     }
@@ -583,11 +584,11 @@ function pieSVG(parts){
       +' A '+R+' '+R+' 0 '+large+' 1 '+x2.toFixed(2)+' '+y2.toFixed(2)
       +' L '+x3.toFixed(2)+' '+y3.toFixed(2)
       +' A '+r+' '+r+' 0 '+large+' 0 '+x4.toFixed(2)+' '+y4.toFixed(2)+' Z';
-    html += '<path d="'+d+'" fill="'+p.color+'"><title>'+p.label+' '+p.value+' 场 ('+(frac*100).toFixed(1)+'%)</title></path>';
+    html += '<path d="'+d+'" fill="'+p.color+'"><title>'+p.label+' '+p.value+' '+unit+' ('+(frac*100).toFixed(1)+'%)</title></path>';
     ang = a2;
   });
   html += '<text x="80" y="76" text-anchor="middle" font-size="21" font-weight="800" fill="#5c3648">'+total+'</text>';
-  html += '<text x="80" y="94" text-anchor="middle" font-size="11" fill="#c49aae">总场次</text>';
+  html += '<text x="80" y="94" text-anchor="middle" font-size="11" fill="#c49aae">'+(centerLabel||'总场次')+'</text>';
   html += '</svg>';
   return html;
 }
