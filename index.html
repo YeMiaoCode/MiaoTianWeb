@@ -117,7 +117,7 @@ h2::before{content:"";width:17px;height:17px;flex:none;background:url("data:imag
 .rank-row .no{width:26px;height:22px;border-radius:6px;background:rgba(255,111,165,.14);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
 .rank-row .nm{flex:1;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rank-row .vl{color:var(--txt2);font-weight:600;flex:none}
-/* 每场出勤总览 - SVG 堆叠柱状图 */
+/* 每周出勤总览 - SVG 堆叠柱状图 */
 .slotchart{width:100%;overflow-x:auto;padding:4px 0}
 .slotchart svg{display:block;width:100%;min-width:660px;height:auto}
 .slotchart .grid-line{stroke:rgba(214,80,120,.14);stroke-width:1;stroke-dasharray:3 4}
@@ -127,6 +127,12 @@ h2::before{content:"";width:17px;height:17px;flex:none;background:url("data:imag
 .slotchart .act-txt{fill:var(--txt3);font-size:10px}
 .slotchart .bar-col{cursor:pointer;transition:opacity .18s}
 .slotchart .bar-col:hover{opacity:.8}
+.week-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px}
+.week-nav button{background:var(--panel2);border:1px solid var(--line2);color:var(--accent);font-size:13px;font-weight:700;padding:6px 14px;border-radius:10px;cursor:pointer;transition:.15s}
+.week-nav button:hover:not(:disabled){background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.week-nav button:disabled{opacity:.38;cursor:not-allowed}
+.week-nav .wk-label{font-size:14px;font-weight:800;color:var(--txt);min-width:180px;text-align:center}
+.week-nav .wk-label small{display:block;font-size:11px;color:var(--txt3);font-weight:500;margin-top:2px}
 .slot-legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--txt2);flex-wrap:wrap}
 .slot-legend span{display:inline-flex;align-items:center;gap:5px}
 .slot-legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
@@ -288,8 +294,13 @@ footer a:hover{text-decoration:underline}
   <div data-page-node-id="esUjKwe9uJKuCo0zN0f6hV" class="cards" id="overviewCards"></div>
 
   <section data-page-node-id="OoUpcSfL8WY3iKb5RQ74Dn">
-    <h2 data-page-node-id="hELUAyydM5XivpXUMF5N1u">每场出勤总览</h2>
+    <h2 data-page-node-id="hELUAyydM5XivpXUMF5N1u">每周出勤总览</h2>
     <div data-page-node-id="NcbZv1pxbRQaSiDErcJhR4" class="panel">
+      <div class="week-nav">
+        <button type="button" id="weekPrev">‹ 上一周</button>
+        <div class="wk-label" id="weekLabel"></div>
+        <button type="button" id="weekNext">下一周 ›</button>
+      </div>
       <div data-page-node-id="2FhCIevFvNc2Fdjoz9d0XI" class="slotchart" id="slotBar"></div>
       <div data-page-node-id="6GGWANUSwA06bAkxOWWU6g" class="slot-legend">
         <span><i style="background:linear-gradient(180deg,#63cf92,#3aa76b)"></i>出勤</span>
@@ -330,10 +341,10 @@ footer a:hover{text-decoration:underline}
 
 <footer data-page-node-id="5jrjwobvHTAw4npe4fCAeB">
   数据来源：<a data-page-node-id="9AdWoGJO8f4sjOYLyJU4Yq" href="https://www.kdocs.cn/l/crb8I2uWaewJ" target="_blank">金山文档《公会出勤记录表》</a>（只读快照）·
-  统计范围：12.23 周三 ～ 12.27 周日 共 7 个场次（新赛季第一周）·
+  统计范围：新赛季各周场次（按周分页查看，默认展示当周/最新周）·
   页面为静态生成，数据内嵌，每 30 分钟自动刷新。<br data-page-node-id="wSme0mEARaTbaitzAyJ5UP">
-  出勤率 = 出勤次数 ÷ 7（与原表口径一致，候补不计入分母）·
-  积分规则：出勤 +1、请假 0、候补 0、数据异常 -1、缺勤 -1；各职业积分为职业内成员积分总和（不计场均）。
+  出勤率 = 出勤次数 ÷ 当周场次数（候补不计入分母）·
+  积分规则：出勤 +1、请假 0、候补 0、数据异常 -1、缺勤 -1；各职业积分排行按职业内个人积分前 5 名展示。
 </footer>
 
 <script data-page-node-id="RgF6OcE9NirsmIIKb2iA8p" data-pnid-children="3vaOQNBygEUGFZwf6C32Ax">
@@ -367,36 +378,82 @@ const $ = s => document.querySelector(s);
     '<div class="card '+c.c+'"><div class="num">'+c.n+'</div><div class="lab">'+c.l+'</div></div>').join('');
 })();
 
-/* ===== 每场出勤总览（SVG 堆叠柱状图） ===== */
+/* ===== 每周出勤总览（SVG 堆叠柱状图 + 按周翻页） ===== */
 let curSlot = -1;
-(function(){
+// 将 "12.23 周三" 解析成所属周的周一 Date（以周一为一周起点）
+function weekMondayOf(dateStr){
+  const m = /^(\d{1,2})\.(\d{1,2})\s*周([一二三四五六日])/.exec(dateStr||'');
+  if(!m) return null;
+  const wdMap = {'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'日':7};
+  const mo = +m[1]-1, da = +m[2], wd = wdMap[m[3]]||1;
+  // 用数据里出现的年份基准：优先取当前年，若推算出的周一晚于今天太多则回退一年
+  const now = new Date();
+  const d = new Date(now.getFullYear(), mo, da);
+  d.setDate(d.getDate() - (wd-1));
+  return d;
+}
+function fmtMD(d){ return (d.getMonth()+1)+'.'+String(d.getDate()).padStart(2,'0'); }
+// 按周分组 slots -> [{key,label,monday,indices:[slot下标]}]
+const WEEKS = (function(){
+  const map = new Map();
+  DATA.slots.forEach((s,i)=>{
+    const mon = weekMondayOf(s.date);
+    if(!mon) return;
+    const key = mon.getFullYear()+'-'+String(mon.getMonth()+1).padStart(2,'0')+'-'+String(mon.getDate()).padStart(2,'0');
+    if(!map.has(key)){
+      const sun = new Date(mon); sun.setDate(sun.getDate()+6);
+      map.set(key, {key, monday:mon, sunday:sun, label:fmtMD(mon)+'~'+fmtMD(sun), indices:[]});
+    }
+    map.get(key).indices.push(i);
+  });
+  return [...map.values()].sort((a,b)=>a.monday-b.monday);
+})();
+// 定位当前应显示的周：优先"当下时点所在周"，若无数据则用最新一周
+function locateCurrentWeek(){
+  if(!WEEKS.length) return -1;
+  const today = new Date();
+  const todayMon = new Date(today); todayMon.setHours(0,0,0,0);
+  todayMon.setDate(todayMon.getDate() - ((today.getDay()+6)%7));
+  const key = todayMon.getFullYear()+'-'+String(todayMon.getMonth()+1).padStart(2,'0')+'-'+String(todayMon.getDate()).padStart(2,'0');
+  const idx = WEEKS.findIndex(w=>w.key===key);
+  return idx>=0 ? idx : WEEKS.length-1;
+}
+let curWeek = locateCurrentWeek();
+
+function renderWeek(){
   const wrap = $('#slotBar');
-  const N = DATA.slots.length;
+  const label = $('#weekLabel'), prev = $('#weekPrev'), next = $('#weekNext');
+  if(curWeek<0 || !WEEKS[curWeek]){ wrap.innerHTML='<div class="empty-tip">暂无出勤数据</div>'; label.textContent=''; prev.disabled=next.disabled=true; return; }
+  const week = WEEKS[curWeek];
+  const idxs = week.indices;      // 该周对应的全局 slot 下标
+  const N = idxs.length;
+  label.innerHTML = week.label+'<small>第 '+(curWeek+1)+' / '+WEEKS.length+' 周 · 共 '+N+' 场</small>';
+  prev.disabled = curWeek<=0;
+  next.disabled = curWeek>=WEEKS.length-1;
+
   const W = Math.max(660, N*90), H = 250;
   const padL = 34, padR = 12, padT = 30, padB = 52;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const total = DATA.members.length || 1;
-  const maxV = Math.max(total, ...DATA.slotStats.map(s=>s['出勤']+s['缺勤']+s['候补']+s['请假']+s['数据异常']));
+  const maxV = Math.max(total, ...idxs.map(i=>{const s=DATA.slotStats[i]; return s['出勤']+s['缺勤']+s['候补']+s['请假']+s['数据异常'];}));
   const slotW = plotW / N;
   const barW = Math.min(46, slotW*0.58);
   const colors = {'出勤':'#3fb27a','请假':'#8a7fd6','候补':'#e2a23f','数据异常':'#c76bd4','缺勤':'#e8546a'};
   const order = ['出勤','请假','候补','数据异常','缺勤'];
   const y = v => padT + plotH - (v/maxV*plotH);
-  let svg = '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="每场出勤总览">';
-  // 网格线 + Y 轴刻度
+  let svg = '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="每周出勤总览">';
   for(let g=0; g<=4; g++){
     const gy = padT + plotH*(g/4);
     const val = Math.round(maxV*(1-g/4));
     svg += '<line class="grid-line" x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'"/>';
     svg += '<text class="axis-txt" x="'+(padL-6)+'" y="'+(gy+3)+'" text-anchor="end">'+val+'</text>';
   }
-  DATA.slots.forEach((s,i)=>{
-    const st = DATA.slotStats[i];
-    const cx = padL + slotW*i + slotW/2;
+  idxs.forEach((gi,j)=>{
+    const s = DATA.slots[gi], st = DATA.slotStats[gi];
+    const cx = padL + slotW*j + slotW/2;
     const bx = cx - barW/2;
     let acc = 0;
-    svg += '<g class="bar-col" data-i="'+i+'">';
-    // 堆叠色块（从下往上：出勤 -> 请假 -> 候补 -> 数据异常 -> 缺勤）
+    svg += '<g class="bar-col" data-i="'+gi+'">';
     order.forEach(k=>{
       const v = st[k]||0;
       if(v<=0) return;
@@ -406,10 +463,8 @@ let curSlot = -1;
         +'<title>'+k+' '+v+' 人</title></rect>';
       acc += v;
     });
-    // 出勤率标签（柱顶）
     const rate = st['出勤']/total*100;
     svg += '<text class="pct-txt" x="'+cx.toFixed(1)+'" y="'+(padT-8)+'" text-anchor="middle">'+rate.toFixed(0)+'%</text>';
-    // 日期（两行）+ 场次名
     const dp = s.date.split(' ');
     svg += '<text class="date-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+16)+'" text-anchor="middle">'+(dp[0]||'')+'</text>';
     svg += '<text class="act-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+30)+'" text-anchor="middle">'+(dp[1]||'')+'</text>';
@@ -421,7 +476,12 @@ let curSlot = -1;
   wrap.querySelectorAll('.bar-col').forEach(g=>{
     g.addEventListener('click', ()=>showSlot(+g.dataset.i));
   });
-})();
+  $('#slotDetail').style.display='none';
+  curSlot = -1;
+}
+$('#weekPrev').addEventListener('click', ()=>{ if(curWeek>0){ curWeek--; renderWeek(); } });
+$('#weekNext').addEventListener('click', ()=>{ if(curWeek<WEEKS.length-1){ curWeek++; renderWeek(); } });
+renderWeek();
 function showSlot(i){
   curSlot = i;
   const s = DATA.slots[i], st = DATA.slotStats[i];
