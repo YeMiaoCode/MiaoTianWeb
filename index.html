@@ -68,14 +68,14 @@ header{
 .suggest .item:last-child{border-bottom:none}
 .suggest .item:hover{background:rgba(255,111,165,.12)}
 .cls{display:inline-flex;align-items:center;gap:4px;font-weight:600;padding:3px 10px;border-radius:8px;font-size:12px;flex:none}
-.cls.歌颂{background:rgba(229,138,60,.14);color:#c76e26}
-.cls.观众{background:rgba(47,166,166,.14);color:#1f8787}
-.cls.窥秘{background:rgba(154,92,208,.15);color:#8447b8}
-.cls.学徒{background:rgba(63,174,98,.14);color:#2e8f4f}
-.cls.占卜{background:rgba(239,106,94,.14);color:#d04a3f}
-.cls.战士{background:rgba(90,127,214,.14);color:#4064c0}
-.cls.魔女{background:rgba(199,107,212,.16);color:#a347b2}
-.cls.刺客{background:rgba(120,140,60,.16);color:#6e8033}
+.cls.歌颂{background:#fffc9e;color:#8a7a1f}
+.cls.观众{background:#c3ffc2;color:#2e7d32}
+.cls.窥秘{background:#dbb0ff;color:#7b3fa8}
+.cls.学徒{background:#a8e1ff;color:#1f6fa8}
+.cls.占卜{background:#a29cff;color:#4a43a8}
+.cls.战士{background:#ffc885;color:#a85c1f}
+.cls.魔女{background:#c76bd4;color:#fff}
+.cls.刺客{background:#ffb3d1;color:#a83a6b}
 main{max-width:1280px;margin:0 auto;padding:24px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .tab{
@@ -500,7 +500,8 @@ const DATA = {"slots":[{"date":"12.23 周三","act":"高原竞逐","week":1},{"d
 
 const STATUS_CLS = {'出勤':'b-chu','缺勤':'b-que','候补':'b-hou','请假':'b-qing','数据异常':'b-yc'};
 // 职业颜色（含新职业"刺客"）；未知职业用备用色，支持后续人员/职业变动
-const CLS_COLORS = {'歌颂':'#e58a3c','观众':'#2fa6a6','窥秘':'#9a5cd0','学徒':'#3fae62','占卜':'#ef6a5e','战士':'#5a7fd6','魔女':'#c76bd4','刺客':'#8a9b3f'};
+// 职业色取自金山文档各职业单元格底色，按文档颜色归属
+const CLS_COLORS = {'歌颂':'#fffc9e','观众':'#c3ffc2','窥秘':'#dbb0ff','学徒':'#a8e1ff','占卜':'#a29cff','战士':'#ffc885','魔女':'#c76bd4','刺客':'#ffb3d1'};
 const CLS_FALLBACK = ['#d0739e','#5fa8a3','#c07fd0','#7a9b4f','#d98a5a','#6680c8'];
 const clsColor = c => CLS_COLORS[c] || CLS_FALLBACK[[...c].reduce((a,ch)=>a+ch.charCodeAt(0),0)%CLS_FALLBACK.length];
 // 动态职业列表：从真实数据提取，按人数降序（人员增减自动适配）
