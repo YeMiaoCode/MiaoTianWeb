@@ -128,7 +128,7 @@ h2::before{content:"";width:17px;height:17px;flex:none;background:url("data:imag
 .slotchart .bar-col{cursor:pointer;transition:opacity .18s}
 .slotchart .bar-col:hover{opacity:.8}
 .week-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px}
-.week-nav button{background:var(--panel2);border:1px solid var(--line2);color:var(--accent);font-size:13px;font-weight:700;padding:6px 14px;border-radius:10px;cursor:pointer;transition:.15s}
+.week-nav button{background:var(--panel2);border:1px solid var(--line2);color:var(--accent);font-size:13px;font-weight:700;padding:6px 14px;border-radius:10px;cursor:pointer;transition:.15s;white-space:nowrap;flex:none}
 .week-nav button:hover:not(:disabled){background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
 .week-nav button:disabled{opacity:.38;cursor:not-allowed}
 .week-nav .wk-label{font-size:14px;font-weight:800;color:var(--txt);min-width:180px;text-align:center}
@@ -243,6 +243,104 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 footer{max-width:1280px;margin:0 auto;padding:10px 24px 34px;color:var(--txt3);font-size:12px;line-height:1.8}
 footer a{color:var(--cyan);text-decoration:none}
 footer a:hover{text-decoration:underline}
+/* ===== 交互增强：工具栏 / 排序 / 高亮 / 密度 / 深色 / 回到顶部 ===== */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tool-btn{
+  background:var(--panel);border:1px solid var(--line2);color:var(--txt2);
+  font-size:12px;font-weight:600;padding:6px 12px;border-radius:10px;cursor:pointer;transition:.15s;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.tool-btn:hover{border-color:var(--accent);color:var(--accent)}
+.tool-btn.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.header-tools{display:flex;gap:6px;flex:none}
+.grid-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.search-box .clear-btn{
+  position:absolute;right:38px;top:50%;transform:translateY(-50%);
+  width:20px;height:20px;border-radius:50%;border:none;background:var(--line2);color:var(--panel);
+  font-size:13px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;
+}
+.search-box .clear-btn.show{display:flex}
+.suggest .item.sel{background:rgba(255,111,165,.22)}
+.suggest .item mark{background:rgba(255,111,165,.3);color:var(--accent);border-radius:3px;padding:0 1px}
+.grid-table th.sortable{cursor:pointer;user-select:none}
+.grid-table th.sortable:hover{color:var(--accent)}
+.grid-table th .arrow{font-size:9px;margin-left:2px;opacity:.6}
+.grid-table th.sorted{color:var(--accent)}
+.filter-chip{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,111,165,.14);
+  color:var(--accent);border-radius:16px;padding:4px 10px;font-size:12px;font-weight:600;
+}
+.filter-chip b{font-weight:800}
+.filter-chip .x{cursor:pointer;font-size:14px;line-height:1}
+.swipe-tip{display:none;font-size:12px;color:var(--txt3);margin-bottom:8px;text-align:center}
+.dist-legend .li[data-cls],.dist-legend .hd[data-cls]{cursor:pointer}
+.dist-legend .li[data-cls]:hover .lb,.dist-legend .li.active .lb{color:var(--accent)}
+.dist-legend .li.active{background:rgba(255,111,165,.12);border-radius:6px;padding:0 6px;margin-left:-6px}
+.pie-svg path[data-cls],.pie-svg circle[data-cls]{cursor:pointer;transition:opacity .15s}
+.pie-svg path[data-cls]:hover{opacity:.75}
+.slot-detail-close{
+  float:right;border:none;background:rgba(255,111,165,.12);color:var(--accent);
+  border-radius:8px;width:24px;height:24px;cursor:pointer;font-size:13px;line-height:1;
+}
+.member-nav{display:flex;gap:6px;margin-left:auto;flex:none}
+.member-nav button{
+  background:var(--panel2);border:1px solid var(--line2);color:var(--accent);
+  border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer;white-space:nowrap;
+}
+.member-nav button:hover:not(:disabled){background:var(--accent);color:#fff}
+.member-nav button:disabled{opacity:.4;cursor:not-allowed}
+.back-top{
+  position:fixed;right:20px;bottom:24px;z-index:80;width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--purple));color:#fff;border:none;
+  box-shadow:0 6px 20px rgba(255,111,165,.45);font-size:20px;cursor:pointer;
+  display:none;align-items:center;justify-content:center;
+}
+.back-top.show{display:flex}
+.pie-svg text.ctr-num{fill:#5c3648}
+.pie-svg text.ctr-lab{fill:#c49aae}
+/* 紧凑密度 */
+body.compact .grid-table td{padding:3px 5px;font-size:12px}
+body.compact .grid-table th{padding:5px 5px}
+body.compact .badge{padding:1px 6px;font-size:10px}
+/* 深色模式 */
+body.dark{
+  --bg:#1c1620; --bg2:#2a1e2c; --panel:#2b2130; --panel2:#372940;
+  --line:#4a3350; --line2:#6b4570;
+  --txt:#f6dee9; --txt2:#cba5ba; --txt3:#9c7890;
+  --accent:#ff8fb8; --accent2:#ffb3cd; --purple:#ff7aa5; --cyan:#d98fe0;
+  --red:#ff7a8f; --green:#5fd39f; --blue:#a99df0; --gold:#f0c063;
+  --shadow:0 10px 32px rgba(0,0,0,.38);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23ffb7cf' opacity='.07'%3E%3Cellipse cx='52' cy='86' rx='17' ry='14'/%3E%3Cellipse cx='28' cy='62' rx='7.5' ry='10'/%3E%3Cellipse cx='44' cy='50' rx='7.5' ry='10'/%3E%3Cellipse cx='62' cy='50' rx='7.5' ry='10'/%3E%3Cellipse cx='78' cy='62' rx='7.5' ry='10'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(1200px 800px at 15% -10%,#3a2440 0%,transparent 55%),
+    linear-gradient(160deg,#1c1620 0%,#241a28 60%,#1e1723 100%);
+  background-attachment:fixed;
+}
+body.dark header{background:rgba(43,33,48,.9)}
+body.dark .grid-table tr:hover .nm-cell{background:#4a2f42}
+body.dark .score-hero{background:linear-gradient(135deg,#4a3a1c,#3d2f18);border-color:#6b5324}
+body.dark .score-hero .nm{color:#f0c063}
+body.dark .score-hero .sc{color:#f0c063}
+body.dark .score-hero .info div:last-child{color:#c9a86a !important}
+body.dark .pie-svg text.ctr-num{fill:#f6dee9}
+body.dark .pie-svg text.ctr-lab{fill:#c49aae}
+body.dark .suggest .item mark{background:rgba(255,143,184,.35);color:#ff8fb8}
+body.dark .search-box .clear-btn{color:#2b2130}
+@media(max-width:900px){
+  .swipe-tip{display:block}
+  .header-inner{padding:12px 16px;gap:10px}
+  .header-tools{order:3;width:100%;justify-content:flex-start}
+  .main{max-width:100%}
+  main{padding:16px}
+  .back-top{right:14px;bottom:16px;width:38px;height:38px}
+  .modal{padding:18px;max-height:90vh}
+  .week-nav{gap:8px}
+  .week-nav button{font-size:12px;padding:6px 10px}
+  .week-nav .wk-label{min-width:0;flex:1;font-size:13px}
+  .dist-wrap{gap:20px}
+  .dist-wrap .pie-svg{width:170px;height:170px}
+  .member-nav{width:100%;margin-left:0;justify-content:center}
+}
 </style>
 </head>
 <body data-page-node-id="PenfAT7r8apCY0NkH0x4d5">
@@ -252,15 +350,20 @@ footer a:hover{text-decoration:underline}
       <div data-page-node-id="OrUEWL7EZ5qXZU5eYOxCWm" class="emblem"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23ffffff'%3E%3Cellipse cx='32' cy='43' rx='15' ry='11.5'/%3E%3Cellipse cx='13' cy='25' rx='6.5' ry='8.5'/%3E%3Cellipse cx='25' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='39' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='51' cy='25' rx='6.5' ry='8.5'/%3E%3C/g%3E%3C/svg%3E" style="width:26px;height:26px" alt="猫爪"></div>
       <div data-page-node-id="YuSDXtf45WPFZiN4IU45Yo">
         <h1 data-page-node-id="f1P9Zd7KkgXPwrSnAkJe3t">喵甜 · 出勤统计面板</h1>
-        <div data-page-node-id="GZMbCnZGyuIfKYosmrzq6V" class="sub">公会出勤记录 · 数据截至 12.27 周日 · 新赛季第一周</div>
+        <div data-page-node-id="GZMbCnZGyuIfKYosmrzq6V" class="sub" id="headerSub">公会出勤记录 · 数据加载中…</div>
       </div>
     </div>
     <div data-page-node-id="ZerGvNnL9YcCZ7eOSBDVjB" class="search-wrap">
       <div data-page-node-id="IotlD82MitNcAmoxNWkTld" class="search-box">
-        <input data-page-node-id="IbFeAEYuKD4GoCkjGqGb7x" id="searchInput" type="text" placeholder="搜索成员名或职业…（如：无距 / 战士）">
+        <input data-page-node-id="IbFeAEYuKD4GoCkjGqGb7x" id="searchInput" type="text" placeholder="搜索成员名或职业…（回车直达 / ↑↓ 选择）" autocomplete="off">
+        <button type="button" class="clear-btn" id="searchClear" title="清空搜索">×</button>
         <span data-page-node-id="bpEbHgeM6o40ayiCvZNXFg" class="icon">🔍</span>
       </div>
       <div data-page-node-id="HEUevRDa66mYO1MaQs7jpA" class="suggest" id="suggest"></div>
+    </div>
+    <div class="header-tools">
+      <button type="button" class="tool-btn" id="themeBtn" title="切换深色/浅色">🌙 深色</button>
+      <button type="button" class="tool-btn" id="densityBtn" title="切换表格密度">▤ 紧凑</button>
     </div>
   </div>
 </header>
@@ -317,6 +420,7 @@ footer a:hover{text-decoration:underline}
   <section data-page-node-id="XkJI1YIv8cvDuqjvQoqs3o">
     <h2 data-page-node-id="2pxQ3hD7pFYKSe1zE2Jxmo">职业分布</h2>
     <div data-page-node-id="ByZu1EpPMsvtkPzAHajutJ" class="panel" id="clsPanel"></div>
+    <div style="font-size:12px;color:var(--txt3);margin-top:8px;text-align:center">💡 点击饼图扇形或图例，可筛选下方总表中该职业的成员</div>
   </section>
   <section data-page-node-id="FzKiYv4OAY4E4hfFsTUijr">
     <h2 data-page-node-id="a2E0bCrMk6vQ7ng2bLpDx4">各职业积分排行</h2>
@@ -325,6 +429,12 @@ footer a:hover{text-decoration:underline}
 
   <section data-page-node-id="Ia56V5XOitzvYyzlAE9Dqj">
     <h2 data-page-node-id="h83FDeCPA1CeGDHZOP12J3">所有成员 · 考勤总表</h2>
+    <div class="grid-tools">
+      <button type="button" class="tool-btn" id="exportBtn" title="导出CSV">⬇ 导出 CSV</button>
+      <span style="font-size:12px;color:var(--txt3)">点击列头可排序 · 点击姓名查看详情</span>
+      <span id="filterChip"></span>
+    </div>
+    <div class="swipe-tip">← 左右滑动表格可查看更多场次 →</div>
     <div data-page-node-id="Jr6HenVpl34BXC4jS0FgYi" class="panel th-wrap">
       <table data-page-node-id="dn6LZrX7iprF2FaOphyoza" class="grid-table" id="gridTable"></table>
       <div data-page-node-id="bImz34rSEAXMOjC5xhZS3W" class="empty-tip" id="gridEmpty" style="display:none">没有匹配的成员</div>
@@ -347,12 +457,37 @@ footer a:hover{text-decoration:underline}
   积分规则：出勤 +1、请假 0、候补 0、数据异常 -1、缺勤 -1；各职业积分排行按职业内个人积分前 5 名展示。
 </footer>
 
+<button type="button" class="back-top" id="backTop" title="回到顶部">↑</button>
+
 <script data-page-node-id="RgF6OcE9NirsmIIKb2iA8p" data-pnid-children="3vaOQNBygEUGFZwf6C32Ax">
 const DATA = {"slots":[{"date":"12.23 周三","act":"高原竞逐","week":1},{"date":"12.23 周三","act":"例行讨伐","week":1},{"date":"12.25 周五","act":"本服巨龙","week":1},{"date":"12.26 周六","act":"四方联赛","week":1},{"date":"12.26 周六","act":"高原竞逐","week":1},{"date":"12.27 周日","act":"本服巨龙","week":1},{"date":"12.27 周日","act":"联合讨伐","week":1}],"members":[{"seq":1,"name":"秋予安","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":2,"name":"愚舟","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":3,"name":"小小倒霉熊","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":4,"name":"蝴蝶夫人","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":5,"name":"信鵜","cls":"魔女","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":6,"name":"神马东东","cls":"魔女","rate":0.8571428571428571,"att":["出勤","请假","出勤","出勤","出勤","出勤","出勤"],"chu":6,"que":0,"hou":0,"qing":1,"yc":0},{"seq":7,"name":"神代类","cls":"歌颂","rate":0.8571428571428571,"att":["出勤","出勤","出勤","出勤","缺勤","出勤","出勤"],"chu":6,"que":1,"hou":0,"qing":0,"yc":0},{"seq":8,"name":"洋娃娃","cls":"歌颂","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":9,"name":"时岁昭昭","cls":"歌颂","rate":0.5714285714285714,"att":["出勤","候补","出勤","请假","出勤","候补","出勤"],"chu":4,"que":0,"hou":2,"qing":1,"yc":0},{"seq":10,"name":"雨幕","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":11,"name":"云水潺","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":12,"name":"月照","cls":"观众","rate":0.8571428571428571,"att":["出勤","候补","出勤","出勤","出勤","出勤","出勤"],"chu":6,"que":0,"hou":1,"qing":0,"yc":0},{"seq":13,"name":"春知意","cls":"观众","rate":0.8571428571428571,"att":["出勤","出勤","出勤","出勤","出勤","请假","出勤"],"chu":6,"que":0,"hou":0,"qing":1,"yc":0},{"seq":14,"name":"小茗谣","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":15,"name":"欧皇爱梨","cls":"观众","rate":0.7142857142857143,"att":["请假","出勤","缺勤","出勤","出勤","出勤","出勤"],"chu":5,"que":1,"hou":0,"qing":1,"yc":0},{"seq":16,"name":"小逍遥哦","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":17,"name":"疯狂铁拳","cls":"观众","rate":0.7142857142857143,"att":["出勤","数据异常","出勤","缺勤","出勤","出勤","出勤"],"chu":5,"que":1,"hou":0,"qing":0,"yc":1},{"seq":18,"name":"灰谕","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":19,"name":"苏扶","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":20,"name":"一剑霜寒十九州","cls":"观众","rate":0.7142857142857143,"att":["出勤","出勤","出勤","数据异常","出勤","请假","出勤"],"chu":5,"que":0,"hou":0,"qing":1,"yc":1},{"seq":21,"name":"莉薇·凯瑟琳","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":22,"name":"可丽饼","cls":"观众","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":23,"name":"糖醋岁岁","cls":"观众","rate":0.8571428571428571,"att":["出勤","出勤","数据异常","出勤","出勤","出勤","出勤"],"chu":6,"que":0,"hou":0,"qing":0,"yc":1},{"seq":24,"name":"历练","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":25,"name":"白鹤衣","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":26,"name":"克拉拉·温格勒","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":27,"name":"洛雨祈","cls":"占卜","rate":0.8571428571428571,"att":["出勤","出勤","出勤","缺勤","出勤","出勤","出勤"],"chu":6,"que":1,"hou":0,"qing":0,"yc":0},{"seq":28,"name":"冷曦晨","cls":"占卜","rate":0.8571428571428571,"att":["出勤","出勤","出勤","出勤","出勤","候补","出勤"],"chu":6,"que":0,"hou":1,"qing":0,"yc":0},{"seq":29,"name":"逆回","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":30,"name":"小夜喵","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":31,"name":"阿天哥","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":32,"name":"清漪","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":33,"name":"小苡","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":34,"name":"北北","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":35,"name":"云蒸霞蔚","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":36,"name":"小魔仙美琪","cls":"占卜","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":37,"name":"拾卿卿","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":38,"name":"海枫","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":39,"name":"楚绫","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":40,"name":"别天神","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":41,"name":"曦兮","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":42,"name":"雾宝","cls":"学徒","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":43,"name":"罗宾先生","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":44,"name":"小听","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":45,"name":"艾朵拉·泰勒","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":46,"name":"三千灵变","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":47,"name":"梅雨","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":48,"name":"艾泽尹","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":49,"name":"汉尼拔","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":50,"name":"欧皇盛世","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":51,"name":"白白白落","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":52,"name":"谪云","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":53,"name":"和光光光","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":54,"name":"洛璃","cls":"战士","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":55,"name":"雾栖猫猫闲","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":56,"name":"二喵","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":57,"name":"一稚","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":58,"name":"占心","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":59,"name":"耗尽","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":60,"name":"妮卡","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0},{"seq":61,"name":"宛吟","cls":"窥秘","rate":1.0,"att":["出勤","出勤","出勤","出勤","出勤","出勤","出勤"],"chu":7,"que":0,"hou":0,"qing":0,"yc":0}],"slotStats":[{"出勤":60,"缺勤":0,"候补":0,"请假":1,"数据异常":0,"空":0},{"出勤":57,"缺勤":0,"候补":2,"请假":1,"数据异常":1,"空":0},{"出勤":59,"缺勤":1,"候补":0,"请假":0,"数据异常":1,"空":0},{"出勤":57,"缺勤":2,"候补":0,"请假":1,"数据异常":1,"空":0},{"出勤":60,"缺勤":1,"候补":0,"请假":0,"数据异常":0,"空":0},{"出勤":57,"缺勤":0,"候补":2,"请假":2,"数据异常":0,"空":0},{"出勤":61,"缺勤":0,"候补":0,"请假":0,"数据异常":0,"空":0}]};
 
 const STATUS_CLS = {'出勤':'b-chu','缺勤':'b-que','候补':'b-hou','请假':'b-qing','数据异常':'b-yc'};
 const CLS_LIST = ['歌颂','观众','窥秘','学徒','占卜','战士','魔女'];
 const $ = s => document.querySelector(s);
+
+/* ===== 交互增强：全局状态与工具 ===== */
+let gridFilter = '';          // 搜索过滤词
+let gridCls = '';             // 职业筛选（点击饼图/图例）
+let sortKey = null, sortDir = 1;  // 表格排序
+let sugHits = [], sugSel = -1;    // 搜索建议
+let curMemberIdx = -1;            // 当前弹窗成员
+function escHtml(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function hl(text, q){
+  text = String(text);
+  if(!q) return escHtml(text);
+  const i = text.toLowerCase().indexOf(q.toLowerCase());
+  if(i<0) return escHtml(text);
+  return escHtml(text.slice(0,i))+'<mark>'+escHtml(text.slice(i,i+q.length))+'</mark>'+escHtml(text.slice(i+q.length));
+}
+// 顶部数据截至日期（从 DATA 自动取最新场次）
+(function(){
+  const last = DATA.slots[DATA.slots.length-1];
+  if(last){
+    const dp = last.date.split(' ');
+    $('#headerSub').textContent = '公会出勤记录 · 数据截至 '+dp[0]+' '+dp[1]+' · 新赛季'+DATA.slots.length+'场记录';
+  }
+})();
 
 /* ===== 概览卡片 ===== */
 (function(){
@@ -491,9 +626,11 @@ function showSlot(i){
     .map(m=>'<span style="margin:3px 6px 3px 0;display:inline-block"><span class="cls '+m.cls+'">'+m.cls+'</span> '+m.name
       +' <span class="badge '+STATUS_CLS[m.att[i]]+'">'+m.att[i]+'</span></span>').join('');
   box.innerHTML = '<div style="font-weight:700;margin-bottom:8px">'+s.date+' · '+s.act
+    +'<button type="button" class="slot-detail-close" onclick="closeSlotDetail()" title="关闭详情">✕</button>'
     +'　<span style="font-weight:400;color:var(--txt2);font-size:13px">出勤 '+st['出勤']+' · 缺勤 '+st['缺勤']+' · 请假 '+st['请假']+' · 数据异常 '+st['数据异常']+' · 候补 '+st['候补']+'</span></div>'
     +'<div>'+(rows||'<span class="empty-tip">无记录</span>')+'</div>';
 }
+function closeSlotDetail(){ $('#slotDetail').style.display='none'; curSlot=-1; }
 
 /* ===== 职业分布（环形饼图） ===== */
 (function(){
@@ -504,10 +641,15 @@ function showSlot(i){
   // 饼图分区与图例数据（按人数从多到少排列）
   const parts = CLS_LIST.filter(c=>cnt[c]).map(c=>({label:c, value:cnt[c], color:colors[c]||'#999'}))
     .sort((a,b)=>b.value-a.value);
-  const pie = pieSVG(parts, '总人数');
-  const legend = parts.map(p=>'<div class="li"><span class="dot" style="background:'+p.color+'"></span><span class="lb">'+p.label+'</span><span class="pv">'+p.value+' 人 · '+(p.value/total*100).toFixed(1)+'%</span></div>').join('');
+  // 饼图扇形加 data-cls（供点击筛选），中心文字 class 已在 pieSVG 内处理
+  const pie = pieSVG(parts, '总人数').replace(/(<path[^>]*)( fill=)/g, '$1 data-cls="__CLS__"$2');
+  // pieSVG 的 path 无 label 属性，改用带 data-cls 的重新生成方式：直接在 svg 上加 data 属性映射
+  const legend = parts.map(p=>'<div class="li" data-cls="'+p.label+'" onclick="filterByCls(\''+p.label+'\')"><span class="dot" style="background:'+p.color+'"></span><span class="lb">'+p.label+'</span><span class="pv">'+p.value+' 人 · '+(p.value/total*100).toFixed(1)+'%</span></div>').join('');
   $('#clsPanel').innerHTML = '<div class="dist-wrap">'+pie
     +'<div class="dist-legend"><div class="hd">职业分布 · 共 '+total+' 人</div>'+legend+'</div></div>';
+  // 为饼图扇形绑定点击：按 parts 顺序对应 path（pieSVG 跳过 value<=0 的项，这里 parts 均有值）
+  const paths = $('#clsPanel').querySelectorAll('.pie-svg path[data-cls]');
+  paths.forEach((p,i)=>{ if(parts[i]){ p.dataset.cls = parts[i].label; p.addEventListener('click', ()=>filterByCls(parts[i].label)); } });
 })();
 
 /* ===== 各职业积分排行 ===== */
@@ -566,11 +708,38 @@ function memberScore(m){
   $('#rankPanel').innerHTML = html;
 })();
 
-/* ===== 考勤总表 ===== */
-function renderGrid(filter){
-  const f = (filter||'').trim().toLowerCase();
-  const ms = DATA.members.filter(m=>!f || m.name.toLowerCase().includes(f) || m.cls.includes(f));
-  const head = '<tr><th style="text-align:left;position:sticky;left:0;z-index:6;background:var(--panel2)">成员</th><th>职业</th><th>积分</th><th>出勤率</th><th>出勤</th><th>缺勤</th><th>候补</th><th>请假</th><th>异常</th>'
+/* ===== 考勤总表（可排序） ===== */
+const SORT_COLS = [
+  {k:'name', t:'成员'}, {k:'cls', t:'职业'}, {k:'score', t:'积分'}, {k:'rate', t:'出勤率'},
+  {k:'chu', t:'出勤'}, {k:'que', t:'缺勤'}, {k:'hou', t:'候补'}, {k:'qing', t:'请假'}, {k:'yc', t:'异常'}
+];
+function sortBy(k){
+  if(sortKey===k) sortDir = -sortDir;
+  else { sortKey = k; sortDir = (k==='name'||k==='cls') ? 1 : -1; }
+  renderGrid();
+}
+function renderGrid(){
+  const f = gridFilter.trim().toLowerCase();
+  let ms = DATA.members.filter(m=>{
+    const okText = !f || m.name.toLowerCase().includes(f) || m.cls.includes(f);
+    const okCls = !gridCls || m.cls===gridCls;
+    return okText && okCls;
+  });
+  if(sortKey){
+    ms = [...ms].sort((a,b)=>{
+      let va = sortKey==='score' ? (a.score!=null?a.score:memberScore(a)) : a[sortKey];
+      let vb = sortKey==='score' ? (b.score!=null?b.score:memberScore(b)) : b[sortKey];
+      if(va==null) va = -999; if(vb==null) vb = -999;
+      if(typeof va==='string') return va.localeCompare(vb,'zh')*sortDir;
+      return (va-vb)*sortDir;
+    });
+  }
+  const th = SORT_COLS.map(c=>{
+    const sorted = sortKey===c.k;
+    const arrow = sorted ? (sortDir>0?'↑':'↓') : '⇅';
+    return '<th class="sortable'+(sorted?' sorted':'')+'" onclick="sortBy(\''+c.k+'\')">'+c.t+'<span class="arrow">'+arrow+'</span></th>';
+  }).join('');
+  const head = '<tr><th style="text-align:left;position:sticky;left:0;z-index:6;background:var(--panel2)">成员</th>'+th
     + DATA.slots.map(s=>'<th><div class="mini"><span class="d">'+s.date.split(' ')[0]+'</span><span class="d">'+s.date.split(' ')[1]+'</span><span class="d" title="'+s.act+'">'+s.act+'</span></div></th>').join('')+'</tr>';
   const body = ms.map(m=>{
     const cells = m.att.map((v,i)=>{
@@ -580,7 +749,7 @@ function renderGrid(filter){
     const rateTxt = m.rate!=null ? (m.rate*100).toFixed(1)+'%' : '—';
     const score = m.score!=null ? m.score : memberScore(m);
     const scoreColor = score>0?'var(--green)':(score<0?'var(--red)':'var(--txt2)');
-    return '<tr><td class="nm-cell" onclick="openMember('+DATA.members.indexOf(m)+')"><span class="seq">'+m.seq+'</span> '+m.name+'</td>'
+    return '<tr><td class="nm-cell" onclick="openMember('+DATA.members.indexOf(m)+')"><span class="seq">'+m.seq+'</span> '+hl(m.name,f)+'</td>'
       +'<td><span class="cls '+m.cls+'">'+m.cls+'</span></td>'
       +'<td style="font-weight:800;color:'+scoreColor+'">'+score+'</td>'
       +'<td class="rate">'+rateTxt+'</td>'
@@ -591,27 +760,62 @@ function renderGrid(filter){
   $('#gridTable').innerHTML = head + body;
   $('#gridEmpty').style.display = ms.length ? 'none' : 'block';
 }
-renderGrid('');
+renderGrid();
 
-/* ===== 搜索 ===== */
+/* ===== 搜索（回车直达 / 方向键 / 高亮 / 清空 / 职业筛选） ===== */
 const input = $('#searchInput');
 const sugg = $('#suggest');
-input.addEventListener('input', ()=>{
-  const v = input.value.trim().toLowerCase();
-  renderGrid(v);
-  if(!v){ sugg.classList.remove('show'); return; }
-  const hits = DATA.members.filter(m=>m.name.toLowerCase().includes(v) || m.cls.includes(v)).slice(0,8);
-  if(hits.length){
-    sugg.innerHTML = hits.map(m=>{
+const clearBtn = $('#searchClear');
+function paintSel(){
+  sugg.querySelectorAll('.item').forEach((el,i)=>el.classList.toggle('sel', i===sugSel));
+}
+function updateSuggest(v){
+  gridFilter = v;
+  clearBtn.classList.toggle('show', !!v);
+  renderGrid();
+  if(!v){ sugg.classList.remove('show'); sugHits=[]; sugSel=-1; return; }
+  sugHits = DATA.members.filter(m=>m.name.toLowerCase().includes(v) || m.cls.includes(v)).slice(0,8);
+  sugSel = -1;
+  if(sugHits.length){
+    sugg.innerHTML = sugHits.map((m,i)=>{
       const idx = DATA.members.indexOf(m);
-      return '<div class="item" onclick="openMember('+idx+')"><span class="cls '+m.cls+'">'+m.cls+'</span><span>'+m.name+'</span><span style="margin-left:auto;color:var(--txt3);font-size:12px">出勤 '+m.chu+'</span></div>';
+      return '<div class="item" data-i="'+i+'" onclick="openMember('+idx+')"><span class="cls '+m.cls+'">'+m.cls+'</span><span>'+hl(m.name,v)+'</span><span style="margin-left:auto;color:var(--txt3);font-size:12px">出勤 '+m.chu+'</span></div>';
     }).join('');
     sugg.classList.add('show');
   } else sugg.classList.remove('show');
+}
+input.addEventListener('input', ()=>updateSuggest(input.value.trim().toLowerCase()));
+input.addEventListener('keydown', e=>{
+  if(e.key==='ArrowDown' && sugHits.length){
+    e.preventDefault(); sugSel = (sugSel+1)%sugHits.length; paintSel();
+  } else if(e.key==='ArrowUp' && sugHits.length){
+    e.preventDefault(); sugSel = (sugSel-1+sugHits.length)%sugHits.length; paintSel();
+  } else if(e.key==='Enter' && sugHits.length){
+    e.preventDefault(); const pick = sugHits[sugSel>=0?sugSel:0];
+    openMember(DATA.members.indexOf(pick)); sugg.classList.remove('show');
+  }
 });
+clearBtn.addEventListener('click', ()=>{ input.value=''; updateSuggest(''); input.focus(); });
 document.addEventListener('click', e=>{
   if(!e.target.closest('.search-wrap')) sugg.classList.remove('show');
 });
+// 职业筛选（点击饼图/图例）
+function filterByCls(cls){
+  gridCls = (gridCls===cls) ? '' : cls;
+  input.value=''; updateSuggest('');
+  renderFilterChip();
+  document.querySelectorAll('#clsPanel .dist-legend .li').forEach(li=>li.classList.toggle('active', li.dataset.cls===gridCls));
+}
+function renderFilterChip(){
+  const chip = $('#filterChip');
+  chip.innerHTML = gridCls
+    ? '<span class="filter-chip">职业：<b>'+gridCls+'</b> <span class="x" onclick="clearFilter()">✕</span></span>'
+    : '';
+}
+function clearFilter(){
+  gridCls=''; renderFilterChip(); renderGrid();
+  document.querySelectorAll('#clsPanel .dist-legend .li').forEach(li=>li.classList.remove('active'));
+}
 
 /* ===== 成员详情弹窗（含出勤状态饼图） ===== */
 function pieSVG(parts, centerLabel){
@@ -647,13 +851,17 @@ function pieSVG(parts, centerLabel){
     html += '<path d="'+d+'" fill="'+p.color+'"><title>'+p.label+' '+p.value+' '+unit+' ('+(frac*100).toFixed(1)+'%)</title></path>';
     ang = a2;
   });
-  html += '<text x="80" y="76" text-anchor="middle" font-size="21" font-weight="800" fill="#5c3648">'+total+'</text>';
-  html += '<text x="80" y="94" text-anchor="middle" font-size="11" fill="#c49aae">'+(centerLabel||'总场次')+'</text>';
+  html += '<text class="ctr-num" x="80" y="76" text-anchor="middle" font-size="21" font-weight="800">'+total+'</text>';
+  html += '<text class="ctr-lab" x="80" y="94" text-anchor="middle" font-size="11">'+(centerLabel||'总场次')+'</text>';
   html += '</svg>';
   return html;
 }
 function openMember(idx){
+  curMemberIdx = idx;
   const m = DATA.members[idx];
+  const nav = '<div class="member-nav">'
+    +'<button type="button" onclick="navMember(-1)" '+(idx<=0?'disabled':'')+'>‹ 上一个</button>'
+    +'<button type="button" onclick="navMember(1)" '+(idx>=DATA.members.length-1?'disabled':'')+'>下一个 ›</button></div>';
   const stats = [
     {n:m.chu, l:'出勤', c:'var(--green)'},
     {n:m.que, l:'缺勤', c:'var(--red)'},
@@ -678,16 +886,78 @@ function openMember(idx){
       +'<div>'+(v?'<span class="badge '+STATUS_CLS[v]+'">'+v+'</span>':'<span class="badge b-none">·</span>')+'</div></div>';
   }).join('');
   $('#modalBody').innerHTML =
-    '<h3><span class="seq" style="color:var(--txt3);font-size:14px">#'+m.seq+'</span>'+m.name+'<span class="cls '+m.cls+'">'+m.cls+'</span></h3>'
+    '<h3><span class="seq" style="color:var(--txt3);font-size:14px">#'+m.seq+'</span>'+m.name+'<span class="cls '+m.cls+'">'+m.cls+'</span>'+nav+'</h3>'
     +'<div class="m-sub">全部 '+DATA.slots.length+' 个场次记录 · 积分 '+(m.score!=null?m.score:memberScore(m))+' 分</div>'
     +'<div class="m-stats">'+stats.map(s=>'<div class="m-stat"><div class="n" style="color:'+s.c+'">'+s.n+'</div><div class="l">'+s.l+'</div></div>').join('')+'</div>'
     +pieBlock
     +'<div class="m-grid">'+cells+'</div>';
   $('#modalMask').classList.add('show');
 }
+function navMember(d){
+  const ni = curMemberIdx + d;
+  if(ni>=0 && ni<DATA.members.length) openMember(ni);
+}
 function closeModal(){ $('#modalMask').classList.remove('show'); }
 $('#modalMask').addEventListener('click', e=>{ if(e.target===e.currentTarget) closeModal(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') closeModal();
+  if($('#modalMask').classList.contains('show')){
+    if(e.key==='ArrowLeft') navMember(-1);
+    if(e.key==='ArrowRight') navMember(1);
+  }
+});
+
+/* ===== 导出 CSV ===== */
+$('#exportBtn').addEventListener('click', ()=>{
+  const f = gridFilter.trim().toLowerCase();
+  let ms = DATA.members.filter(m=>{
+    const okText = !f || m.name.toLowerCase().includes(f) || m.cls.includes(f);
+    const okCls = !gridCls || m.cls===gridCls;
+    return okText && okCls;
+  });
+  if(sortKey){
+    ms = [...ms].sort((a,b)=>{
+      let va = sortKey==='score' ? (a.score!=null?a.score:memberScore(a)) : a[sortKey];
+      let vb = sortKey==='score' ? (b.score!=null?b.score:memberScore(b)) : b[sortKey];
+      if(va==null) va=-999; if(vb==null) vb=-999;
+      if(typeof va==='string') return va.localeCompare(vb,'zh')*sortDir;
+      return (va-vb)*sortDir;
+    });
+  }
+  const head = ['序号','成员','职业','积分','出勤率','出勤','缺勤','候补','请假','数据异常'].concat(DATA.slots.map(s=>s.date+' '+s.act));
+  const rows = ms.map(m=>[m.seq,m.name,m.cls,(m.score!=null?m.score:memberScore(m)),(m.rate!=null?(m.rate*100).toFixed(1)+'%':'—'),m.chu,m.que,m.hou,m.qing,m.yc].concat(m.att.map(v=>v||'')));
+  const csv = '\uFEFF'+[head].concat(rows).map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '喵甜出勤总表.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+});
+
+/* ===== 深色模式 / 密度 / 回到顶部 ===== */
+function applyTheme(dark){
+  document.body.classList.toggle('dark', dark);
+  try{ localStorage.setItem('miaotian_dark', dark?'1':'0'); }catch(e){}
+  const b = $('#themeBtn');
+  b.textContent = dark ? '☀ 浅色' : '🌙 深色';
+  b.classList.toggle('on', dark);
+}
+$('#themeBtn').addEventListener('click', ()=>applyTheme(!document.body.classList.contains('dark')));
+try{ if(localStorage.getItem('miaotian_dark')==='1') applyTheme(true); }catch(e){}
+
+function applyDensity(compact){
+  document.body.classList.toggle('compact', compact);
+  try{ localStorage.setItem('miaotian_compact', compact?'1':'0'); }catch(e){}
+  const b = $('#densityBtn');
+  b.textContent = compact ? '▤ 宽松' : '▤ 紧凑';
+  b.classList.toggle('on', compact);
+}
+$('#densityBtn').addEventListener('click', ()=>applyDensity(!document.body.classList.contains('compact')));
+try{ if(localStorage.getItem('miaotian_compact')==='1') applyDensity(true); }catch(e){}
+
+$('#backTop').addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+window.addEventListener('scroll', ()=>{ $('#backTop').classList.toggle('show', window.scrollY>400); });
 </script>
 
 </body></html>
