@@ -213,17 +213,27 @@ h2::before{content:"";width:17px;height:17px;flex:none;background:url("data:imag
 .pie-legend .dot{width:11px;height:11px;border-radius:3px;flex:none}
 .pie-legend .lb{width:52px;flex:none}
 .pie-legend .pv{margin-left:6px;color:var(--txt);font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:13px}
-.th-wrap{overflow-x:auto;border-radius:12px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+/* 表格容器：无内边距，让 sticky 固定列紧贴左边缘，消除滚动内容透出的缝隙 */
+.th-wrap{overflow-x:auto;border-radius:12px;padding:0;background:var(--panel)}
 .grid-table th{
   position:sticky;top:0;z-index:5;
   background:var(--panel2);color:var(--txt2);font-weight:600;font-size:11px;
   padding:8px 6px;border-bottom:1px solid var(--line2);white-space:nowrap;
 }
-.grid-table td{padding:6px 6px;border-bottom:1px solid rgba(214,80,120,.10);text-align:center;white-space:nowrap}
-.grid-table tr:hover td{background:rgba(255,111,165,.09)}
-.grid-table .nm-cell{text-align:left;font-weight:600;color:var(--txt);cursor:pointer;position:sticky;left:0;background:var(--panel);z-index:4}
+.grid-table td{padding:6px 6px;border-bottom:1px solid rgba(214,80,120,.10);text-align:center;white-space:nowrap;background:var(--panel)}
+.grid-table tr:hover td{background:#fff0f6}
+/* 左侧固定成员列：不透明底 + 右侧分隔阴影，滚动时干净遮挡相邻列（修复双重sticky透出） */
+.grid-table .nm-cell{
+  text-align:left;font-weight:600;color:var(--txt);cursor:pointer;
+  position:sticky;left:0;z-index:6;background:var(--panel);
+  box-shadow:6px 0 10px -7px rgba(214,80,120,.45);border-right:1px solid var(--line2);
+}
 .grid-table tr:hover .nm-cell{background:#ffe4ee}
+.grid-table th.name-head{
+  left:0;z-index:8;background:var(--panel2);
+  box-shadow:6px 0 10px -7px rgba(214,80,120,.45);border-right:1px solid var(--line2);
+}
 .grid-table .seq{color:var(--txt3);font-size:12px}
 .grid-table .rate{color:var(--accent);font-weight:700}
 .badge{
@@ -404,7 +414,10 @@ body.dark{
   background-attachment:fixed;
 }
 body.dark header{background:rgba(43,33,48,.9)}
+body.dark .grid-table tr:hover td{background:#43304a}
 body.dark .grid-table tr:hover .nm-cell{background:#4a2f42}
+body.dark .grid-table .nm-cell{box-shadow:6px 0 10px -7px rgba(0,0,0,.6)}
+body.dark .grid-table th.name-head{box-shadow:6px 0 10px -7px rgba(0,0,0,.6)}
 body.dark .score-hero{background:linear-gradient(135deg,#4a3a1c,#3d2f18);border-color:#6b5324}
 body.dark .score-hero .nm{color:#f0c063}
 body.dark .score-hero .sc{color:#f0c063}
@@ -920,7 +933,7 @@ function renderGrid(){
     return '<th class="sortable'+(sorted?' sorted':'')+'" onclick="sortBy(\''+c.k+'\')">'+c.t+'<span class="arrow">'+arrow+'</span></th>';
   }).join('');
   const nameSorted = sortKey==='name';
-  const nameHead = '<th class="sortable'+(nameSorted?' sorted':'')+'" onclick="sortBy(\'name\')" style="text-align:left;position:sticky;left:0;z-index:6;background:var(--panel2)">成员<span class="arrow">'+(nameSorted?(sortDir>0?'↑':'↓'):'⇅')+'</span></th>';
+  const nameHead = '<th class="name-head sortable'+(nameSorted?' sorted':'')+'" onclick="sortBy(\'name\')" style="text-align:left">成员<span class="arrow">'+(nameSorted?(sortDir>0?'↑':'↓'):'⇅')+'</span></th>';
   const head = '<tr>'+nameHead+th
     + idxs.map(i=>{const s=DATA.slots[i]; return '<th><div class="mini"><span class="d">'+s.date.split(' ')[0]+'</span><span class="d">'+s.date.split(' ')[1]+'</span><span class="d" title="'+s.act+'">'+s.act+'</span></div></th>';}).join('')+'</tr>';
   const body = ms.map(m=>{
