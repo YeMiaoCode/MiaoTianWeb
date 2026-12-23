@@ -11,6 +11,8 @@
   --accent:#ff6fa5; --accent2:#ff9ebc; --purple:#ff5c8a; --cyan:#c76bd4;
   --red:#e8546a; --green:#3fb27a; --blue:#8a7fd6;
   --gold:#e2a23f;
+  --candy-y:#ffc94d; --candy-m:#7fd8c8;
+  --font-cute:"YouYuan","幼圆","Yuanti SC","STYuanti","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --shadow:0 10px 32px rgba(232,110,150,.18);
   --radius:16px;
 }
@@ -476,113 +478,182 @@ body.dark .search-box .clear-btn{color:#2b2130}
 .guild-nav .gn-btn .gn-paw{display:inline-flex;width:14px;height:14px;align-items:center}
 .guild-nav .gn-btn .gn-paw svg{width:14px;height:14px}
 .guild-nav .gn-btn.active .gn-paw svg g{fill:#fff}
-/* ===== 入场页：粉色猫爪动画 + 公会选择 ===== */
+/* ===== 入场页：猫爪沿路走 + 糖果系公会选择 ===== */
 .entry-mask{
   position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
-  padding:24px;overflow-y:auto;
+  padding:24px;overflow-y:auto;overflow-x:hidden;
   background:
-    radial-gradient(900px 600px at 20% 10%,#ffd9e8 0%,transparent 60%),
-    radial-gradient(800px 600px at 85% 90%,#ffe0ee 0%,transparent 55%),
+    radial-gradient(900px 600px at 18% 12%,#ffd9e8 0%,transparent 60%),
+    radial-gradient(800px 600px at 85% 88%,#ffe0ee 0%,transparent 55%),
     linear-gradient(160deg,#fff2f7 0%,#ffe6f0 100%);
-  transition:opacity .45s ease,visibility .45s ease;
+  transition:opacity .5s ease,visibility .5s ease;
 }
 .entry-mask.hide{opacity:0;visibility:hidden;pointer-events:none}
+/* 卡片舞台 + 环绕糖果装饰层 */
+.entry-stage{position:relative;width:100%;max-width:560px;z-index:1}
+.entry-decor{position:absolute;inset:-34px;pointer-events:none;overflow:visible;z-index:0}
+.entry-decor .candy{
+  position:absolute;opacity:.9;
+  animation:candyFloat var(--dur,6s) ease-in-out var(--delay,0s) infinite;
+  filter:drop-shadow(0 5px 9px rgba(232,110,150,.2));
+}
+@keyframes candyFloat{
+  0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}
+  50%{transform:translateY(-18px) rotate(calc(var(--rot,0deg) + 14deg))}
+}
 .entry-card{
-  width:100%;max-width:520px;text-align:center;
-  background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(255,240,247,.92));
-  border:1px solid var(--line2);border-radius:26px;
-  box-shadow:0 20px 60px rgba(232,110,150,.28);
-  padding:36px 28px 32px;position:relative;overflow:hidden;
-  animation:entryRise .6s cubic-bezier(.2,.9,.3,1.2) both;
+  width:100%;max-width:560px;text-align:center;position:relative;overflow:hidden;z-index:1;
+  background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(255,238,247,.95));
+  border:2px solid rgba(255,255,255,.95);border-radius:30px;
+  box-shadow:0 24px 64px rgba(232,110,150,.28),0 0 0 7px rgba(255,182,213,.22);
+  padding:30px 30px 26px;
+  animation:entryRise .65s cubic-bezier(.2,.9,.3,1.2) both;
 }
 .entry-card::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(circle at 12% 18%,rgba(255,111,165,.09) 0 26px,transparent 27px),
-    radial-gradient(circle at 88% 82%,rgba(255,111,165,.08) 0 34px,transparent 35px);
+  background-image:
+    radial-gradient(circle at 10% 16%,rgba(255,111,165,.1) 0 22px,transparent 23px),
+    radial-gradient(circle at 90% 84%,rgba(255,111,165,.09) 0 30px,transparent 31px),
+    radial-gradient(circle at 84% 12%,rgba(200,107,255,.08) 0 16px,transparent 17px),
+    radial-gradient(circle at 14% 88%,rgba(255,180,90,.1) 0 14px,transparent 15px);
+}
+.entry-card::after{
+  content:"";position:absolute;inset:10px;pointer-events:none;
+  border:1.5px dashed rgba(255,140,185,.38);border-radius:22px;
 }
 @keyframes entryRise{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
-.entry-paw{
-  width:96px;height:96px;margin:0 auto 18px;display:block;
-  animation:pawBounce 1.8s ease-in-out infinite;
-  filter:drop-shadow(0 8px 16px rgba(255,111,165,.38));
+/* 音效开关 */
+.entry-sound{
+  position:absolute;top:20px;right:20px;z-index:6;
+  display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;
+  font-size:11px;font-weight:700;cursor:pointer;transition:all .18s;
+  background:rgba(255,255,255,.9);border:1px solid rgba(255,140,185,.45);color:var(--accent);
 }
-@keyframes pawBounce{
-  0%,100%{transform:translateY(0) rotate(-6deg) scale(1)}
-  50%{transform:translateY(-12px) rotate(6deg) scale(1.06)}
-}
+.entry-sound:hover{background:#fff;transform:translateY(-1px)}
+.entry-sound.off{color:var(--txt3);border-color:var(--line2)}
+.entry-sound svg{width:14px;height:14px}
+/* 猫爪沿路走 */
+.paw-walk{position:relative;height:88px;margin:2px auto 10px;max-width:430px;z-index:2}
+.paw-walk svg{width:100%;height:100%;overflow:visible;display:block}
+.paw-trail{fill:none;stroke:rgba(255,148,190,.55);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+.paw-step{fill:rgba(255,111,165,.34);opacity:0;transform-origin:center;transition:opacity .35s,transform .35s;transform:scale(.5)}
+.paw-step.lit{opacity:1;transform:scale(1)}
+.paw-walker{position:absolute;left:0;top:0;width:32px;height:32px;will-change:transform;filter:drop-shadow(0 3px 7px rgba(255,111,165,.45))}
+.paw-walker svg{width:100%;height:100%}
+/* 标题/副标题 */
 .entry-title{
-  font-size:24px;font-weight:800;color:var(--accent);
-  letter-spacing:.5px;margin-bottom:8px;position:relative;
+  font-family:var(--font-cute);font-size:27px;font-weight:900;color:var(--accent);
+  letter-spacing:1.5px;margin-bottom:8px;position:relative;z-index:2;
+  text-shadow:0 2px 0 rgba(255,255,255,.9);
 }
-.entry-title .hl{color:var(--purple)}
+.entry-title .hl{
+  color:var(--purple);padding:2px 10px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(255,214,232,.85),rgba(236,216,255,.85));
+  box-shadow:0 2px 6px rgba(200,107,255,.14);white-space:nowrap;
+}
 .entry-sub{
-  font-size:14px;color:var(--txt2);margin-bottom:24px;position:relative;
+  font-family:var(--font-cute);font-size:14px;font-weight:700;color:var(--txt2);
+  letter-spacing:1px;margin-bottom:22px;position:relative;z-index:2;
 }
 .entry-sub::after{
-  content:"";display:block;width:56px;height:3px;border-radius:3px;
-  background:linear-gradient(90deg,var(--accent),var(--accent2));margin:12px auto 0;
+  content:"";display:block;width:60px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--accent),var(--candy-y),var(--purple));margin:12px auto 0;
 }
-.entry-btns{display:flex;flex-direction:column;gap:12px;position:relative}
+.entry-btns{display:flex;flex-direction:column;gap:12px;position:relative;z-index:2}
 .entry-guild-btn{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  width:100%;padding:15px 20px;border-radius:16px;cursor:pointer;
-  background:var(--panel);border:1.5px solid var(--line2);
-  box-shadow:0 4px 14px rgba(232,110,150,.10);
-  transition:transform .18s,box-shadow .18s,border-color .18s;
-  text-align:left;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  width:100%;padding:15px 20px;border-radius:18px;cursor:pointer;
+  background:linear-gradient(135deg,#fff 0%,#fff3f9 100%);
+  border:2px solid rgba(255,178,212,.6);
+  box-shadow:0 6px 18px rgba(232,110,150,.13),inset 0 1px 0 #fff;
+  transition:transform .22s cubic-bezier(.2,.9,.3,1.4),box-shadow .22s,border-color .22s;
+  text-align:left;position:relative;overflow:hidden;
+}
+.entry-guild-btn::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(180deg,var(--accent),var(--candy-y));opacity:.85;
 }
 .entry-guild-btn:hover{
-  transform:translateY(-2px);border-color:var(--accent);
-  box-shadow:0 10px 24px rgba(255,111,165,.26);
+  transform:translateY(-3px) scale(1.01);border-color:var(--accent);
+  box-shadow:0 13px 28px rgba(255,111,165,.3);
 }
 .entry-guild-btn:active{transform:translateY(0) scale(.99)}
-.entry-guild-btn .eg-left{display:flex;align-items:center;gap:12px}
+.entry-guild-btn .eg-left{display:flex;align-items:center;gap:13px}
 .entry-guild-btn .eg-icon{
-  width:38px;height:38px;border-radius:12px;flex:none;
-  background:linear-gradient(135deg,#ffd0e1,#ffb3d1);
+  width:44px;height:44px;border-radius:14px;flex:none;
+  background:linear-gradient(135deg,#ffd5e6,#ff9fc4);
+  box-shadow:0 3px 8px rgba(255,111,165,.24);
   display:flex;align-items:center;justify-content:center;
 }
-.entry-guild-btn .eg-icon svg{width:22px;height:22px}
-.entry-guild-btn .eg-name{font-size:17px;font-weight:800;color:var(--txt)}
-.entry-guild-btn .eg-meta{font-size:11px;color:var(--txt3);margin-top:2px}
-.entry-guild-btn .eg-arrow{font-size:18px;color:var(--accent);font-weight:800}
-.entry-foot{font-size:11px;color:var(--txt3);margin-top:22px;position:relative}
+.entry-guild-btn .eg-icon svg{width:25px;height:25px}
+.entry-guild-btn .eg-name{font-family:var(--font-cute);font-size:18px;font-weight:900;letter-spacing:1px;color:#d63879}
+.entry-guild-btn .eg-meta{font-size:11px;font-weight:600;color:var(--txt3);margin-top:3px}
+.entry-guild-btn .eg-arrow{
+  width:30px;height:30px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,#ffe0ec,#ffc4dc);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;
+  transition:transform .2s;
+}
+.entry-guild-btn:hover .eg-arrow{transform:translateX(3px)}
+.entry-foot{font-family:var(--font-cute);font-size:11px;font-weight:700;color:var(--txt3);margin-top:20px;position:relative;z-index:2}
 body.dark .entry-mask{
-  background:radial-gradient(900px 600px at 20% 10%,#4a2b42 0%,transparent 60%),
+  background:radial-gradient(900px 600px at 18% 12%,#4a2b42 0%,transparent 60%),
     linear-gradient(160deg,#2a1e2c 0%,#1c1620 100%);
 }
-body.dark .entry-card{background:linear-gradient(165deg,rgba(55,41,64,.95),rgba(43,33,48,.95))}
+body.dark .entry-card{background:linear-gradient(165deg,rgba(58,42,68,.97),rgba(43,33,48,.97));border-color:rgba(255,180,215,.25)}
+body.dark .entry-guild-btn{background:linear-gradient(135deg,rgba(70,50,80,.9),rgba(58,42,68,.9));border-color:rgba(255,140,185,.4)}
+body.dark .entry-guild-btn .eg-name{color:#ffb6d5}
+body.dark .entry-title .hl{background:linear-gradient(135deg,rgba(120,70,110,.7),rgba(90,60,120,.7))}
 body.dark .guild-nav{background:rgba(74,51,80,.45)}
 @media(max-width:600px){
+  .entry-decor{inset:-10px}
   .guild-nav{padding:8px 12px;gap:6px}
   .guild-nav .gn-btn{font-size:11px;padding:5px 11px}
-  .entry-card{padding:28px 18px 24px;border-radius:20px}
-  .entry-title{font-size:20px}
-  .entry-paw{width:78px;height:78px}
+  .entry-card{padding:26px 18px 22px;border-radius:22px}
+  .entry-title{font-size:21px}
+  .entry-sub{font-size:13px}
+  .paw-walk{height:72px}
   .entry-guild-btn{padding:13px 15px}
-  .entry-guild-btn .eg-name{font-size:15px}
+  .entry-guild-btn .eg-name{font-size:16px}
+  .entry-guild-btn .eg-icon{width:38px;height:38px}
+  .entry-decor .candy.c-hide-sm{display:none}
 }
 </style>
 </head>
 <body data-page-node-id="PenfAT7r8apCY0NkH0x4d5">
 <div class="entry-mask" id="entryMask">
+  <div class="entry-stage">
+  <div class="entry-decor" id="entryDecor" aria-hidden="true"></div>
   <div class="entry-card">
-    <svg class="entry-paw" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="猫爪">
-      <defs><linearGradient id="pawGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ff9ec1"/><stop offset="100%" stop-color="#ff6fa5"/>
-      </linearGradient></defs>
-      <g fill="url(#pawGrad)">
-        <ellipse cx="32" cy="43" rx="15" ry="11.5"/>
-        <ellipse cx="13" cy="25" rx="6.5" ry="8.5"/>
-        <ellipse cx="25" cy="17" rx="6.5" ry="8.5"/>
-        <ellipse cx="39" cy="17" rx="6.5" ry="8.5"/>
-        <ellipse cx="51" cy="25" rx="6.5" ry="8.5"/>
-      </g>
-    </svg>
+    <button type="button" class="entry-sound" id="entrySound" title="开关猫猫叫声">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.8-1-3.3-2.5-4v8c1.5-.7 2.5-2.2 2.5-4zM14 3.2v2.1c2.9.9 5 3.5 5 6.7s-2.1 5.8-5 6.7v2.1c4-1 7-4.5 7-8.8s-3-7.8-7-8.8z"/></svg>
+      <span id="entrySoundTxt">喵~ 音效开</span>
+    </button>
+    <div class="paw-walk" id="pawWalk" aria-hidden="true">
+      <svg viewBox="0 0 430 88" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path id="pawPath" class="paw-trail" d="M 24 64 C 82 12, 142 14, 204 46 S 326 78, 406 28"/>
+        <g id="pawSteps"></g>
+      </svg>
+      <div class="paw-walker" id="pawWalker">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="walkPawGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff9ec1"/><stop offset="100%" stop-color="#ff5c97"/>
+          </linearGradient></defs>
+          <g fill="url(#walkPawGrad)">
+            <ellipse cx="32" cy="43" rx="15" ry="11.5"/>
+            <ellipse cx="13" cy="25" rx="6.5" ry="8.5"/>
+            <ellipse cx="25" cy="17" rx="6.5" ry="8.5"/>
+            <ellipse cx="39" cy="17" rx="6.5" ry="8.5"/>
+            <ellipse cx="51" cy="25" rx="6.5" ry="8.5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
     <div class="entry-title">欢迎来到<span class="hl">【甜字联盟】</span></div>
     <div class="entry-sub" id="entrySub">请选择要进入的公会</div>
     <div class="entry-btns" id="entryBtns"></div>
-    <div class="entry-foot">甜字联盟 · 出勤先行，撸猫优先</div>
+    <div class="entry-foot">甜字联盟 · 出勤先行，撸猫优先 · 喵~</div>
+  </div>
   </div>
 </div>
 <header data-page-node-id="oAlHV9gfRUMrxrvRdvNorJ">
@@ -1293,15 +1364,117 @@ function renderGuildNav(){
     '<button type="button" class="gn-btn'+(name===curGuild?' active':'')+'" onclick="enterGuild(\''+name+'\')">'
     +'<span class="gn-paw">'+PAW_SVG+'</span>'+name+'</button>').join('');
 }
+/* ===== 糖果 SVG 图库（入场装饰 + 按钮图标） ===== */
+const CANDY_SVGS = [
+  '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="22.5" y="26" width="3" height="20" rx="1.5" fill="#fff"/><circle cx="24" cy="19" r="13" fill="#ff7fb0"/><path d="M24 8a11 11 0 0 1 11 11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".92"/><path d="M24 30a11 11 0 0 1-11-11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".92"/><circle cx="24" cy="19" r="4" fill="#fff" opacity=".5"/></svg>',
+  '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M14 24 4 15v18l10-9zM34 24l10-9v18l-10-9z" fill="#ffc94d"/><rect x="13" y="15" width="22" height="18" rx="9" fill="#ff9ec1"/><path d="M19 19v10M24 18v12M29 19v10" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/></svg>',
+  '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="11" width="34" height="12" rx="6" fill="#a9e6d8"/><rect x="7" y="22" width="34" height="5" rx="2.5" fill="#fff3c4"/><rect x="7" y="26" width="34" height="11" rx="5.5" fill="#7fd8c8"/><path d="M12 15h24" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>',
+  '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 5l5.5 11.5L42 18l-9 9 2.2 12.8L24 34.5 12.8 39.8 15 27l-9-9 12.5-1.5z" fill="#ffd45e"/><path d="M24 5l5.5 11.5L42 18l-9 9 2.2 12.8L24 34.5 12.8 39.8 15 27l-9-9 12.5-1.5z" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/></svg>',
+  '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 41S6 30 6 18a9.5 9.5 0 0 1 18-4 9.5 9.5 0 0 1 18 4c0 12-18 23-18 23z" fill="#ff85b3"/><path d="M12 17a5 5 0 0 1 5-5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/></svg>'
+];
+const DECOR_CONF = [
+  {t:-3,l:-2,s:50,i:0,rot:-12,dur:6.2,d:0},{t:-4,r:-1,s:42,i:3,rot:18,dur:5.4,d:.6},
+  {t:18,l:-5,s:36,i:2,rot:-20,dur:7.1,d:1.1},{t:22,r:-5,s:44,i:1,rot:14,dur:6.6,d:.3},
+  {t:46,l:-5,s:40,i:4,rot:10,dur:5.8,d:1.4},{t:50,r:-5,s:38,i:0,rot:-16,dur:6.9,d:.9},
+  {b:-3,l:-1,s:46,i:1,rot:22,dur:6.1,d:.2},{b:-4,r:-2,s:50,i:2,rot:-10,dur:5.6,d:1.2},
+  {b:20,l:-5,s:30,i:3,rot:26,dur:7.4,d:.7,sm:1},{b:24,r:-5,s:34,i:4,rot:-24,dur:6.4,d:1.6},
+  {t:6,l:11,s:24,i:3,rot:8,dur:5.2,d:1.8,sm:1},{b:8,r:10,s:26,i:0,rot:-14,dur:6.8,d:.5,sm:1}
+];
+function renderDecor(){
+  const box=document.getElementById('entryDecor');
+  if(!box) return;
+  box.innerHTML=DECOR_CONF.map(c=>{
+    const pos=(c.t!==undefined?'top:'+c.t+'%;':(c.b!==undefined?'bottom:'+c.b+'%;':''))
+      +(c.l!==undefined?'left:'+c.l+'%;':'')+(c.r!==undefined?'right:'+c.r+'%;':'');
+    return '<div class="candy'+(c.sm?' c-hide-sm':'')+'" style="'+pos+'width:'+c.s+'px;height:'+c.s+'px;--dur:'+c.dur+'s;--delay:'+c.d+'s;--rot:'+c.rot+'deg">'+CANDY_SVGS[c.i]+'</div>';
+  }).join('');
+}
+/* ===== 猫猫叫声（Web Audio 合成，无需外部音频文件） ===== */
+let audioCtx=null, soundOn=true;
+function unlockAudio(){
+  if(!audioCtx){
+    try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
+  }
+  if(audioCtx.state==='suspended') audioCtx.resume();
+}
+function playMeow(){
+  if(!soundOn || !audioCtx || audioCtx.state!=='running') return;
+  const t=audioCtx.currentTime, dur=.3;
+  const base=520+Math.random()*110;
+  const osc=audioCtx.createOscillator(); osc.type='sawtooth';
+  osc.frequency.setValueAtTime(base,t);
+  osc.frequency.exponentialRampToValueAtTime(base*1.45,t+.085);
+  osc.frequency.exponentialRampToValueAtTime(base*.74,t+dur);
+  const lfo=audioCtx.createOscillator(), lfoG=audioCtx.createGain();
+  lfo.frequency.value=17; lfoG.gain.value=16; lfo.connect(lfoG); lfoG.connect(osc.frequency);
+  const bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1150; bp.Q.value=1.9;
+  const fm=audioCtx.createBiquadFilter(); fm.type='peaking'; fm.frequency.value=1900; fm.gain.value=9; fm.Q.value=3;
+  const g=audioCtx.createGain();
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(.10,t+.045);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  osc.connect(bp); bp.connect(fm); fm.connect(g); g.connect(audioCtx.destination);
+  osc.start(t); lfo.start(t); osc.stop(t+dur+.02); lfo.stop(t+dur+.02);
+}
+// 首次交互解锁音频（浏览器自动播放策略）
+document.addEventListener('pointerdown',function once(){ unlockAudio(); document.removeEventListener('pointerdown',once); },{once:true});
+$('#entrySound').addEventListener('click',function(e){
+  e.stopPropagation(); unlockAudio(); soundOn=!soundOn;
+  this.classList.toggle('off',!soundOn);
+  $('#entrySoundTxt').textContent=soundOn?'喵~ 音效开':'音效已关';
+  if(soundOn) playMeow();
+});
+/* ===== 猫爪沿路走动画 ===== */
+function initPawWalk(){
+  const svg=document.getElementById('pawPath')?.ownerSVGElement;
+  const path=document.getElementById('pawPath');
+  const stepsG=document.getElementById('pawSteps');
+  const walker=document.getElementById('pawWalker');
+  if(!svg||!path||!stepsG||!walker) return;
+  const total=path.getTotalLength();
+  const STEP_COUNT=11, steps=[];
+  for(let i=0;i<STEP_COUNT;i++){
+    const at=(i+.6)/(STEP_COUNT+.5), p=path.getPointAtLength(total*at);
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+') scale(.42) rotate(-18)');
+    g.setAttribute('class','paw-step');
+    g.innerHTML='<ellipse cx="32" cy="43" rx="15" ry="11.5"/><ellipse cx="13" cy="25" rx="6.5" ry="8.5"/><ellipse cx="25" cy="17" rx="6.5" ry="8.5"/><ellipse cx="39" cy="17" rx="6.5" ry="8.5"/><ellipse cx="51" cy="25" rx="6.5" ry="8.5"/>';
+    stepsG.appendChild(g);
+    steps.push({el:g,at:at,meowed:false});
+  }
+  let start=null, lastProg=0, cycle=5200;
+  function frame(ts){
+    if(start===null) start=ts;
+    const prog=((ts-start)%cycle)/cycle;
+    if(prog<lastProg) steps.forEach(s=>{s.meowed=false;s.el.classList.remove('lit');});
+    const box=svg.getBoundingClientRect();
+    const sx=box.width/430, sy=box.height/88;
+    const p=path.getPointAtLength(total*prog);
+    const p2=path.getPointAtLength(Math.min(total,total*prog+2));
+    const ang=Math.atan2((p2.y-p.y)*sy,(p2.x-p.x)*sx)*180/Math.PI;
+    const hop=Math.abs(Math.sin(prog*Math.PI*STEP_COUNT))*5;
+    walker.style.transform='translate('+(p.x*sx-16).toFixed(1)+'px,'+(p.y*sy-16-hop).toFixed(1)+'px) rotate('+(ang*.22).toFixed(1)+'deg)';
+    const visible=!document.getElementById('entryMask').classList.contains('hide');
+    steps.forEach(s=>{
+      if(prog>=s.at){
+        if(!s.el.classList.contains('lit')) s.el.classList.add('lit');
+        if(visible && !s.meowed && prog-lastProg<.3){ s.meowed=true; playMeow(); }
+      }
+    });
+    lastProg=prog;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
 // 入场页按钮（按工作表生成）
 function renderEntry(){
-  $('#entryBtns').innerHTML = GUILD_NAMES.map(name=>{
+  $('#entryBtns').innerHTML = GUILD_NAMES.map((name,idx)=>{
     const g = GUILDS[name];
     const n = (g && g.members) ? g.members.length : 0;
     const s = (g && g.slots) ? g.slots.length : 0;
     const meta = n ? (n+' 位成员 · '+s+' 场记录') : '暂无数据 · 待录入';
     return '<button type="button" class="entry-guild-btn" onclick="enterGuild(\''+name+'\')">'
-      +'<span class="eg-left"><span class="eg-icon">'+PAW_SVG+'</span>'
+      +'<span class="eg-left"><span class="eg-icon">'+CANDY_SVGS[idx%CANDY_SVGS.length]+'</span>'
       +'<span><span class="eg-name">'+name+'</span><div class="eg-meta">'+meta+'</div></span></span>'
       +'<span class="eg-arrow">›</span></button>';
   }).join('');
@@ -1309,6 +1482,7 @@ function renderEntry(){
 // 进入指定工会
 function enterGuild(name){
   if(!GUILDS[name]) return;
+  unlockAudio(); playMeow();
   curGuild = name;
   DATA = GUILDS[name];
   recalcCls();
@@ -1327,8 +1501,10 @@ function enterGuild(name){
   $('#entryMask').classList.add('hide');
   window.scrollTo({top:0});
 }
+renderDecor();
 renderEntry();
 renderGuildNav();
+initPawWalk();
 // 首次联动渲染
 renderAll();
 </script>
