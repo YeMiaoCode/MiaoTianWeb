@@ -388,10 +388,29 @@ footer a:hover{text-decoration:underline}
 .img-stage img{max-width:100%;max-height:58vh;border-radius:8px;cursor:zoom-in;display:block;margin:0 auto}
 .img-empty{color:var(--txt3);font-size:13px;line-height:1.9;padding:24px 10px}
 .img-empty .ic{font-size:32px;display:block;margin-bottom:6px}
-.img-meta{font-size:12px;color:var(--txt2);line-height:1.8;margin-top:10px}
-.img-roster{margin-top:10px}
-.img-roster summary{cursor:pointer;font-size:12px;color:var(--accent);font-weight:700;padding:6px 0}
-.img-roster .roster-list{font-size:12px;color:var(--txt2);line-height:2;max-height:220px;overflow-y:auto;padding:6px 0}
+.img-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.img-meta .meta-pill{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:11px;color:var(--txt2);font-weight:600}
+.img-meta .meta-pill b{color:var(--txt);font-size:13px;margin-left:3px}
+.img-meta .meta-note{flex-basis:100%;font-size:11px;color:var(--txt3);margin-top:2px}
+.img-roster{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.img-roster summary{cursor:pointer;font-size:12px;color:var(--accent);font-weight:700;padding:6px 0;list-style:none;display:flex;align-items:center;gap:7px;user-select:none}
+.img-roster summary::-webkit-details-marker{display:none}
+.img-roster summary::before{content:'▸';display:inline-block;font-size:13px;transition:transform .18s}
+.img-roster[open] summary::before{transform:rotate(90deg)}
+.img-roster .roster-list{max-height:320px;overflow-y:auto;padding:6px 2px 4px}
+.roster-grp{margin-bottom:14px}
+.roster-grp:last-child{margin-bottom:4px}
+.roster-grp-hd{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--txt2);margin-bottom:7px}
+.roster-grp-hd .dot{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.12)}
+.roster-grp-hd b{color:var(--txt);font-weight:700}
+.roster-grp-cnt{margin-left:auto;font-size:11px;color:var(--txt3);background:var(--panel2);padding:1px 7px;border-radius:8px}
+.roster-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.rc{display:flex;align-items:center;justify-content:space-between;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12px;min-width:0}
+.rc-name{color:var(--txt);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+.rc-warn{background:rgba(232,84,106,.09);border-color:rgba(232,84,106,.38)}
+.rc-warn .rc-name{color:#d13d59}
+body.dark .rc-warn .rc-name{color:var(--red)}
 .lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
 .lightbox.show{display:flex}
 .lightbox img{max-width:100%;max-height:96vh;object-fit:contain}
@@ -819,11 +838,26 @@ function showSlot(i){
   const stage = (curImgTab && cfg[curImgTab])
     ? '<div class="img-stage"><img src="'+cfg[curImgTab]+'" alt="'+s.date+' '+s.act+'" onclick="openLightbox(this.src)"></div>'
     : '<div class="img-stage"><div class="img-empty"><span class="ic">📷</span>本场暂无截图<br>可将团员截图 / 数据异常截图 / 数据第一截图发给管理，按场次补充展示</div></div>';
-  const meta = '出勤 '+st['出勤']+' · 缺勤 '+st['缺勤']+' · 请假 '+st['请假']+' · 数据异常 '+st['数据异常']+' · 候补 '+st['候补']
-    + (cfg.note ? '<br>📝 '+cfg.note : '');
-  const roster = ms.filter(m=>m.att[i] && m.att[i]!=='候补')
-    .map(m=>'<span class="cls '+m.cls+'">'+m.cls+'</span> '+m.name+' <span class="badge '+STATUS_CLS[m.att[i]]+'">'+m.att[i]+'</span>').join('、');
-  const rosterCnt = ms.filter(m=>m.att[i] && m.att[i]!=='候补').length;
+  const meta = [['出勤',st['出勤']],['缺勤',st['缺勤']],['请假',st['请假']],['数据异常',st['数据异常']],['候补',st['候补']]]
+    .map(([k,v])=>'<span class="meta-pill">'+k+'<b>'+v+'</b></span>').join('')
+    + (cfg.note ? '<div class="meta-note">📝 '+cfg.note+'</div>' : '');
+  // 按职业分组的成员卡片：出勤用绿点弱化，非出勤用醒目标签突出
+  const rosterMembers = ms.filter(m=>m.att[i] && m.att[i]!=='候补');
+  const rosterCnt = rosterMembers.length;
+  const byCls = {};
+  rosterMembers.forEach(m=>{ (byCls[m.cls] = byCls[m.cls]||[]).push(m); });
+  const roster = CLS_LIST.filter(c=>byCls[c]).map(c=>{
+    const arr = byCls[c], col = clsColor(c);
+    const cards = arr.map(m=>{
+      const v = m.att[i], normal = (v==='出勤');
+      return '<div class="rc'+(normal?'':' rc-warn')+'"><span class="rc-name">'+m.name+'</span>'
+        +(normal?'<span class="rc-dot" title="出勤"></span>':'<span class="badge '+STATUS_CLS[v]+'">'+v+'</span>')+'</div>';
+    }).join('');
+    return '<div class="roster-grp">'
+      +'<div class="roster-grp-hd"><span class="dot" style="background:'+col+'"></span><b>'+c+'</b>'
+      +'<span class="roster-grp-cnt">'+arr.length+' 人</span></div>'
+      +'<div class="roster-cards">'+cards+'</div></div>';
+  }).join('');
   $('#modalBody').innerHTML =
     '<h3>📅 '+s.date+' · '+s.act+'</h3>'
     +'<div class="m-sub">场次出勤统计 · '+scopeLabel()+'</div>'
