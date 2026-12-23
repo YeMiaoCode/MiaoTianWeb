@@ -342,6 +342,49 @@ footer a:hover{text-decoration:underline}
 .back-top.show{display:flex}
 .pie-svg text.ctr-num{fill:#5c3648}
 .pie-svg text.ctr-lab{fill:#c49aae}
+/* ===== 综合看板联动：筛选栏 + 圆圈(左) / 柱子(右) 可滑动 ===== */
+.link-filters{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(135deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px;
+}
+.link-filters .lf-t{font-size:12px;font-weight:800;color:var(--accent);display:inline-flex;align-items:center;gap:5px;margin-right:2px}
+.link-filters label{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--txt2);font-weight:600}
+.link-filters select{
+  background:var(--panel);border:1px solid var(--line2);color:var(--txt);
+  font-size:12px;font-weight:600;padding:6px 10px;border-radius:9px;cursor:pointer;outline:none;max-width:200px;
+}
+.link-filters select:focus{border-color:var(--accent)}
+.link-filters .lf-reset{margin-left:auto}
+.viz-link{display:grid;grid-template-columns:300px 1fr;gap:14px;margin-bottom:14px;align-items:stretch}
+.viz-pie,.viz-bars{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.viz-pie .bx-hd,.viz-bars .bx-hd{font-weight:800;font-size:13px;color:var(--txt2);margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.viz-pie .bx-hd .hint,.viz-bars .bx-hd .hint{font-weight:400;font-size:11px;color:var(--txt3)}
+.viz-pie .pie-wrap{margin:0;gap:12px;flex-direction:column;align-items:center}
+.viz-pie .pie-svg{width:150px;height:150px}
+.viz-pie .pie-legend{width:100%;gap:5px;font-size:12px}
+.viz-pie .pie-legend .li{width:100%}
+.viz-pie .pie-legend .lb{width:52px}
+.viz-pie .pie-legend .pv{margin-left:auto}
+.viz-bars .slotchart{padding:4px 0}
+.viz-bars .slotchart svg{width:100%;min-width:560px}
+.viz-bars .slot-legend{margin-top:8px}
+.slot-pill{display:inline-block;font-size:11px;color:var(--txt3);background:rgba(255,111,165,.10);padding:2px 8px;border-radius:10px}
+/* 场次图片详情弹窗 */
+.img-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.img-tab{background:var(--panel2);border:1px solid var(--line2);color:var(--txt2);font-size:12px;font-weight:700;padding:6px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.img-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.img-stage{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;min-height:160px;display:flex;align-items:center;justify-content:center}
+.img-stage img{max-width:100%;max-height:58vh;border-radius:8px;cursor:zoom-in;display:block;margin:0 auto}
+.img-empty{color:var(--txt3);font-size:13px;line-height:1.9;padding:24px 10px}
+.img-empty .ic{font-size:32px;display:block;margin-bottom:6px}
+.img-meta{font-size:12px;color:var(--txt2);line-height:1.8;margin-top:10px}
+.img-roster{margin-top:10px}
+.img-roster summary{cursor:pointer;font-size:12px;color:var(--accent);font-weight:700;padding:6px 0}
+.img-roster .roster-list{font-size:12px;color:var(--txt2);line-height:2;max-height:220px;overflow-y:auto;padding:6px 0}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lightbox.show{display:flex}
+.lightbox img{max-width:100%;max-height:96vh;object-fit:contain}
 /* 紧凑密度 */
 body.compact .grid-table td{padding:3px 5px;font-size:12px}
 body.compact .grid-table th{padding:5px 5px}
@@ -384,6 +427,13 @@ body.dark .search-box .clear-btn{color:#2b2130}
   .dist-wrap{gap:20px}
   .dist-wrap .pie-svg{width:170px;height:170px}
   .member-nav{width:100%;margin-left:0;justify-content:center}
+  .viz-link{grid-template-columns:1fr;gap:12px}
+  .viz-pie .pie-wrap{flex-direction:row;align-items:center;gap:16px}
+  .viz-pie .pie-legend{width:auto}
+  .link-filters{gap:8px;padding:10px 12px}
+  .link-filters label{font-size:11px}
+  .link-filters select{font-size:11px;padding:5px 8px;max-width:150px}
+  .link-filters .lf-reset{margin-left:0}
 }
 </style>
 </head>
@@ -420,19 +470,20 @@ body.dark .search-box .clear-btn{color:#2b2130}
         <h3><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6fa5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3Cpath d='M9 12h6M9 16h6'/%3E%3C/svg%3E" style="width:17px;height:17px;flex:none" alt=""> 出勤规则</h3>
         <ol>
           <li>每次活动开始前 30 分钟开团，所有人上号进团集合，每次活动开始前 5 分钟管理截图记录，截止出勤名单。</li>
+          <li>活动开始前 5 分钟，若 60 人团未满，所有不在团里的正式成员和候补成员均记为缺勤；若 60 人团已满，后续到场人员记为出勤，直接等活动结束吃分红即可。</li>
           <li>重大事件或紧急情况，可提前私信会长说明原因请假，每周有一次请假次数。</li>
-          <li>活动开始前 5 分钟，若 60 人团未满，所有不在团里的正式成员和候补成员均记为缺勤，若 60 人团已满，后续到场人员记为出勤，直接等活动结束吃分红即可。</li>
-          <li>候补/缺勤/请假/数据异常，会记录为未出勤，出勤率在 90% 以下，根据实际情况进行成员优化。</li>
+          <li><b>数据异常检查标准</b><div class="r-desc">数据脱离本职业整体范围，例如：本职业其余成员输出/承伤/治疗为 500w 以上，出现 400w 以下的成员记录为数据异常，但会根据对局情况调整判定范围。</div></li>
+          <li>候补 / 缺勤 / 请假 / 数据异常，均记录为未出勤；出勤率在 90% 以下，根据实际情况进行成员优化。</li>
         </ol>
       </div>
       <div class="panel rule-panel">
         <h3><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6fa5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E" style="width:17px;height:17px;flex:none" alt=""> 奖励规则</h3>
         <ol>
-          <li><b>月卡奖励</b><div class="r-desc">具体内容待扩充</div></li>
-          <li><b>征服之证（每周发放）</b><div class="r-desc">具体内容待扩充</div></li>
-          <li><b>神选席位（战略服结束发放）</b><div class="r-desc">具体内容待扩充</div></li>
-          <li><b>神降衣服（如果有的话）</b><div class="r-desc">具体内容待扩充</div></li>
-          <li><b>其他福利</b><div class="r-desc">具体内容待扩充</div></li>
+          <li><b>月卡奖励</b><div class="r-desc">本阶段奖励为：战略服前全勤成员，每人一张月卡。</div></li>
+          <li><b>征服之证（每周发放）</b><div class="r-desc">每周各职业数据第一获得分配名额，分配顺序：战士 → 观众 → 歌颂 → 学徒 → 窥秘 → 占卜 → 刺客。根据团战数据评估，各职业按以上顺序分配，征服之证的百分比加成可让团战效益最大化，一人可获得多次分配名额。每周最后一个名额留给杰出贡献成员，例如：会长 / 指挥 / 统战 / 外交 / 招募众多活跃玩家加入公会。</div></li>
+          <li><b>神选席位（战略服结束发放）</b><div class="r-desc">数量足够的情况下一人一份；数量不足时，神选席位平均分为 5 份，若有余出则分配到公会成员抽奖名额。免费名额 2 份：管理一份抽奖分配、公会成员一份抽奖分配。拍卖名额 3 份：每个席位 0 元起拍，所有拍卖资金发红包公会全员平分，如有流拍继续抽奖分配。拍卖资格：优先战略服全勤成员，每人限拍 1 次，拍卖资格可转让给未全勤成员。</div></li>
+          <li><b>神降红装</b><div class="r-desc">如果能拿到的话，每件衣服 0 元起拍、1000 元封顶，后续规则待补充。</div></li>
+          <li><b>其他福利活动</b><div class="r-desc">甜字联盟不定期举办各种活动比赛，参与活动可获得众多福利，例如：现金、月卡、战令、服装、神眷牌、金钞等，具体活动内容留意群公告，欢迎各位积极参与活动。战力达标或数据优秀，可晋升联盟头部公会：爆甜 / 好甜 / 真甜，更加激情的战斗爽。</div></li>
         </ol>
       </div>
     </div>
@@ -440,34 +491,43 @@ body.dark .search-box .clear-btn{color:#2b2130}
 
   <div data-page-node-id="esUjKwe9uJKuCo0zN0f6hV" class="cards" id="overviewCards"></div>
 
-  <section data-page-node-id="OoUpcSfL8WY3iKb5RQ74Dn">
-    <h2 data-page-node-id="hELUAyydM5XivpXUMF5N1u">每周出勤总览</h2>
-    <div data-page-node-id="NcbZv1pxbRQaSiDErcJhR4" class="panel">
-      <div class="week-nav">
-        <button type="button" id="weekPrev">‹ 上一周</button>
-        <div class="wk-label" id="weekLabel"></div>
-        <button type="button" id="weekNext">下一周 ›</button>
-      </div>
-      <div data-page-node-id="2FhCIevFvNc2Fdjoz9d0XI" class="slotchart" id="slotBar"></div>
-      <div data-page-node-id="6GGWANUSwA06bAkxOWWU6g" class="slot-legend">
-        <span><i style="background:linear-gradient(180deg,#63cf92,#3aa76b)"></i>出勤</span>
-        <span><i style="background:linear-gradient(180deg,#8a7fd6,#6f61c0)"></i>请假</span>
-        <span><i style="background:linear-gradient(180deg,#ffc46b,#e2a23f)"></i>候补</span>
-        <span><i style="background:linear-gradient(180deg,#d98fd8,#c76bd4)"></i>数据异常</span>
-        <span><i style="background:linear-gradient(180deg,#f2607d,#cf4a65)"></i>缺勤</span>
-        <span style="color:var(--txt3)">（点击柱子可查看该场次详情）</span>
-      </div>
-      <div data-page-node-id="lhuGmdCzvFUHdYbld7QIed" id="slotDetail" style="margin-top:14px;display:none"></div>
-    </div>
-  </section>
-
   <section data-page-node-id="Ia56V5XOitzvYyzlAE9Dqj">
-    <h2 data-page-node-id="h83FDeCPA1CeGDHZOP12J3">综合信息看板 · 按职业查看考勤与积分</h2>
+    <h2 data-page-node-id="h83FDeCPA1CeGDHZOP12J3">综合信息看板 · 出勤率联动</h2>
     <div class="board-tabs" id="boardTabs"></div>
+
+    <!-- 联动筛选：周 / 场次 / 职业 -->
+    <div class="link-filters" id="linkFilters">
+      <span class="lf-t">🔎 筛选</span>
+      <label>周 <select id="fWeek"></select></label>
+      <label>场次 <select id="fSlot"></select></label>
+      <label>职业 <select id="fCls"></select></label>
+      <button type="button" class="tool-btn lf-reset" id="fReset">重置筛选</button>
+    </div>
+
+    <!-- 联动可视化：左圆圈(状态分布) / 右柱子(各场次)，均可滑动 -->
+    <div class="viz-link">
+      <div class="viz-pie">
+        <div class="bx-hd">📊 出勤状态分布 <span class="hint" id="pieScope"></span></div>
+        <div id="linkPie"></div>
+      </div>
+      <div class="viz-bars">
+        <div class="bx-hd">📈 场次出勤总览 <span class="hint" id="barScope"></span></div>
+        <div data-page-node-id="2FhCIevFvNc2Fdjoz9d0XI" class="slotchart" id="slotBar"></div>
+        <div data-page-node-id="6GGWANUSwA06bAkxOWWU6g" class="slot-legend">
+          <span><i style="background:#3fb27a"></i>出勤</span>
+          <span><i style="background:#8a7fd6"></i>请假</span>
+          <span><i style="background:#e2a23f"></i>候补</span>
+          <span><i style="background:#c76bd4"></i>数据异常</span>
+          <span><i style="background:#e8546a"></i>缺勤</span>
+          <span style="color:var(--txt3)">（点击柱子看团员截图 / 数据截图）</span>
+        </div>
+      </div>
+    </div>
+
     <div id="boardContent"></div>
     <div class="grid-tools" style="margin-top:14px">
       <button type="button" class="tool-btn" id="exportBtn" title="导出CSV">⬇ 导出 CSV</button>
-      <span style="font-size:12px;color:var(--txt3)">点击列头可排序 · 点击姓名查看详情 · 顶部搜索框可按姓名/职业筛选</span>
+      <span style="font-size:12px;color:var(--txt3)">点击列头可排序 · 点击姓名查看详情 · 筛选后圆圈 / 柱子 / 表格同步联动</span>
       <span id="filterChip"></span>
     </div>
     <div class="swipe-tip">← 左右滑动表格可查看更多场次 →</div>
@@ -484,13 +544,13 @@ body.dark .search-box .clear-btn{color:#2b2130}
     <div data-page-node-id="1p4WaGnMCRoWdgYpiX0uBU" id="modalBody"></div>
   </div>
 </div>
+<div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="截图大图"></div>
 
 <footer data-page-node-id="5jrjwobvHTAw4npe4fCAeB">
   数据来源：<a data-page-node-id="9AdWoGJO8f4sjOYLyJU4Yq" href="https://www.kdocs.cn/l/crb8I2uWaewJ" target="_blank">金山文档《公会出勤记录表》</a>（只读快照，随文档人员增减自动同步）·
-  统计范围：新赛季各周场次（按周分页查看，默认展示当周/最新周）·
-  页面为静态生成，数据内嵌，每 30 分钟自动刷新。<br data-page-node-id="wSme0mEARaTbaitzAyJ5UP">
+  统计范围：新赛季各周场次 · 页面为静态生成，数据内嵌，每 30 分钟自动刷新。<br data-page-node-id="wSme0mEARaTbaitzAyJ5UP">
   出勤率 = 出勤次数 ÷ 场次数（候补不计入分母）·
-  综合看板支持按职业切换查看该职业全员考勤矩阵与积分排行；积分规则：出勤 +1、请假 0、候补 0、数据异常 -1、缺勤 -1。
+  按「周 / 场次 / 职业」筛选，状态分布圆圈、场次柱子与下方考勤表同步联动；点击柱子可查看该场团员截图与该场数据截图。
 </footer>
 
 <button type="button" class="back-top" id="backTop" title="回到顶部">↑</button>
@@ -514,7 +574,6 @@ const $ = s => document.querySelector(s);
 
 /* ===== 交互增强：全局状态与工具 ===== */
 let gridFilter = '';          // 搜索过滤词
-let gridCls = '';             // 职业筛选（点击饼图/图例）
 let sortKey = null, sortDir = 1;  // 表格排序
 let sugHits = [], sugSel = -1;    // 搜索建议
 let curMemberIdx = -1;            // 当前弹窗成员
@@ -559,22 +618,41 @@ function hl(text, q){
     '<div class="card '+c.c+'"><div class="num">'+c.n+'</div><div class="lab">'+c.l+'</div></div>').join('');
 })();
 
-/* ===== 每周出勤总览（SVG 堆叠柱状图 + 按周翻页） ===== */
-let curSlot = -1;
-// 将 "12.23 周三" 解析成所属周的周一 Date（以周一为一周起点）
+/* ===== 场次图片配置（自动同步不会覆盖；按 "日期|活动名" 关联场次） =====
+   图片放入 GitHub 仓库 img/ 目录或填可访问 URL，即可在点击柱子时展示：
+     group  团员集合截图（开团前 5 分钟管理截图）
+     yc     数据异常成员数据截图
+     top    数据第一成员数据截图
+     note   本场备注
+   示例：
+   "12.23 周三|高原竞逐": {
+     group:"img/1223-gaoyuan-group.jpg",
+     yc:"img/1223-gaoyuan-yc.jpg",
+     top:"img/1223-gaoyuan-top.jpg",
+     note:"60 人团满员，全员出勤"
+   }
+*/
+const SLOT_IMGS = {};
+const slotKey = s => (s.date + '|' + s.act);
+
+/* ===== 联动筛选状态 ===== */
+let filterState = { week:'all', slot:'all', cls:'' };
+const STATUS_ORDER = ['出勤','请假','候补','数据异常','缺勤'];
+const STATUS_COLOR = {'出勤':'#3fb27a','请假':'#8a7fd6','候补':'#e2a23f','数据异常':'#c76bd4','缺勤':'#e8546a'};
+
+// 将 "12.23 周三" 解析成所属周的周一 Date（周一为一周起点）
 function weekMondayOf(dateStr){
   const m = /^(\d{1,2})\.(\d{1,2})\s*周([一二三四五六日])/.exec(dateStr||'');
   if(!m) return null;
   const wdMap = {'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'日':7};
   const mo = +m[1]-1, da = +m[2], wd = wdMap[m[3]]||1;
-  // 用数据里出现的年份基准：优先取当前年，若推算出的周一晚于今天太多则回退一年
   const now = new Date();
   const d = new Date(now.getFullYear(), mo, da);
   d.setDate(d.getDate() - (wd-1));
   return d;
 }
 function fmtMD(d){ return (d.getMonth()+1)+'.'+String(d.getDate()).padStart(2,'0'); }
-// 按周分组 slots -> [{key,label,monday,indices:[slot下标]}]
+// 按周分组 slots -> [{key,label,monday,sunday,indices}]
 const WEEKS = (function(){
   const map = new Map();
   DATA.slots.forEach((s,i)=>{
@@ -589,7 +667,6 @@ const WEEKS = (function(){
   });
   return [...map.values()].sort((a,b)=>a.monday-b.monday);
 })();
-// 定位当前应显示的周：优先"当下时点所在周"，若无数据则用最新一周
 function locateCurrentWeek(){
   if(!WEEKS.length) return -1;
   const today = new Date();
@@ -599,30 +676,83 @@ function locateCurrentWeek(){
   const idx = WEEKS.findIndex(w=>w.key===key);
   return idx>=0 ? idx : WEEKS.length-1;
 }
-let curWeek = locateCurrentWeek();
 
-function renderWeek(){
+// 当前筛选出的场次下标 / 成员
+function activeSlotIndices(){
+  let idxs = filterState.week==='all'
+    ? DATA.slots.map((_,i)=>i)
+    : (WEEKS[+filterState.week] ? [...WEEKS[+filterState.week].indices] : DATA.slots.map((_,i)=>i));
+  if(filterState.slot!=='all'){
+    const s = +filterState.slot;
+    idxs = idxs.includes(s) ? [s] : [];
+  }
+  return idxs;
+}
+function activeMembers(){ return filterState.cls ? DATA.members.filter(m=>m.cls===filterState.cls) : DATA.members; }
+// 成员在指定场次范围内的统计（出勤率 = 出勤 ÷ (场次 - 候补)）
+function memberStatsIn(m, idxs){
+  const st = {'出勤':0,'请假':0,'候补':0,'数据异常':0,'缺勤':0};
+  idxs.forEach(i=>{ const v=m.att[i]; if(v in st) st[v]++; });
+  const denom = idxs.length - st['候补'];
+  st.rate = denom>0 ? st['出勤']/denom : 0;
+  return st;
+}
+function scopeLabel(){
+  const parts = [
+    filterState.week==='all' ? '全部周' : '第 '+(+filterState.week+1)+' 周',
+    filterState.slot==='all' ? '全部活动' : DATA.slots[+filterState.slot].act,
+    filterState.cls || '全部职业'
+  ];
+  return parts.join(' · ');
+}
+
+/* ===== 筛选栏下拉 ===== */
+function renderFilterOptions(){
+  $('#fWeek').innerHTML = '<option value="all">全部周（'+WEEKS.length+' 周）</option>'
+    + WEEKS.map((w,i)=>'<option value="'+i+'">第 '+(i+1)+' 周 · '+w.label+'</option>').join('');
+  $('#fWeek').value = filterState.week;
+  const pool = filterState.week==='all'
+    ? DATA.slots.map((s,i)=>({s,i}))
+    : (WEEKS[+filterState.week] ? WEEKS[+filterState.week].indices.map(i=>({s:DATA.slots[i],i})) : []);
+  $('#fSlot').innerHTML = '<option value="all">全部活动（'+pool.length+' 场）</option>'
+    + pool.map(({s,i})=>'<option value="'+i+'">'+s.date.split(' ')[0]+' '+s.act+'</option>').join('');
+  $('#fSlot').value = filterState.slot;
+  $('#fCls').innerHTML = '<option value="">全部职业</option>'
+    + CLS_LIST.map(c=>'<option value="'+c+'">'+c+'（'+CLS_COUNT[c]+'）</option>').join('');
+  $('#fCls').value = filterState.cls;
+}
+$('#fWeek').addEventListener('change', e=>{ filterState.week = e.target.value; filterState.slot = 'all'; renderAll(); });
+$('#fSlot').addEventListener('change', e=>{ filterState.slot = e.target.value; renderAll(); });
+$('#fCls').addEventListener('change', e=>{ filterState.cls = e.target.value; renderAll(); });
+$('#fReset').addEventListener('click', ()=>{ filterState = {week:'all',slot:'all',cls:''}; renderAll(); });
+
+/* ===== 联动圆圈：出勤状态分布 ===== */
+function renderLinkPie(idxs, ms){
+  const st = {'出勤':0,'请假':0,'候补':0,'数据异常':0,'缺勤':0};
+  ms.forEach(m=>idxs.forEach(i=>{ const v=m.att[i]; if(v in st) st[v]++; }));
+  const parts = STATUS_ORDER.map(k=>({label:k,value:st[k],color:STATUS_COLOR[k]})).filter(p=>p.value>0);
+  const total = parts.reduce((a,p)=>a+p.value,0);
+  const legend = parts.map(p=>'<div class="li"><span class="dot" style="background:'+p.color+'"></span><span class="lb">'+p.label+'</span><span class="pv">'+p.value+' 人次 · '+(p.value/(total||1)*100).toFixed(0)+'%</span></div>').join('');
+  $('#linkPie').innerHTML = '<div class="pie-wrap">'+pieSVG(parts,'总人次')
+    +'<div class="pie-legend-box"><div class="pie-legend">'+(legend||'<span class="empty-tip">无记录</span>')+'</div></div></div>';
+  $('#pieScope').textContent = scopeLabel();
+}
+
+/* ===== 联动柱子：各场次出勤总览（可滑动，点击看截图） ===== */
+function renderLinkBars(idxs, ms){
   const wrap = $('#slotBar');
-  const label = $('#weekLabel'), prev = $('#weekPrev'), next = $('#weekNext');
-  if(curWeek<0 || !WEEKS[curWeek]){ wrap.innerHTML='<div class="empty-tip">暂无出勤数据</div>'; label.textContent=''; prev.disabled=next.disabled=true; return; }
-  const week = WEEKS[curWeek];
-  const idxs = week.indices;      // 该周对应的全局 slot 下标
+  $('#barScope').textContent = scopeLabel();
+  if(!idxs.length){ wrap.innerHTML = '<div class="empty-tip">当前筛选无场次</div>'; return; }
   const N = idxs.length;
-  label.innerHTML = week.label+'<small>第 '+(curWeek+1)+' / '+WEEKS.length+' 周 · 共 '+N+' 场</small>';
-  prev.disabled = curWeek<=0;
-  next.disabled = curWeek>=WEEKS.length-1;
-
-  const W = Math.max(660, N*90), H = 250;
-  const padL = 34, padR = 12, padT = 30, padB = 52;
+  const W = Math.max(560, N*96), H = 236;
+  const padL = 34, padR = 12, padT = 28, padB = 56;
   const plotW = W - padL - padR, plotH = H - padT - padB;
-  const total = DATA.members.length || 1;
-  const maxV = Math.max(total, ...idxs.map(i=>{const s=DATA.slotStats[i]; return s['出勤']+s['缺勤']+s['候补']+s['请假']+s['数据异常'];}));
-  const slotW = plotW / N;
-  const barW = Math.min(46, slotW*0.58);
-  const colors = {'出勤':'#3fb27a','请假':'#8a7fd6','候补':'#e2a23f','数据异常':'#c76bd4','缺勤':'#e8546a'};
-  const order = ['出勤','请假','候补','数据异常','缺勤'];
+  const totalM = ms.length || 1;
+  const slotCount = i => ms.filter(m=>STATUS_ORDER.includes(m.att[i])).length;
+  const maxV = Math.max(1, totalM, ...idxs.map(slotCount));
+  const slotW = plotW / N, barW = Math.min(46, slotW*0.58);
   const y = v => padT + plotH - (v/maxV*plotH);
-  let svg = '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="每周出勤总览">';
+  let svg = '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="场次出勤总览">';
   for(let g=0; g<=4; g++){
     const gy = padT + plotH*(g/4);
     const val = Math.round(maxV*(1-g/4));
@@ -630,26 +760,26 @@ function renderWeek(){
     svg += '<text class="axis-txt" x="'+(padL-6)+'" y="'+(gy+3)+'" text-anchor="end">'+val+'</text>';
   }
   idxs.forEach((gi,j)=>{
-    const s = DATA.slots[gi], st = DATA.slotStats[gi];
-    const cx = padL + slotW*j + slotW/2;
-    const bx = cx - barW/2;
+    const s = DATA.slots[gi];
+    const st = {'出勤':0,'请假':0,'候补':0,'数据异常':0,'缺勤':0};
+    ms.forEach(m=>{ const v=m.att[gi]; if(v in st) st[v]++; });
+    const cx = padL + slotW*j + slotW/2, bx = cx - barW/2;
     let acc = 0;
     svg += '<g class="bar-col" data-i="'+gi+'">';
-    order.forEach(k=>{
-      const v = st[k]||0;
+    STATUS_ORDER.forEach(k=>{
+      const v = st[k];
       if(v<=0) return;
-      const h = v/maxV*plotH;
-      const yy = y(acc+v);
-      svg += '<rect x="'+bx.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+Math.max(h,1).toFixed(1)+'" fill="'+colors[k]+'">'
-        +'<title>'+k+' '+v+' 人</title></rect>';
+      const h = v/maxV*plotH, yy = y(acc+v);
+      svg += '<rect x="'+bx.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+Math.max(h,1).toFixed(1)+'" fill="'+STATUS_COLOR[k]+'"><title>'+k+' '+v+' 人</title></rect>';
       acc += v;
     });
-    const rate = st['出勤']/total*100;
+    const rate = totalM ? st['出勤']/totalM*100 : 0;
     svg += '<text class="pct-txt" x="'+cx.toFixed(1)+'" y="'+(padT-8)+'" text-anchor="middle">'+rate.toFixed(0)+'%</text>';
     const dp = s.date.split(' ');
-    svg += '<text class="date-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+16)+'" text-anchor="middle">'+(dp[0]||'')+'</text>';
-    svg += '<text class="act-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+30)+'" text-anchor="middle">'+(dp[1]||'')+'</text>';
-    svg += '<text class="act-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+43)+'" text-anchor="middle">'+s.act+'</text>';
+    svg += '<text class="date-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+16)+'" text-anchor="middle">'+(dp[0]||'')+' '+(dp[1]||'')+'</text>';
+    svg += '<text class="act-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+32)+'" text-anchor="middle">'+s.act+'</text>';
+    const hasImg = !!(SLOT_IMGS[slotKey(s)] && Object.keys(SLOT_IMGS[slotKey(s)]).length);
+    if(hasImg) svg += '<text class="act-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+46)+'" text-anchor="middle" fill="#ff6fa5">📷 有截图</text>';
     svg += '</g>';
   });
   svg += '</svg>';
@@ -657,41 +787,44 @@ function renderWeek(){
   wrap.querySelectorAll('.bar-col').forEach(g=>{
     g.addEventListener('click', ()=>showSlot(+g.dataset.i));
   });
-  $('#slotDetail').style.display='none';
-  curSlot = -1;
 }
-$('#weekPrev').addEventListener('click', ()=>{ if(curWeek>0){ curWeek--; renderWeek(); } });
-$('#weekNext').addEventListener('click', ()=>{ if(curWeek<WEEKS.length-1){ curWeek++; renderWeek(); } });
-renderWeek();
+
+/* ===== 场次图片详情弹窗（点柱子触发） ===== */
+let curImgTab = 'group';
 function showSlot(i){
-  curSlot = i;
-  const s = DATA.slots[i], st = DATA.slotStats[i];
-  const box = $('#slotDetail');
-  box.style.display = 'block';
-  const rows = DATA.members.filter(m=>m.att[i] && m.att[i]!=='候补')
-    .map(m=>'<span style="margin:3px 6px 3px 0;display:inline-block"><span class="cls '+m.cls+'">'+m.cls+'</span> '+m.name
-      +' <span class="badge '+STATUS_CLS[m.att[i]]+'">'+m.att[i]+'</span></span>').join('');
-  box.innerHTML = '<div style="font-weight:700;margin-bottom:8px">'+s.date+' · '+s.act
-    +'<button type="button" class="slot-detail-close" onclick="closeSlotDetail()" title="关闭详情">✕</button>'
-    +'　<span style="font-weight:400;color:var(--txt2);font-size:13px">出勤 '+st['出勤']+' · 缺勤 '+st['缺勤']+' · 请假 '+st['请假']+' · 数据异常 '+st['数据异常']+' · 候补 '+st['候补']+'</span></div>'
-    +'<div>'+(rows||'<span class="empty-tip">无记录</span>')+'</div>';
+  const s = DATA.slots[i];
+  const cfg = SLOT_IMGS[slotKey(s)] || {};
+  const ms = activeMembers();
+  const st = {'出勤':0,'请假':0,'候补':0,'数据异常':0,'缺勤':0};
+  ms.forEach(m=>{ const v=m.att[i]; if(v in st) st[v]++; });
+  const tabDefs = [
+    {k:'group',t:'👥 团员集合截图'},{k:'yc',t:'⚠ 数据异常截图'},{k:'top',t:'🏆 数据第一截图'}
+  ].filter(x=>cfg[x.k]);
+  if(!tabDefs.some(x=>x.k===curImgTab)) curImgTab = tabDefs.length ? tabDefs[0].k : '';
+  const tabHtml = tabDefs.length ? '<div class="img-tabs">'+tabDefs.map(x=>
+    '<button type="button" class="img-tab'+(curImgTab===x.k?' active':'')+'" onclick="switchImgTab(\''+x.k+'\','+i+')">'+x.t+'</button>').join('')+'</div>' : '';
+  const stage = (curImgTab && cfg[curImgTab])
+    ? '<div class="img-stage"><img src="'+cfg[curImgTab]+'" alt="'+s.date+' '+s.act+'" onclick="openLightbox(this.src)"></div>'
+    : '<div class="img-stage"><div class="img-empty"><span class="ic">📷</span>本场暂无截图<br>可将团员截图 / 数据异常截图 / 数据第一截图发给管理，按场次补充展示</div></div>';
+  const meta = '出勤 '+st['出勤']+' · 缺勤 '+st['缺勤']+' · 请假 '+st['请假']+' · 数据异常 '+st['数据异常']+' · 候补 '+st['候补']
+    + (cfg.note ? '<br>📝 '+cfg.note : '');
+  const roster = ms.filter(m=>m.att[i] && m.att[i]!=='候补')
+    .map(m=>'<span class="cls '+m.cls+'">'+m.cls+'</span> '+m.name+' <span class="badge '+STATUS_CLS[m.att[i]]+'">'+m.att[i]+'</span>').join('、');
+  const rosterCnt = ms.filter(m=>m.att[i] && m.att[i]!=='候补').length;
+  $('#modalBody').innerHTML =
+    '<h3>📅 '+s.date+' · '+s.act+'</h3>'
+    +'<div class="m-sub">场次出勤统计 · '+scopeLabel()+'</div>'
+    +'<div class="img-meta">'+meta+'</div>'
+    +tabHtml + stage
+    +'<details class="img-roster"><summary>展开本场出勤名单（'+rosterCnt+' 人）</summary><div class="roster-list">'+(roster||'无记录')+'</div></details>';
+  $('#modalMask').classList.add('show');
 }
-function closeSlotDetail(){ $('#slotDetail').style.display='none'; curSlot=-1; }
+function switchImgTab(k,i){ curImgTab = k; showSlot(i); }
+function openLightbox(src){ $('#lightboxImg').src = src; $('#lightbox').classList.add('show'); }
+$('#lightbox').addEventListener('click', ()=>$('#lightbox').classList.remove('show'));
 
-/* ===== 综合信息看板：按职业切换考勤 + 积分 ===== */
-let boardCls = '';   // '' = 全部职业
-function memberScore(m){
-  let s = 0;
-  m.att.forEach(v=>{
-    if(v==='出勤') s+=1;
-    else if(v==='缺勤') s-=1;
-    else if(v==='数据异常') s-=1;
-    // 请假、候补 0 分
-  });
-  return s;
-}
-DATA.members.forEach(m=>{ m.score = memberScore(m); });
-
+/* ===== 综合信息看板：按职业切换（纯出勤率，无积分） ===== */
+let boardCls = '';
 function renderBoardTabs(){
   const tabs = [''].concat(CLS_LIST);
   $('#boardTabs').innerHTML = tabs.map(c=>{
@@ -705,93 +838,59 @@ function renderBoardTabs(){
 }
 function setBoardCls(c){
   boardCls = c;
-  gridCls = c;                 // 联动下方考勤总表
-  gridFilter = '';
-  const inp = $('#searchInput'); if(inp) inp.value='';
-  renderBoardTabs(); renderBoard(); renderGrid(); renderFilterChip();
-  if(c) $('#boardContent').scrollIntoView({behavior:'smooth',block:'start'});
+  filterState.cls = c;
+  renderAll();
+  if(c) $('#boardTabs').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function topStarHTML(){
-  const champion = [...DATA.members].sort((a,b)=>b.score-a.score)[0];
-  if(!champion) return '';
-  return '<div class="score-hero"><div class="medal">🏆</div><div class="info">'
-    +'<div class="nm">积分之星 <span class="cls '+champion.cls+'">'+champion.cls+'</span> '+champion.name+'</div>'
-    +'<div style="font-size:11px;color:#b98a3e;margin-top:2px">出勤 '+champion.chu+' · 缺勤 '+champion.que+' · 数据异常 '+champion.yc+'</div>'
-    +'</div><div class="sc">'+champion.score+' 分</div></div>';
-}
-function rankRowsHTML(list, color, maxScore, limit){
-  const arr = [...list].sort((a,b)=>b.score-a.score).slice(0, limit||5);
-  return arr.map((m,i)=>{
-    const w = Math.max(3, m.score/maxScore*100);
-    return '<div class="cls-rank-row"><span class="rk'+(i===0?' top':'')+'">'+(i+1)+'</span>'
-      +'<span class="nm" onclick="openMember('+DATA.members.indexOf(m)+')" title="'+m.name+' · 点击查看">'+m.name+'</span>'
-      +'<span class="bar"><i style="width:'+w.toFixed(1)+'%;background:'+color+'"></i></span>'
-      +'<span class="sc">'+(m.score>0?'+':'')+m.score+'</span></div>';
-  }).join('');
-}
-// 全部视图：职业分布饼图 + 各职业概览卡 + 积分之星
+// 全部视图：各职业出勤率卡片
 function allViewHTML(){
   const total = DATA.members.length;
-  const parts = CLS_LIST.map(c=>({label:c, value:CLS_COUNT[c], color:clsColor(c)})).sort((a,b)=>b.value-a.value);
-  const pie = pieSVG(parts, '总人数').replace(/(<path[^>]*)( fill=)/g, '$1 data-cls="__CLS__"$2');
-  const legend = parts.map(p=>'<div class="li" data-cls="'+p.label+'" onclick="setBoardCls(\''+p.label+'\')"><span class="dot" style="background:'+p.color+'"></span><span class="lb">'+p.label+'</span><span class="pv">'+p.value+' 人 · '+(p.value/total*100).toFixed(1)+'%</span></div>').join('');
-  const distPanel = '<div class="panel" style="margin-bottom:16px"><div class="dist-wrap">'+pie
-    +'<div class="dist-legend"><div class="hd">职业分布 · 共 '+total+' 人</div>'+legend+'</div></div></div>';
   const ovCards = CLS_LIST.map(c=>{
-    const ms = DATA.members.filter(m=>m.cls===c);
-    const avg = ms.reduce((a,m)=>a+m.score,0)/ms.length;
-    const full = ms.filter(m=>m.chu===DATA.slots.length).length;
+    const list = DATA.members.filter(m=>m.cls===c);
+    const avgRate = list.reduce((a,m)=>a+(m.rate||0),0)/list.length*100;
+    const full = list.filter(m=>m.chu===DATA.slots.length).length;
     return '<div class="cls-ov-card" onclick="setBoardCls(\''+c+'\')">'
-      +'<div class="ov-top"><span class="bd" style="background:'+clsColor(c)+'"></span>'+c+'<span class="ov-n">'+ms.length+' 人</span></div>'
-      +'<div class="ov-grid"><div><span class="v">'+(avg>=0?'+':'')+avg.toFixed(1)+'</span><span class="k">平均积分</span></div>'
+      +'<div class="ov-top"><span class="bd" style="background:'+clsColor(c)+'"></span>'+c+'<span class="ov-n">'+list.length+' 人</span></div>'
+      +'<div class="ov-grid"><div><span class="v">'+avgRate.toFixed(1)+'%</span><span class="k">平均出勤率</span></div>'
       +'<div><span class="v">'+full+'</span><span class="k">满勤人数</span></div></div></div>';
   }).join('');
-  return distPanel + topStarHTML() + '<div class="cls-overview">'+ovCards+'</div>'
-    +'<div style="font-size:12px;color:var(--txt3);text-align:center;margin-bottom:6px">点击职业卡片 / 饼图图例 / 顶部 Tab，查看该职业全员考勤与积分排行；下方为完整考勤总表。</div>';
+  return '<div style="font-size:12px;color:var(--txt3);text-align:center;margin-bottom:10px">职业分布 · 共 '+total+' 人（点击卡片或顶部 Tab 查看该职业，筛选栏同步联动）</div>'
+    +'<div class="cls-overview">'+ovCards+'</div>';
 }
-// 单职业视图：概览条 + 积分排行 + 状态分布饼图
+// 单职业视图：出勤率概览条
 function clsViewHTML(c){
   const ms = DATA.members.filter(m=>m.cls===c);
   const color = clsColor(c);
-  const rated = ms.filter(m=>m.rate!=null);
-  const avgScore = ms.reduce((a,m)=>a+m.score,0)/ms.length;
+  const avgRate = ms.reduce((a,m)=>a+(m.rate||0),0)/ms.length*100;
   const full = ms.filter(m=>m.chu===DATA.slots.length).length;
-  const avgRate = rated.length ? rated.reduce((a,m)=>a+m.rate,0)/rated.length*100 : 0;
-  const summary = '<div class="cls-summary"><div class="ttl"><span class="bd" style="background:'+color+'"></span>'+c+' 职业</div>'
+  const low = ms.filter(m=>m.rate!=null && m.rate<0.9).length;
+  return '<div class="cls-summary"><div class="ttl"><span class="bd" style="background:'+color+'"></span>'+c+' 职业</div>'
     +'<div class="metric"><span class="v">'+ms.length+'</span><span class="k">成员数</span></div>'
-    +'<div class="metric"><span class="v">'+(avgScore>=0?'+':'')+avgScore.toFixed(1)+'</span><span class="k">平均积分</span></div>'
     +'<div class="metric"><span class="v">'+avgRate.toFixed(1)+'%</span><span class="k">平均出勤率</span></div>'
-    +'<div class="metric"><span class="v">'+full+'</span><span class="k">满勤人数</span></div></div>';
-  const st = {'出勤':0,'请假':0,'候补':0,'数据异常':0,'缺勤':0};
-  const stColor = {'出勤':'#3fb27a','请假':'#8a7fd6','候补':'#e2a23f','数据异常':'#c76bd4','缺勤':'#e8546a'};
-  ms.forEach(m=>m.att.forEach(v=>{ if(v in st) st[v]++; }));
-  const pieParts = Object.keys(st).map(k=>({label:k,value:st[k],color:stColor[k]})).filter(p=>p.value>0);
-  const pieTotal = pieParts.reduce((a,p)=>a+p.value,0)||1;
-  const legend = pieParts.map(p=>'<div class="li"><span class="dot" style="background:'+p.color+'"></span><span class="lb">'+p.label+'</span><span class="pv">'+p.value+' 场 · '+(p.value/pieTotal*100).toFixed(0)+'%</span></div>').join('');
-  const maxScore = Math.max(1, ...ms.map(m=>m.score));
-  const rankBox = '<div class="board-box board-rank"><div class="bx-hd">🏅 本职业积分排行 <span class="hint">前 5 名 · 点击查看成员详情</span></div>'
-    +rankRowsHTML(ms, color, maxScore, 5)
-    +'<div class="score-note">积分：出勤 +1 · 缺勤/数据异常 -1 · 请假/候补 0</div></div>';
-  const pieBox = '<div class="board-box"><div class="bx-hd">📊 出勤状态分布 <span class="hint">本职业全部场次合计</span></div>'
-    +'<div class="pie-wrap">'+pieSVG(pieParts)+'<div class="pie-legend-box"><div class="pie-legend">'+legend+'</div></div></div></div>';
-  return summary + '<div class="board-2col">'+rankBox+pieBox+'</div>'
-    +'<div style="font-size:12px;color:var(--txt3);text-align:center;margin-bottom:6px">下方考勤总表已自动筛选为「'+c+'」职业，共 '+ms.length+' 人。</div>';
+    +'<div class="metric"><span class="v">'+full+'</span><span class="k">满勤人数</span></div>'
+    +'<div class="metric"><span class="v">'+low+'</span><span class="k">低于90%</span></div></div>'
+    +'<div style="font-size:12px;color:var(--txt3);text-align:center;margin-bottom:6px">上方圆圈 / 柱子与下方考勤表已按「'+c+'」及所选周 / 场次联动。</div>';
 }
 function renderBoard(){
-  const box = $('#boardContent');
-  box.innerHTML = boardCls ? clsViewHTML(boardCls) : allViewHTML();
-  if(!boardCls){
-    const parts = CLS_LIST.map(c=>({label:c,value:CLS_COUNT[c]})).sort((a,b)=>b.value-a.value);
-    box.querySelectorAll('.pie-svg path[data-cls]').forEach((p,i)=>{
-      if(parts[i]) p.addEventListener('click', ()=>setBoardCls(parts[i].label));
-    });
-  }
+  $('#boardContent').innerHTML = boardCls ? clsViewHTML(boardCls) : allViewHTML();
 }
-renderBoardTabs(); renderBoard();
 
-/* ===== 考勤总表（可排序） ===== */
+/* ===== 总联动入口 ===== */
+function renderAll(){
+  const idxs = activeSlotIndices(), ms = activeMembers();
+  boardCls = filterState.cls;
+  renderFilterOptions();
+  renderBoardTabs();
+  renderLinkPie(idxs, ms);
+  renderLinkBars(idxs, ms);
+  renderBoard();
+  renderGrid();
+  renderFilterChip();
+}
+
+/* ===== 考勤总表（可排序，按筛选显示场次列） ===== */
 const SORT_COLS = [
-  {k:'name', t:'成员'}, {k:'cls', t:'职业'}, {k:'score', t:'积分'}, {k:'rate', t:'出勤率'},
+  {k:'cls', t:'职业'}, {k:'rate', t:'出勤率'},
   {k:'chu', t:'出勤'}, {k:'que', t:'缺勤'}, {k:'hou', t:'候补'}, {k:'qing', t:'请假'}, {k:'yc', t:'异常'}
 ];
 function sortBy(k){
@@ -801,15 +900,15 @@ function sortBy(k){
 }
 function renderGrid(){
   const f = gridFilter.trim().toLowerCase();
-  let ms = DATA.members.filter(m=>{
-    const okText = !f || m.name.toLowerCase().includes(f) || m.cls.includes(f);
-    const okCls = !gridCls || m.cls===gridCls;
-    return okText && okCls;
-  });
+  const idxs = activeSlotIndices();
+  let ms = activeMembers().filter(m=> !f || m.name.toLowerCase().includes(f) || m.cls.includes(f));
+  const stats = {};
+  ms.forEach(m=>{ stats[DATA.members.indexOf(m)] = memberStatsIn(m, idxs); });
   if(sortKey){
+    const sCols = ['rate','chu','que','hou','qing','yc'];
     ms = [...ms].sort((a,b)=>{
-      let va = sortKey==='score' ? (a.score!=null?a.score:memberScore(a)) : a[sortKey];
-      let vb = sortKey==='score' ? (b.score!=null?b.score:memberScore(b)) : b[sortKey];
+      let va = sCols.includes(sortKey) ? stats[DATA.members.indexOf(a)][sortKey] : a[sortKey];
+      let vb = sCols.includes(sortKey) ? stats[DATA.members.indexOf(b)][sortKey] : b[sortKey];
       if(va==null) va = -999; if(vb==null) vb = -999;
       if(typeof va==='string') return va.localeCompare(vb,'zh')*sortDir;
       return (va-vb)*sortDir;
@@ -820,28 +919,28 @@ function renderGrid(){
     const arrow = sorted ? (sortDir>0?'↑':'↓') : '⇅';
     return '<th class="sortable'+(sorted?' sorted':'')+'" onclick="sortBy(\''+c.k+'\')">'+c.t+'<span class="arrow">'+arrow+'</span></th>';
   }).join('');
-  const head = '<tr><th style="text-align:left;position:sticky;left:0;z-index:6;background:var(--panel2)">成员</th>'+th
-    + DATA.slots.map(s=>'<th><div class="mini"><span class="d">'+s.date.split(' ')[0]+'</span><span class="d">'+s.date.split(' ')[1]+'</span><span class="d" title="'+s.act+'">'+s.act+'</span></div></th>').join('')+'</tr>';
+  const nameSorted = sortKey==='name';
+  const nameHead = '<th class="sortable'+(nameSorted?' sorted':'')+'" onclick="sortBy(\'name\')" style="text-align:left;position:sticky;left:0;z-index:6;background:var(--panel2)">成员<span class="arrow">'+(nameSorted?(sortDir>0?'↑':'↓'):'⇅')+'</span></th>';
+  const head = '<tr>'+nameHead+th
+    + idxs.map(i=>{const s=DATA.slots[i]; return '<th><div class="mini"><span class="d">'+s.date.split(' ')[0]+'</span><span class="d">'+s.date.split(' ')[1]+'</span><span class="d" title="'+s.act+'">'+s.act+'</span></div></th>';}).join('')+'</tr>';
   const body = ms.map(m=>{
-    const cells = m.att.map((v,i)=>{
+    const mi = DATA.members.indexOf(m), st = stats[mi];
+    const cells = idxs.map(i=>{
+      const v = m.att[i];
       if(!v) return '<td><span class="badge b-none">·</span></td>';
       return '<td><span class="badge '+STATUS_CLS[v]+'" title="'+DATA.slots[i].date+' '+DATA.slots[i].act+'">'+v+'</span></td>';
     }).join('');
-    const rateTxt = m.rate!=null ? (m.rate*100).toFixed(1)+'%' : '—';
-    const score = m.score!=null ? m.score : memberScore(m);
-    const scoreColor = score>0?'var(--green)':(score<0?'var(--red)':'var(--txt2)');
-    return '<tr><td class="nm-cell" onclick="openMember('+DATA.members.indexOf(m)+')"><span class="seq">'+m.seq+'</span> '+hl(m.name,f)+'</td>'
+    const rateTxt = idxs.length ? (st.rate*100).toFixed(1)+'%' : '—';
+    return '<tr><td class="nm-cell" onclick="openMember('+mi+')"><span class="seq">'+m.seq+'</span> '+hl(m.name,f)+'</td>'
       +'<td><span class="cls '+m.cls+'">'+m.cls+'</span></td>'
-      +'<td style="font-weight:800;color:'+scoreColor+'">'+score+'</td>'
       +'<td class="rate">'+rateTxt+'</td>'
-      +'<td style="color:var(--green)">'+m.chu+'</td><td style="color:var(--red)">'+m.que+'</td><td style="color:var(--gold)">'+m.hou+'</td>'
-      +'<td style="color:#8a7fd6">'+m.qing+'</td><td style="color:var(--cyan)">'+m.yc+'</td>'
+      +'<td style="color:var(--green)">'+st['出勤']+'</td><td style="color:var(--red)">'+st['缺勤']+'</td><td style="color:var(--gold)">'+st['候补']+'</td>'
+      +'<td style="color:#8a7fd6">'+st['请假']+'</td><td style="color:var(--cyan)">'+st['数据异常']+'</td>'
       +cells+'</tr>';
   }).join('');
   $('#gridTable').innerHTML = head + body;
   $('#gridEmpty').style.display = ms.length ? 'none' : 'block';
 }
-renderGrid();
 
 /* ===== 搜索（回车直达 / 方向键 / 高亮 / 清空 / 职业筛选） ===== */
 const input = $('#searchInput');
@@ -880,20 +979,24 @@ clearBtn.addEventListener('click', ()=>{ input.value=''; updateSuggest(''); inpu
 document.addEventListener('click', e=>{
   if(!e.target.closest('.search-wrap')) sugg.classList.remove('show');
 });
-// 职业筛选（与综合看板 Tab 联动）
+// 职业筛选（与综合看板 Tab / 筛选栏联动）
 function filterByCls(cls){ setBoardCls(cls); }
 function renderFilterChip(){
   const chip = $('#filterChip');
-  chip.innerHTML = gridCls
-    ? '<span class="filter-chip">职业：<b>'+gridCls+'</b> <span class="x" onclick="clearFilter()">✕</span></span>'
+  const parts = [];
+  if(filterState.week!=='all') parts.push('第 '+(+filterState.week+1)+' 周');
+  if(filterState.slot!=='all') parts.push('场次：'+DATA.slots[+filterState.slot].act);
+  if(filterState.cls) parts.push('职业：<b>'+filterState.cls+'</b>');
+  chip.innerHTML = parts.length
+    ? '<span class="filter-chip">'+parts.join(' · ')+' <span class="x" onclick="clearFilter()">✕</span></span>'
     : '';
 }
-function clearFilter(){ setBoardCls(''); }
+function clearFilter(){ filterState = {week:'all',slot:'all',cls:''}; renderAll(); }
 
 /* ===== 成员详情弹窗（含出勤状态饼图） ===== */
 function pieSVG(parts, centerLabel){
   // parts: [{label,value,color}] -> SVG 环形饼图
-  const unit = centerLabel==='总人数' ? '人' : '场';
+  const unit = (centerLabel && centerLabel.indexOf('人')>=0) ? '人次' : '场';
   const total = parts.reduce((a,p)=>a+p.value,0);
   const R = 62, r = 34, cx = 80, cy = 80;
   if(total<=0) return '<svg class="pie-svg" viewBox="0 0 160 160"><circle cx="80" cy="80" r="62" fill="none" stroke="#f0d8e2" stroke-width="28"/></svg>';
@@ -960,7 +1063,7 @@ function openMember(idx){
   }).join('');
   $('#modalBody').innerHTML =
     '<h3><span class="seq" style="color:var(--txt3);font-size:14px">#'+m.seq+'</span>'+m.name+'<span class="cls '+m.cls+'">'+m.cls+'</span>'+nav+'</h3>'
-    +'<div class="m-sub">全部 '+DATA.slots.length+' 个场次记录 · 积分 '+(m.score!=null?m.score:memberScore(m))+' 分</div>'
+    +'<div class="m-sub">全部 '+DATA.slots.length+' 个场次记录 · 出勤率 '+(m.rate!=null?(m.rate*100).toFixed(1)+'%':'—')+'</div>'
     +'<div class="m-stats">'+stats.map(s=>'<div class="m-stat"><div class="n" style="color:'+s.c+'">'+s.n+'</div><div class="l">'+s.l+'</div></div>').join('')+'</div>'
     +pieBlock
     +'<div class="m-grid">'+cells+'</div>';
@@ -980,25 +1083,28 @@ document.addEventListener('keydown', e=>{
   }
 });
 
-/* ===== 导出 CSV ===== */
+/* ===== 导出 CSV（按当前筛选） ===== */
 $('#exportBtn').addEventListener('click', ()=>{
   const f = gridFilter.trim().toLowerCase();
-  let ms = DATA.members.filter(m=>{
-    const okText = !f || m.name.toLowerCase().includes(f) || m.cls.includes(f);
-    const okCls = !gridCls || m.cls===gridCls;
-    return okText && okCls;
-  });
+  const idxs = activeSlotIndices(), ms0 = activeMembers();
+  let ms = ms0.filter(m=> !f || m.name.toLowerCase().includes(f) || m.cls.includes(f));
+  const stats = {};
+  ms.forEach(m=>{ stats[DATA.members.indexOf(m)] = memberStatsIn(m, idxs); });
   if(sortKey){
+    const sCols = ['rate','chu','que','hou','qing','yc'];
     ms = [...ms].sort((a,b)=>{
-      let va = sortKey==='score' ? (a.score!=null?a.score:memberScore(a)) : a[sortKey];
-      let vb = sortKey==='score' ? (b.score!=null?b.score:memberScore(b)) : b[sortKey];
+      let va = sCols.includes(sortKey) ? stats[DATA.members.indexOf(a)][sortKey] : a[sortKey];
+      let vb = sCols.includes(sortKey) ? stats[DATA.members.indexOf(b)][sortKey] : b[sortKey];
       if(va==null) va=-999; if(vb==null) vb=-999;
       if(typeof va==='string') return va.localeCompare(vb,'zh')*sortDir;
       return (va-vb)*sortDir;
     });
   }
-  const head = ['序号','成员','职业','积分','出勤率','出勤','缺勤','候补','请假','数据异常'].concat(DATA.slots.map(s=>s.date+' '+s.act));
-  const rows = ms.map(m=>[m.seq,m.name,m.cls,(m.score!=null?m.score:memberScore(m)),(m.rate!=null?(m.rate*100).toFixed(1)+'%':'—'),m.chu,m.que,m.hou,m.qing,m.yc].concat(m.att.map(v=>v||'')));
+  const head = ['序号','成员','职业','出勤率','出勤','缺勤','候补','请假','数据异常'].concat(idxs.map(i=>DATA.slots[i].date+' '+DATA.slots[i].act));
+  const rows = ms.map(m=>{
+    const st = stats[DATA.members.indexOf(m)];
+    return [m.seq,m.name,m.cls,(idxs.length?(st.rate*100).toFixed(1)+'%':'—'),st['出勤'],st['缺勤'],st['候补'],st['请假'],st['数据异常']].concat(idxs.map(i=>m.att[i]||''));
+  });
   const csv = '\uFEFF'+[head].concat(rows).map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
   const a = document.createElement('a');
@@ -1031,6 +1137,9 @@ try{ if(localStorage.getItem('miaotian_compact')==='1') applyDensity(true); }cat
 
 $('#backTop').addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
 window.addEventListener('scroll', ()=>{ $('#backTop').classList.toggle('show', window.scrollY>400); });
+
+/* ===== 首次联动渲染 ===== */
+renderAll();
 </script>
 
 </body></html>
