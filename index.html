@@ -84,17 +84,6 @@ main{max-width:1280px;margin:0 auto;padding:24px}
 }
 .tab:hover{border-color:var(--line2);color:var(--txt)}
 .tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-bottom:26px}
-.card{
-  background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);
-  border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
-  box-shadow:var(--shadow);position:relative;overflow:hidden;
-}
-.card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.6}
-.card .num{font-size:26px;font-weight:800;color:var(--accent);letter-spacing:.5px}
-.card .lab{font-size:12px;color:var(--txt3);margin-top:6px}
-.card.c-g .num{color:var(--green)} .card.c-r .num{color:var(--red)}
-.card.c-b .num{color:var(--cyan)} .card.c-p .num{color:var(--purple)} .card.c-y .num{color:var(--gold)}
 section{margin-bottom:30px}
 h2{font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 h2::before{content:"";width:17px;height:17px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23ff6fa5'%3E%3Cellipse cx='32' cy='43' rx='15' ry='11.5'/%3E%3Cellipse cx='13' cy='25' rx='6.5' ry='8.5'/%3E%3Cellipse cx='25' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='39' cy='17' rx='6.5' ry='8.5'/%3E%3Cellipse cx='51' cy='25' rx='6.5' ry='8.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
@@ -521,8 +510,6 @@ body.dark .search-box .clear-btn{color:#2b2130}
     </div>
   </section>
 
-  <div data-page-node-id="esUjKwe9uJKuCo0zN0f6hV" class="cards" id="overviewCards"></div>
-
   <section data-page-node-id="Ia56V5XOitzvYyzlAE9Dqj">
     <h2 data-page-node-id="h83FDeCPA1CeGDHZOP12J3">综合信息看板 · 出勤率联动</h2>
     <div class="board-tabs" id="boardTabs"></div>
@@ -624,30 +611,6 @@ function hl(text, q){
     const dp = last.date.split(' ');
     $('#headerSub').textContent = '公会出勤记录 · 数据截至 '+dp[0]+' '+dp[1]+' · 新赛季'+DATA.slots.length+'场记录';
   }
-})();
-
-/* ===== 概览卡片 ===== */
-(function(){
-  const ms = DATA.members;
-  const chu = ms.reduce((a,m)=>a+m.chu,0);
-  const hou = ms.reduce((a,m)=>a+m.hou,0);
-  const que = ms.reduce((a,m)=>a+m.que,0);
-  const qing = ms.reduce((a,m)=>a+m.qing,0);
-  const yc = ms.reduce((a,m)=>a+m.yc,0);
-  const rated = ms.filter(m=>m.rate!=null && m.hou===0);
-  const avgRate = rated.length ? (rated.reduce((a,m)=>a+m.rate,0)/rated.length*100).toFixed(1)+'%' : '-';
-  const cards = [
-    {n:ms.length, l:'成员总数', c:''},
-    {n:DATA.slots.length, l:'场次总数', c:'c-b'},
-    {n:chu, l:'总出勤人次', c:'c-g'},
-    {n:que, l:'总缺勤人次', c:'c-r'},
-    {n:hou, l:'总候补人次', c:'c-y'},
-    {n:qing, l:'请假人次', c:'c-p'},
-    {n:yc, l:'数据异常', c:'c-b'},
-    {n:avgRate, l:'平均出勤率', c:''}
-  ];
-  $('#overviewCards').innerHTML = cards.map(c=>
-    '<div class="card '+c.c+'"><div class="num">'+c.n+'</div><div class="lab">'+c.l+'</div></div>').join('');
 })();
 
 /* ===== 场次图片配置（自动同步不会覆盖；按 "日期|活动名" 关联场次） =====
