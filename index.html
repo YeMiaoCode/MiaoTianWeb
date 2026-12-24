@@ -2,7 +2,7 @@
 <html data-page-node-id="yGVa87GZuCwtYCPwmEHPsd" lang="zh-CN"><head data-page-node-id="HWqFlhqzwZ8kbzpF76GdW6">
 <meta data-page-node-id="1yZ6bs2yGTE4Aq0HmOv1Y0" charset="UTF-8">
 <meta data-page-node-id="MuoUlCNhv1mmBwZZGQLCK3" name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-page-node-id="GMvupzVeADclRr3rUIz1Ka" data-pnid-children="p6mLKUt1K3Nvq7DOsAU3K8">甜字联盟·喵甜 · 出勤统计面板</title>
+<title data-page-node-id="GMvupzVeADclRr3rUIz1Ka" data-pnid-children="p6mLKUt1K3Nvq7DOsAU3K8">甜字联盟·喵甜</title>
 <style data-page-node-id="O7ItxEnzht3IIKBneSjNgj" data-pnid-children="D2WQq4EGwhnjEnP4GRehE6">
 :root{
   --bg:#fff3f7; --bg2:#ffe9f1; --panel:#ffffff; --panel2:#fff0f6;
@@ -297,6 +297,7 @@ footer a:hover{text-decoration:underline}
 }
 .tool-btn:hover{border-color:var(--accent);color:var(--accent)}
 .tool-btn.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.tool-btn.off{color:var(--txt3);border-color:var(--line);opacity:.75}
 .header-tools{display:flex;gap:6px;flex:none}
 .grid-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .search-box .clear-btn{
@@ -675,6 +676,7 @@ body.dark .guild-nav{background:rgba(74,51,80,.45)}
       <div data-page-node-id="HEUevRDa66mYO1MaQs7jpA" class="suggest" id="suggest"></div>
     </div>
     <div class="header-tools">
+      <button type="button" class="tool-btn" id="bgmBtn" title="开关背景音乐">♪ 音乐开</button>
       <button type="button" class="tool-btn" id="themeBtn" title="切换深色/浅色">🌙 深色</button>
       <button type="button" class="tool-btn" id="densityBtn" title="切换表格密度">▤ 紧凑</button>
     </div>
@@ -1112,7 +1114,7 @@ const SORT_COLS = [
 ];
 function sortBy(k){
   if(sortKey===k) sortDir = -sortDir;
-  else { sortKey = k; sortDir = (k==='name'||k==='cls') ? 1 : -1; }
+  else { sortKey = k; sortDir = (k==='seq'||k==='cls') ? 1 : -1; }
   renderGrid();
 }
 function renderGrid(){
@@ -1136,8 +1138,8 @@ function renderGrid(){
     const arrow = sorted ? (sortDir>0?'↑':'↓') : '⇅';
     return '<th class="sortable'+(sorted?' sorted':'')+'" onclick="sortBy(\''+c.k+'\')">'+c.t+'<span class="arrow">'+arrow+'</span></th>';
   }).join('');
-  const nameSorted = sortKey==='name';
-  const nameHead = '<th class="name-head sortable'+(nameSorted?' sorted':'')+'" onclick="sortBy(\'name\')" style="text-align:left">成员<span class="arrow">'+(nameSorted?(sortDir>0?'↑':'↓'):'⇅')+'</span></th>';
+  const nameSorted = sortKey==='seq';
+  const nameHead = '<th class="name-head sortable'+(nameSorted?' sorted':'')+'" onclick="sortBy(\'seq\')" style="text-align:left">成员<span class="arrow">'+(nameSorted?(sortDir>0?'↑':'↓'):'⇅')+'</span></th>';
   const head = '<tr>'+nameHead+th
     + idxs.map(i=>{const s=DATA.slots[i]; return '<th><div class="mini"><span class="d">'+s.date.split(' ')[0]+'</span><span class="d">'+s.date.split(' ')[1]+'</span><span class="d" title="'+s.act+'">'+s.act+'</span></div></th>';}).join('')+'</tr>';
   const body = ms.map(m=>{
@@ -1404,6 +1406,8 @@ function setSound(on){
   soundOn = on;
   $('#entrySound').classList.toggle('off', !on);
   $('#entrySoundTxt').textContent = on ? '♪ 音乐开' : '♪ 音乐已关';
+  const btn = $('#bgmBtn');
+  if(btn){ btn.classList.toggle('off', !on); btn.textContent = on ? '♪ 音乐开' : '♪ 音乐已关'; }
   if(!bgmEl) return;
   if(on) startBgm(); else bgmEl.pause();
 }
@@ -1418,6 +1422,10 @@ document.addEventListener('click', function once2(){
   document.removeEventListener('click', once2);
 }, {once:true});
 $('#entrySound').addEventListener('click', function(e){
+  e.stopPropagation();
+  setSound(!soundOn);
+});
+$('#bgmBtn').addEventListener('click', function(e){
   e.stopPropagation();
   setSound(!soundOn);
 });
@@ -1490,7 +1498,7 @@ function enterGuild(name){
   updateSuggest('');
   $('#headerSub').textContent = '';
   updateHeaderSub();
-  document.title = '甜字联盟·'+name+' · 出勤统计面板';
+  document.title = '甜字联盟·'+name;
   $('#guildH1').textContent = '甜字联盟·'+name;
   renderGuildNav();
   renderAll();
