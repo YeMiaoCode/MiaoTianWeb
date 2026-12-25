@@ -772,7 +772,7 @@ body.dark .guild-nav{background:rgba(74,51,80,.45)}
 <footer data-page-node-id="5jrjwobvHTAw4npe4fCAeB">
   数据来源：<a data-page-node-id="9AdWoGJO8f4sjOYLyJU4Yq" href="https://www.kdocs.cn/l/crb8I2uWaewJ" target="_blank">金山文档《公会出勤记录表》</a>（只读快照，随文档人员增减自动同步）·
   统计范围：新赛季各周场次 · 页面为静态生成，数据内嵌，每 30 分钟自动刷新。<br data-page-node-id="wSme0mEARaTbaitzAyJ5UP">
-  出勤率 = 出勤次数 ÷ 场次数（候补不计入分母）·
+  出勤率 = 出勤次数 ÷ 已录入数据的场次数（候补不计入分母；未开始、尚未录入数据的未来场次不计入统计）·
   按「周 / 场次 / 职业」筛选，状态分布圆圈、场次柱子与下方考勤表同步联动；点击柱子可查看该场团员截图与该场数据截图。
 </footer>
 
@@ -814,10 +814,11 @@ function hl(text, q){
 }
 // 顶部数据截至日期（从当前工会 DATA 自动取最新场次）
 function updateHeaderSub(){
-  const last = DATA.slots[DATA.slots.length-1];
+  const rec = allRecordedIndices();
+  const last = rec.length ? DATA.slots[rec[rec.length-1]] : DATA.slots[DATA.slots.length-1];
   if(last){
     const dp = last.date.split(' ');
-    $('#headerSub').textContent = '公会出勤记录 · 数据截至 '+dp[0]+' '+dp[1]+' · 新赛季'+DATA.slots.length+'场记录';
+    $('#headerSub').textContent = '公会出勤记录 · 数据截至 '+dp[0]+' '+dp[1]+' · 已录入 '+rec.length+'/'+DATA.slots.length+' 场';
   }
 }
 updateHeaderSub();
@@ -893,11 +894,20 @@ function activeSlotIndices(){
   return idxs;
 }
 function activeMembers(){ return filterState.cls ? DATA.members.filter(m=>m.cls===filterState.cls) : DATA.members; }
-// 成员在指定场次范围内的统计（出勤率 = 出勤 ÷ (场次 - 候补)）
+// 某场次是否已录入数据（任一成员有考勤状态）；未来未开始的空场次不计入出勤率
+function isSlotRecorded(i){
+  return DATA.members.some(m=>m.att[i]!=null && m.att[i]!=='');
+}
+function allRecordedIndices(){
+  return DATA.slots.map((_,i)=>i).filter(isSlotRecorded);
+}
+// 成员在指定场次范围内的统计（出勤率 = 出勤 ÷ (已录入场次 - 候补)，未录入的未来场次不纳入）
 function memberStatsIn(m, idxs){
   const st = {'出勤':0,'请假':0,'候补':0,'数据异常':0,'缺勤':0};
-  idxs.forEach(i=>{ const v=m.att[i]; if(v in st) st[v]++; });
-  const denom = idxs.length - st['候补'];
+  const rec = idxs.filter(isSlotRecorded);
+  rec.forEach(i=>{ const v=m.att[i]; if(v in st) st[v]++; });
+  st.rec = rec.length;
+  const denom = rec.length - st['候补'];
   st.rate = denom>0 ? st['出勤']/denom : 0;
   return st;
 }
@@ -977,8 +987,12 @@ function renderLinkBars(idxs, ms){
       svg += '<rect x="'+bx.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+Math.max(h,1).toFixed(1)+'" fill="'+STATUS_COLOR[k]+'"><title>'+k+' '+v+' 人</title></rect>';
       acc += v;
     });
-    const rate = totalM ? st['出勤']/totalM*100 : 0;
-    svg += '<text class="pct-txt" x="'+cx.toFixed(1)+'" y="'+(padT-8)+'" text-anchor="middle">'+rate.toFixed(0)+'%</text>';
+    const recorded = slotCount(gi) > 0;
+    const rate = recorded ? st['出勤']/slotCount(gi)*100 : null;
+    if(!recorded){
+      svg += '<rect x="'+(bx-4).toFixed(1)+'" y="'+padT+'" width="'+(barW+8).toFixed(1)+'" height="'+plotH+'" rx="6" fill="rgba(214,80,120,.04)"/>';
+    }
+    svg += '<text class="pct-txt" x="'+cx.toFixed(1)+'" y="'+(padT-8)+'" text-anchor="middle"'+(recorded?'':' fill="var(--txt3)"')+'>'+(rate!=null?rate.toFixed(0)+'%':'未开始')+'</text>';
     const dp = s.date.split(' ');
     svg += '<text class="date-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+16)+'" text-anchor="middle">'+(dp[0]||'')+' '+(dp[1]||'')+'</text>';
     svg += '<text class="act-txt" x="'+cx.toFixed(1)+'" y="'+(padT+plotH+32)+'" text-anchor="middle">'+s.act+'</text>';
@@ -1064,25 +1078,27 @@ function setBoardCls(c){
 // 全部视图：各职业出勤率卡片
 function allViewHTML(){
   const total = DATA.members.length;
+  const rec = allRecordedIndices();
   const ovCards = CLS_LIST.map(c=>{
     const list = DATA.members.filter(m=>m.cls===c);
-    const avgRate = list.reduce((a,m)=>a+(m.rate||0),0)/list.length*100;
-    const full = list.filter(m=>m.chu===DATA.slots.length).length;
+    const avgRate = list.reduce((a,m)=>a+memberStatsIn(m,rec).rate,0)/list.length*100;
+    const full = list.filter(m=>{ const st=memberStatsIn(m,rec); return st.rec>0 && st['出勤']===st.rec-st['候补']; }).length;
     return '<div class="cls-ov-card" onclick="setBoardCls(\''+c+'\')">'
       +'<div class="ov-top"><span class="bd" style="background:'+clsColor(c)+'"></span>'+c+'<span class="ov-n">'+list.length+' 人</span></div>'
       +'<div class="ov-grid"><div><span class="v">'+avgRate.toFixed(1)+'%</span><span class="k">平均出勤率</span></div>'
       +'<div><span class="v">'+full+'</span><span class="k">满勤人数</span></div></div></div>';
   }).join('');
-  return '<div style="font-size:12px;color:var(--txt3);text-align:center;margin-bottom:10px">职业分布 · 共 '+total+' 人（点击卡片或顶部 Tab 查看该职业，筛选栏同步联动）</div>'
+  return '<div style="font-size:12px;color:var(--txt3);text-align:center;margin-bottom:10px">职业分布 · 共 '+total+' 人 · 按已录入 '+rec.length+' 场统计（点击卡片或顶部 Tab 查看该职业，筛选栏同步联动）</div>'
     +'<div class="cls-overview">'+ovCards+'</div>';
 }
 // 单职业视图：出勤率概览条
 function clsViewHTML(c){
   const ms = DATA.members.filter(m=>m.cls===c);
   const color = clsColor(c);
-  const avgRate = ms.reduce((a,m)=>a+(m.rate||0),0)/ms.length*100;
-  const full = ms.filter(m=>m.chu===DATA.slots.length).length;
-  const low = ms.filter(m=>m.rate!=null && m.rate<0.9).length;
+  const rec = allRecordedIndices();
+  const avgRate = ms.reduce((a,m)=>a+memberStatsIn(m,rec).rate,0)/ms.length*100;
+  const full = ms.filter(m=>{ const st=memberStatsIn(m,rec); return st.rec>0 && st['出勤']===st.rec-st['候补']; }).length;
+  const low = ms.filter(m=>{ const st=memberStatsIn(m,rec); return st.rec>0 && st.rate<0.9; }).length;
   return '<div class="cls-summary"><div class="ttl"><span class="bd" style="background:'+color+'"></span>'+c+' 职业</div>'
     +'<div class="metric"><span class="v">'+ms.length+'</span><span class="k">成员数</span></div>'
     +'<div class="metric"><span class="v">'+avgRate.toFixed(1)+'%</span><span class="k">平均出勤率</span></div>'
@@ -1149,7 +1165,7 @@ function renderGrid(){
       if(!v) return '<td><span class="badge b-none">·</span></td>';
       return '<td><span class="badge '+STATUS_CLS[v]+'" title="'+DATA.slots[i].date+' '+DATA.slots[i].act+'">'+v+'</span></td>';
     }).join('');
-    const rateTxt = idxs.length ? (st.rate*100).toFixed(1)+'%' : '—';
+    const rateTxt = st.rec>0 ? (st.rate*100).toFixed(1)+'%' : '—';
     return '<tr><td class="nm-cell" onclick="openMember('+mi+')"><span class="seq">'+m.seq+'</span> '+hl(m.name,f)+'</td>'
       +'<td><span class="cls '+m.cls+'">'+m.cls+'</span></td>'
       +'<td class="rate">'+rateTxt+'</td>'
@@ -1257,20 +1273,22 @@ function openMember(idx){
   const nav = '<div class="member-nav">'
     +'<button type="button" onclick="navMember(-1)" '+(idx<=0?'disabled':'')+'>‹ 上一个</button>'
     +'<button type="button" onclick="navMember(1)" '+(idx>=DATA.members.length-1?'disabled':'')+'>下一个 ›</button></div>';
+  const rec = allRecordedIndices(), mst = memberStatsIn(m, rec);
+  const rateTxt = mst.rec>0 ? (mst.rate*100).toFixed(1)+'%' : '—';
   const stats = [
-    {n:m.chu, l:'出勤', c:'var(--green)'},
-    {n:m.que, l:'缺勤', c:'var(--red)'},
-    {n:m.hou, l:'候补', c:'var(--gold)'},
-    {n:m.qing, l:'请假', c:'#8a7fd6'},
-    {n:m.yc, l:'数据异常', c:'var(--cyan)'},
-    {n:m.rate!=null?(m.rate*100).toFixed(1)+'%':'—', l:'出勤率', c:'var(--accent)'}
+    {n:mst['出勤'], l:'出勤', c:'var(--green)'},
+    {n:mst['缺勤'], l:'缺勤', c:'var(--red)'},
+    {n:mst['候补'], l:'候补', c:'var(--gold)'},
+    {n:mst['请假'], l:'请假', c:'#8a7fd6'},
+    {n:mst['数据异常'], l:'数据异常', c:'var(--cyan)'},
+    {n:rateTxt, l:'出勤率', c:'var(--accent)'}
   ];
   const pieParts = [
-    {label:'出勤', value:m.chu, color:'#3fb27a'},
-    {label:'请假', value:m.qing, color:'#8a7fd6'},
-    {label:'候补', value:m.hou, color:'#e2a23f'},
-    {label:'数据异常', value:m.yc, color:'#c76bd4'},
-    {label:'缺勤', value:m.que, color:'#e8546a'}
+    {label:'出勤', value:mst['出勤'], color:'#3fb27a'},
+    {label:'请假', value:mst['请假'], color:'#8a7fd6'},
+    {label:'候补', value:mst['候补'], color:'#e2a23f'},
+    {label:'数据异常', value:mst['数据异常'], color:'#c76bd4'},
+    {label:'缺勤', value:mst['缺勤'], color:'#e8546a'}
   ];
   const pieTotal = pieParts.reduce((a,p)=>a+p.value,0) || 1;
   const legend = pieParts.map(p=>'<div class="li"><span class="dot" style="background:'+p.color+'"></span><span class="lb">'+p.label+'</span><span class="pv">'+p.value+' 场 · '+(p.value/pieTotal*100).toFixed(0)+'%</span></div>').join('');
@@ -1282,7 +1300,7 @@ function openMember(idx){
   }).join('');
   $('#modalBody').innerHTML =
     '<h3><span class="seq" style="color:var(--txt3);font-size:14px">#'+m.seq+'</span>'+m.name+'<span class="cls '+m.cls+'">'+m.cls+'</span>'+nav+'</h3>'
-    +'<div class="m-sub">全部 '+DATA.slots.length+' 个场次记录 · 出勤率 '+(m.rate!=null?(m.rate*100).toFixed(1)+'%':'—')+'</div>'
+    +'<div class="m-sub">已录入 '+mst.rec+' / 共 '+DATA.slots.length+' 场 · 出勤率 '+rateTxt+'</div>'
     +'<div class="m-stats">'+stats.map(s=>'<div class="m-stat"><div class="n" style="color:'+s.c+'">'+s.n+'</div><div class="l">'+s.l+'</div></div>').join('')+'</div>'
     +pieBlock
     +'<div class="m-grid">'+cells+'</div>';
@@ -1322,7 +1340,7 @@ $('#exportBtn').addEventListener('click', ()=>{
   const head = ['序号','成员','职业','出勤率','出勤','缺勤','候补','请假','数据异常'].concat(idxs.map(i=>DATA.slots[i].date+' '+DATA.slots[i].act));
   const rows = ms.map(m=>{
     const st = stats[DATA.members.indexOf(m)];
-    return [m.seq,m.name,m.cls,(idxs.length?(st.rate*100).toFixed(1)+'%':'—'),st['出勤'],st['缺勤'],st['候补'],st['请假'],st['数据异常']].concat(idxs.map(i=>m.att[i]||''));
+    return [m.seq,m.name,m.cls,(st.rec>0?(st.rate*100).toFixed(1)+'%':'—'),st['出勤'],st['缺勤'],st['候补'],st['请假'],st['数据异常']].concat(idxs.map(i=>m.att[i]||''));
   });
   const csv = '\uFEFF'+[head].concat(rows).map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
