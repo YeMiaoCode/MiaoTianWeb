@@ -1410,15 +1410,34 @@ function renderDecor(){
     return '<div class="candy'+(c.sm?' c-hide-sm':'')+'" style="'+pos+'width:'+c.s+'px;height:'+c.s+'px;--dur:'+c.dur+'s;--delay:'+c.d+'s;--rot:'+c.rot+'deg">'+CANDY_SVGS[c.i]+'</div>';
   }).join('');
 }
-/* ===== 背景音乐（恋爱循环 · 循环播放，用户首次交互后自动开始） ===== */
+/* ===== 背景音乐（星露谷·Spring · 循环播放：入场页30% → 进入公会渐强至60%） ===== */
+const BGM_VOL_ENTRY = 0.30;   // 首页选择公会界面常态音量
+const BGM_VOL_GUILD = 0.60;   // 进入公会界面后维持音量
 let bgmEl = document.getElementById('bgm');
 let soundOn = true;
-if (bgmEl) { bgmEl.volume = 0.55; }
+let bgmTargetVol = BGM_VOL_ENTRY;
+let bgmFadeRaf = null;
+if (bgmEl) { bgmEl.volume = BGM_VOL_ENTRY; }
 function startBgm(){
   if(!soundOn || !bgmEl) return;
-  bgmEl.volume = 0.55;
+  if(!bgmFadeRaf) bgmEl.volume = bgmTargetVol;
   const p = bgmEl.play();
   if (p && p.catch) p.catch(()=>{});
+}
+// 平滑渐强/渐弱到目标音量
+function fadeBgmTo(target, durMs){
+  bgmTargetVol = target;
+  if(!bgmEl) return;
+  if(bgmFadeRaf){ cancelAnimationFrame(bgmFadeRaf); bgmFadeRaf = null; }
+  const from = bgmEl.volume, start = performance.now();
+  function step(now){
+    const t = Math.min(1, (now - start) / durMs);
+    const ease = t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+    bgmEl.volume = Math.min(1, Math.max(0, from + (target - from) * ease));
+    if(t < 1){ bgmFadeRaf = requestAnimationFrame(step); }
+    else { bgmEl.volume = target; bgmFadeRaf = null; }
+  }
+  bgmFadeRaf = requestAnimationFrame(step);
 }
 function setSound(on){
   soundOn = on;
@@ -1521,6 +1540,8 @@ function enterGuild(name){
   renderGuildNav();
   renderAll();
   $('#entryMask').classList.add('hide');
+  // 进入公会界面：音量从 30% 渐强提升至 60%，后续维持
+  fadeBgmTo(BGM_VOL_GUILD, 1800);
   window.scrollTo({top:0});
 }
 renderDecor();
